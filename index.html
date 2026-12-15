@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>신규상장주 바닥 감시</title>
+<meta name="description" content="최근 5개월 국내 신규상장주를 매일 장 마감 후 자동으로 훑어 반등초입·바닥다지기 구간을 보여 줍니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e14'/%3E%3Cpath d='M5 22l6-7 5 4 6-9 5 6' fill='none' stroke='%2316c784' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #12161f;
+    --panel-2: #171d29;
+    --line: #232c3b;
+    --text: #e9eff7;
+    --muted: #8593a8;
+    --dim: #5d6a7e;
+    --up: #16c784;
+    --down: #ef4d5a;
+    --amber: #f2a93b;
+    --slate: #8195b0;
+    --glow: 0 0 0 1px rgba(22,199,132,.35), 0 6px 22px -10px rgba(22,199,132,.55);
+    --radius: 16px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #eef2f7;
+      --panel: #ffffff;
+      --panel-2: #f6f8fb;
+      --line: #dde5ee;
+      --text: #131c29;
+      --muted: #5c6b80;
+      --dim: #8494a8;
+      --up: #00915f;
+      --down: #d92b3a;
+      --amber: #b8730a;
+      --slate: #64748b;
+      --glow: 0 0 0 1px rgba(0,145,95,.25), 0 6px 18px -12px rgba(0,145,95,.6);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(900px 420px at 50% -180px, rgba(22,199,132,.10), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .head { display: flex; align-items: center; gap: 10px; padding: 12px 0 10px; }
+  .brand { min-width: 0; flex: 1; }
+  .title {
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 21px; line-height: 1.15; letter-spacing: -.2px; margin: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stamp { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-family: var(--mono); }
+  .btn-refresh {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
+    transition: transform .12s ease, border-color .2s ease, background .2s ease;
+  }
+  .btn-refresh:active { transform: scale(.96); }
+  .btn-refresh[disabled] { opacity: .6; }
+  .btn-refresh svg { width: 15px; height: 15px; }
+  .btn-refresh.busy svg { animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- summary ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px; margin: 12px 0 4px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
+    padding: 9px 10px 8px; position: relative; overflow: hidden;
+  }
+  .stat .k { font-size: 11px; color: var(--muted); letter-spacing: -.1px; }
+  .stat .v {
+    font-family: var(--mono); font-size: 22px; font-weight: 700; line-height: 1.15;
+    margin-top: 2px; font-variant-numeric: tabular-nums;
+  }
+  .stat.total .v { color: var(--text); }
+  .stat.sig { border-color: rgba(22,199,132,.45); box-shadow: var(--glow); }
+  .stat.sig .v { color: var(--up); }
+  .stat.base .v { color: var(--amber); }
+  .stat.fall .v { color: var(--down); }
+  .stat .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; opacity: .5; }
+  .stat.total .bar { background: var(--slate); }
+  .stat.sig .bar { background: var(--up); }
+  .stat.base .bar { background: var(--amber); }
+  .stat.fall .bar { background: var(--down); }
+
+  /* ---------- filters ---------- */
+  .filters {
+    display: flex; gap: 7px; overflow-x: auto; padding: 10px 0 12px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    position: sticky; top: 61px; z-index: 15;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1px solid var(--line); background: var(--panel);
+    color: var(--muted); border-radius: 999px; padding: 7px 13px;
+    font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  }
+  .chip .n { font-family: var(--mono); font-size: 11px; opacity: .85; }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: transparent; }
+  .chip.sig[aria-pressed="true"] { background: var(--up); color: #04140d; }
+  .chip.ghost { border-style: dashed; color: var(--dim); }
+
+  /* ---------- list ---------- */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1120px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 13px 14px 11px; position: relative; min-width: 0;
+  }
+  .card.reb { border-color: rgba(22,199,132,.5); box-shadow: var(--glow); }
+  .row1 { display: flex; align-items: baseline; gap: 7px; }
+  .nm {
+    font-size: 15.5px; font-weight: 700; letter-spacing: -.3px; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mkt {
+    flex: none; font-family: var(--mono); font-size: 10px; letter-spacing: .2px;
+    color: var(--dim); border: 1px solid var(--line); border-radius: 5px; padding: 1px 4px;
+  }
+  .badge {
+    flex: none; margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: -.2px;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge.reb { background: rgba(22,199,132,.14); color: var(--up); }
+  .badge.base { background: rgba(242,169,59,.14); color: var(--amber); }
+  .badge.fall { background: rgba(239,77,90,.14); color: var(--down); }
+  .badge.other { background: rgba(129,149,176,.16); color: var(--slate); }
+  .pulse {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--up); margin-right: 5px; vertical-align: 1px;
+    box-shadow: 0 0 0 0 rgba(22,199,132,.7); animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(22,199,132,.55); }
+    70% { box-shadow: 0 0 0 7px rgba(22,199,132,0); }
+    100% { box-shadow: 0 0 0 0 rgba(22,199,132,0); }
+  }
+  .sub { font-size: 11px; color: var(--dim); font-family: var(--mono); margin-top: 3px; }
+
+  .row2 { display: flex; align-items: flex-end; gap: 10px; margin-top: 9px; }
+  .price { font-family: var(--mono); font-size: 25px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price .won { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+  .chg { font-family: var(--mono); font-size: 13px; font-weight: 700; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+  .spark { margin-left: auto; width: 96px; height: 40px; flex: none; }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px; margin-top: 11px;
+    border-top: 1px dashed var(--line); padding-top: 10px;
+  }
+  .m { min-width: 0; }
+  .m .k { font-size: 10.5px; color: var(--dim); letter-spacing: -.1px; }
+  .m .v { font-family: var(--mono); font-size: 13px; font-weight: 600; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .m .v small { font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+
+  .gauge { margin-top: 10px; }
+  .gauge .lbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); margin-bottom: 4px; }
+  .gauge .track { height: 5px; border-radius: 999px; background: var(--panel-2); overflow: hidden; border: 1px solid var(--line); }
+  .gauge .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--slate), var(--up)); }
+
+  .foot { display: flex; align-items: center; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
+  .foot a, .foot button.linkish {
+    font-size: 12px; font-weight: 600; color: var(--text); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
+    background: var(--panel-2); font-family: inherit; cursor: pointer;
+  }
+  .foot .stale { font-size: 10.5px; color: var(--amber); }
+
+  .empty {
+    text-align: center; color: var(--muted); font-size: 13px;
+    padding: 42px 10px; border: 1px dashed var(--line); border-radius: var(--radius);
+  }
+  .note {
+    margin: 16px 2px 0; font-size: 11px; color: var(--dim); line-height: 1.6;
+  }
+  .note a { color: var(--muted); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--text); color: var(--bg); font-size: 12.5px; font-weight: 600;
+    padding: 9px 15px; border-radius: 999px; transition: all .22s ease; z-index: 40;
+    max-width: calc(100vw - 40px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.on { transform: translate(-50%, 0); opacity: 1; }
+
+  /* ---------- add / remove ---------- */
+  .adder { display: flex; gap: 8px; margin: 2px 0 8px; }
+  .adder input {
+    flex: 1; min-width: 0; height: 42px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    font-size: 14px; font-family: inherit; padding: 0 13px;
+  }
+  .adder input::placeholder { color: var(--dim); }
+  .adder input:focus { outline: none; border-color: var(--slate); }
+  .adder button {
+    flex: none; height: 42px; padding: 0 16px; border-radius: 12px;
+    border: 1px solid rgba(22,199,132,.45); background: rgba(22,199,132,.12);
+    color: var(--up); font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .adder button:disabled { opacity: .55; }
+  .hint { font-size: 11px; color: var(--dim); margin: 0 2px 10px; line-height: 1.5; }
+  .suggest { margin: -2px 0 10px; display: none; flex-direction: column; gap: 6px; }
+  .suggest.on { display: flex; }
+  .suggest .sg {
+    display: flex; align-items: center; gap: 8px; text-align: left;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: inherit; cursor: pointer;
+  }
+  .suggest .sg code { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
+  .suggest .err { font-size: 12px; color: var(--down); }
+  .x {
+    flex: none; width: 30px; height: 30px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--dim);
+    font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto;
+  }
+  .x:active { transform: scale(.92); }
+  .tag-manual {
+    flex: none; font-family: var(--mono); font-size: 10px; color: var(--amber);
+    border: 1px solid rgba(242,169,59,.4); border-radius: 5px; padding: 1px 4px;
+  }
+  .tag-local {
+    flex: none; font-family: var(--mono); font-size: 10px; color: var(--slate);
+    border: 1px solid var(--line); border-radius: 5px; padding: 1px 4px;
+  }
+
+  /* ---------- interest section ---------- */
+  .sec { margin: 20px 0 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 8px; }
+  .sec-head h2 { font-size: 14px; margin: 0; letter-spacing: -.2px; }
+  .sec-head span { font-size: 11px; color: var(--dim); }
+  .wcard {
+    background: var(--panel); border: 1px dashed var(--line); border-radius: 14px;
+    padding: 11px 13px; display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .wcard .wn { font-size: 14px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wcard .wc { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .wcard .sp { flex: 1; }
+  .wcard .acts { display: flex; gap: 6px; flex: none; }
+  .tiny {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    border-radius: 999px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+    font-family: inherit; cursor: pointer;
+  }
+
+  /* ---------- modal ---------- */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(4,7,12,.62); z-index: 50;
+    display: none; align-items: flex-end; justify-content: center; padding: 14px;
+  }
+  .modal-bg.on { display: flex; }
+  @media (min-width: 640px) { .modal-bg { align-items: center; } }
+  .modal {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    width: 100%; max-width: 520px; padding: 16px 16px 14px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.7);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 15px; }
+  .modal p { margin: 0 0 9px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .modal pre {
+    margin: 0 0 10px; padding: 10px 11px; border-radius: 10px; overflow: auto;
+    background: var(--panel-2); border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11.5px; color: var(--text); white-space: pre;
+  }
+  .modal .mrow { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
+  .modal .mrow a, .modal .mrow button {
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    border-radius: 999px; padding: 8px 13px; text-decoration: none;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  }
+  .modal .mrow .primary { background: var(--up); border-color: transparent; color: #04140d; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">
+        <h1 class="title">신규상장주 바닥 감시</h1>
+        <div class="stamp" id="stamp">불러오는 중…</div>
+      </div>
+      <button class="btn-refresh" id="refresh" type="button" aria-label="새로고침">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>
+        </svg>
+        <span id="refreshLabel">새로고침</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <form class="adder" id="adder">
+    <input id="adderInput" type="text" inputmode="search" autocomplete="off"
+           placeholder="관심 종목코드나 종목명으로 추가">
+    <button type="submit" id="adderBtn">추가</button>
+  </form>
+  <p class="hint" id="adderHint">여기서 추가하면 이 브라우저에만 저장돼요. 매일 자동 갱신되는 목록에 넣으려면 카드의 ‘영구 추가’를 눌러 주세요.</p>
+  <div class="suggest" id="suggest"></div>
+
+  <div class="filters" id="filters" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="sec" id="watchSec" hidden>
+    <div class="sec-head">
+      <h2>관심 목록</h2>
+      <span id="watchCap">이 브라우저에만 저장됨</span>
+    </div>
+    <div class="grid" id="watchGrid"></div>
+  </section>
+
+  <p class="note" id="note"></p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">영구 추가</h3>
+    <p id="modalBody"></p>
+    <pre id="modalSnip"></pre>
+    <div class="mrow" id="modalRow"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STATUS = ["반등초입", "바닥다지기", "하락중", "상승/기타"];
+  var CLS = { "반등초입": "reb", "바닥다지기": "base", "하락중": "fall", "상승/기타": "other" };
+  var KEY_EX = "ipoBottom.excluded.v1";
+  var KEY_WATCH = "ipoBottom.watch.v1";
+  var state = { data: null, filter: "전체", busy: false, names: null, nameList: [], loading: false };
+
+  var el = {
+    stamp: document.getElementById("stamp"),
+    stats: document.getElementById("stats"),
+    filters: document.getElementById("filters"),
+    grid: document.getElementById("grid"),
+    note: document.getElementById("note"),
+    refresh: document.getElementById("refresh"),
+    refreshLabel: document.getElementById("refreshLabel"),
+    toast: document.getElementById("toast"),
+    adder: document.getElementById("adder"),
+    adderInput: document.getElementById("adderInput"),
+    adderBtn: document.getElementById("adderBtn"),
+    adderHint: document.getElementById("adderHint"),
+    suggest: document.getElementById("suggest"),
+    watchSec: document.getElementById("watchSec"),
+    watchGrid: document.getElementById("watchGrid"),
+    watchCap: document.getElementById("watchCap"),
+    modalBg: document.getElementById("modalBg"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalBody: document.getElementById("modalBody"),
+    modalSnip: document.getElementById("modalSnip"),
+    modalRow: document.getElementById("modalRow")
+  };
+
+  /* ------------------------------------------------------------ repo links */
+  function repoInfo() {
+    var host = location.hostname || "";
+    var seg = (location.pathname || "/").split("/").filter(Boolean);
+    var owner = host.split(".")[0] || "sim557890";
+    var repo = seg.length ? seg[0] : "ipo-bottom-tracker";
+    if (host.indexOf("github.io") < 0) repo = "ipo-bottom-tracker";
+    return {
+      owner: owner,
+      repo: repo,
+      web: "https://github.com/" + owner + "/" + repo,
+      editOverrides: "https://github.com/" + owner + "/" + repo + "/edit/main/data/overrides.json",
+      blobOverrides: "https://github.com/" + owner + "/" + repo + "/blob/main/data/overrides.json",
+      actions: "https://github.com/" + owner + "/" + repo + "/actions"
+    };
+  }
+
+  /* ------------------------------------------------------------ storage */
+  function readStore(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      var v = raw ? JSON.parse(raw) : [];
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 사생활 모드 등 */ }
+  }
+  function localExcluded() { return readStore(KEY_EX); }
+  function localExcludedSet() {
+    var set = {};
+    localExcluded().forEach(function (i) { if (i && i.code) set[i.code] = true; });
+    return set;
+  }
+  function localWatch() { return readStore(KEY_WATCH); }
+
+  /* ------------------------------------------------------------ format */
+  function num(v, d) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  }
+  function pct(v) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    return (v > 0 ? "+" : "") + Number(v).toFixed(2) + "%";
+  }
+  function tone(v) { return v > 0 ? "up" : (v < 0 ? "down" : "flat"); }
+  function mmdd(d) {
+    if (!d || String(d).length < 8) return "";
+    var s = String(d);
+    return s.slice(4, 6) + "." + s.slice(6, 8);
+  }
+  function listedShort(d) {
+    if (!d) return "";
+    var p = String(d).split("-");
+    return p.length === 3 ? p[0].slice(2) + "." + p[1] + "." + p[2] : d;
+  }
+  function stampText(d) {
+    var g = new Date(d.generated_at);
+    if (isNaN(g.getTime())) return "기준 시각 정보 없음";
+    var hh = String(g.getHours()).padStart(2, "0");
+    var mi = String(g.getMinutes()).padStart(2, "0");
+    return (g.getMonth() + 1) + "월 " + g.getDate() + "일 " + hh + ":" + mi + " 기준 · " +
+      (d.total || 0) + "종목 · 최근 " + Math.round((d.window_days || 180) / 30) + "개월 상장분";
+  }
+  function naverUrl(code) { return "https://finance.naver.com/item/main.naver?code=" + code; }
+
+  /* ------------------------------------------------------------ charts */
+  function sparkline(values, up) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "spark");
+    svg.setAttribute("viewBox", "0 0 96 40");
+    svg.setAttribute("preserveAspectRatio", "none");
+    if (!values || values.length < 2) return svg;
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    var span = max - min || 1;
+    var step = 96 / (values.length - 1);
+    var pts = values.map(function (v, i) { return [i * step, 38 - ((v - min) / span) * 34]; });
+    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var color = up ? "var(--up)" : "var(--down)";
+    var fill = document.createElementNS(NS, "path");
+    fill.setAttribute("d", line + " L96 40 L0 40 Z");
+    fill.setAttribute("fill", color);
+    fill.setAttribute("opacity", "0.10");
+    var stroke = document.createElementNS(NS, "path");
+    stroke.setAttribute("d", line);
+    stroke.setAttribute("fill", "none");
+    stroke.setAttribute("stroke", color);
+    stroke.setAttribute("stroke-width", "1.6");
+    stroke.setAttribute("stroke-linejoin", "round");
+    stroke.setAttribute("vector-effect", "non-scaling-stroke");
+    var lowIdx = values.indexOf(Math.min.apply(null, values));
+    var dot = document.createElementNS(NS, "circle");
+    dot.setAttribute("cx", (lowIdx * step).toFixed(1));
+    dot.setAttribute("cy", "38");
+    dot.setAttribute("r", "2.1");
+    dot.setAttribute("fill", "var(--amber)");
+    svg.appendChild(fill); svg.appendChild(stroke); svg.appendChild(dot);
+    return svg;
+  }
+
+  function metric(k, v, suffix) {
+    var box = document.createElement("div"); box.className = "m";
+    var kk = document.createElement("div"); kk.className = "k"; kk.textContent = k;
+    var vv = document.createElement("div"); vv.className = "v"; vv.textContent = v;
+    if (suffix) { var sm = document.createElement("small"); sm.textContent = suffix; vv.appendChild(sm); }
+    box.appendChild(kk); box.appendChild(vv);
+    return box;
+  }
+
+  /* ------------------------------------------------------------ cards */
+  function card(s) {
+    var c = document.createElement("article");
+    c.className = "card " + (CLS[s.status] || "other");
+
+    var r1 = document.createElement("div"); r1.className = "row1";
+    var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = s.name;
+    var mk = document.createElement("span"); mk.className = "mkt"; mk.textContent = s.market || "";
+    var badge = document.createElement("span");
+    badge.className = "badge " + (CLS[s.status] || "other");
+    if (s.status === "반등초입") {
+      var dot = document.createElement("span"); dot.className = "pulse"; badge.appendChild(dot);
+    }
+    badge.appendChild(document.createTextNode(s.status));
+    r1.appendChild(nm); r1.appendChild(mk); r1.appendChild(badge);
+
+    var sub = document.createElement("div"); sub.className = "sub";
+    sub.textContent = s.code + " · " + (s.listed_at ? listedShort(s.listed_at) + " 상장 · " : "") + (s.trading_days || 0) + "거래일";
+
+    var r2 = document.createElement("div"); r2.className = "row2";
+    var price = document.createElement("div"); price.className = "price";
+    price.textContent = num(s.price);
+    var won = document.createElement("span"); won.className = "won"; won.textContent = "원";
+    price.appendChild(won);
+    var chg = document.createElement("div");
+    chg.className = "chg " + tone(s.change_pct);
+    chg.textContent = (s.change_pct > 0 ? "▲ " : s.change_pct < 0 ? "▼ " : "") +
+      pct(Math.abs(s.change_pct || 0)).replace("+", "");
+    r2.appendChild(price); r2.appendChild(chg);
+    r2.appendChild(sparkline(s.spark, (s.gap_ma5_pct === null || s.gap_ma5_pct === undefined || s.gap_ma5_pct >= 0)));
+
+    var met = document.createElement("div"); met.className = "metrics";
+    met.appendChild(metric("신저가", num(s.low) + "원", mmdd(s.low_date)));
+    met.appendChild(metric("신저가 미갱신", (s.hold_days || 0) + "거래일", "버팀"));
+    met.appendChild(metric("5일선", num(s.ma5, 1) + "원",
+      (s.gap_ma5_pct === null || s.gap_ma5_pct === undefined)
+        ? "기준 없음"
+        : (s.gap_ma5_pct >= 0 ? "▲" : "▼") + Math.abs(s.gap_ma5_pct).toFixed(1) + "%"));
+    met.appendChild(metric("거래량", (s.vol_ratio === null || s.vol_ratio === undefined ? "–" : Number(s.vol_ratio).toFixed(2)) + "배", "5일 평균 대비"));
+    met.appendChild(metric("고점 대비", "−" + (s.drop_pct === null || s.drop_pct === undefined ? "–" : Number(s.drop_pct).toFixed(0)) + "%", "최고 " + num(s.high) + "원"));
+    met.appendChild(metric("저점 대비", "+" + (s.from_low_pct === null || s.from_low_pct === undefined ? "–" : Number(s.from_low_pct).toFixed(1)) + "%", ""));
+
+    var gauge = document.createElement("div"); gauge.className = "gauge";
+    var lbl = document.createElement("div"); lbl.className = "lbl";
+    var l1 = document.createElement("span"); l1.textContent = "바닥 버틴 날";
+    var l2 = document.createElement("span"); l2.textContent = Math.min(s.hold_days || 0, 40) + " / 40거래일";
+    lbl.appendChild(l1); lbl.appendChild(l2);
+    var track = document.createElement("div"); track.className = "track";
+    var fill = document.createElement("div"); fill.className = "fill";
+    fill.style.width = Math.min(100, ((s.hold_days || 0) / 40) * 100) + "%";
+    track.appendChild(fill);
+    gauge.appendChild(lbl); gauge.appendChild(track);
+
+    var foot = document.createElement("div"); foot.className = "foot";
+    var link = document.createElement("a");
+    link.href = s.naver_url || naverUrl(s.code);
+    link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "네이버 금융 ↗";
+    foot.appendChild(link);
+    if (s.manual) {
+      var tag = document.createElement("span"); tag.className = "tag-manual";
+      tag.textContent = "직접추가"; foot.appendChild(tag);
+    }
+    if (s.stale) { var st = document.createElement("span"); st.className = "stale"; st.textContent = "이전 시세"; foot.appendChild(st); }
+
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "x";
+    x.setAttribute("aria-label", s.name + " 이 브라우저에서 숨기기");
+    x.title = "이 브라우저에서 숨기기";
+    x.textContent = "×";
+    x.addEventListener("click", function () { hideLocal(s.code, s.name); });
+    foot.appendChild(x);
+
+    c.appendChild(r1); c.appendChild(sub); c.appendChild(r2);
+    c.appendChild(met); c.appendChild(gauge); c.appendChild(foot);
+    return c;
+  }
+
+  /* ------------------------------------------------------------ renders */
+  function renderStats(d) {
+    var counts = d.counts || {};
+    el.stats.textContent = "";
+    var defs = [
+      { k: "감시 종목", v: d.total || 0, cls: "total" },
+      { k: "반등초입", v: counts["반등초입"] || 0, cls: "sig" },
+      { k: "바닥다지기", v: counts["바닥다지기"] || 0, cls: "base" },
+      { k: "하락중", v: counts["하락중"] || 0, cls: "fall" }
+    ];
+    defs.forEach(function (x) {
+      var box = document.createElement("div"); box.className = "stat " + x.cls;
+      var k = document.createElement("div"); k.className = "k"; k.textContent = x.k;
+      var v = document.createElement("div"); v.className = "v"; v.textContent = x.v;
+      var bar = document.createElement("div"); bar.className = "bar";
+      box.appendChild(k); box.appendChild(v); box.appendChild(bar);
+      el.stats.appendChild(box);
+    });
+  }
+
+  function visibleRows(d) {
+    var hide = localExcludedSet();
+    return (d.stocks || []).filter(function (s) { return !hide[s.code]; });
+  }
+
+  function renderFilters(d) {
+    var rows = visibleRows(d);
+    var counts = { "반등초입": 0, "바닥다지기": 0, "하락중": 0, "상승/기타": 0 };
+    rows.forEach(function (s) { if (counts[s.status] !== undefined) counts[s.status]++; });
+    el.filters.textContent = "";
+    var items = [{ key: "전체", n: rows.length, cls: "" }].concat(STATUS.map(function (s) {
+      return { key: s, n: counts[s] || 0, cls: CLS[s] === "reb" ? "sig" : "" };
+    }));
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip " + it.cls;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-pressed", String(state.filter === it.key));
+      b.appendChild(document.createTextNode(it.key));
+      var n = document.createElement("span"); n.className = "n"; n.textContent = it.n;
+      b.appendChild(n);
+      b.addEventListener("click", function () { state.filter = it.key; renderFilters(state.data); renderGrid(state.data); });
+      el.filters.appendChild(b);
+    });
+    var hidden = localExcluded().length;
+    if (hidden) {
+      var chip = document.createElement("button");
+      chip.type = "button"; chip.className = "chip ghost";
+      chip.appendChild(document.createTextNode("숨긴 종목"));
+      var hn = document.createElement("span"); hn.className = "n"; hn.textContent = hidden;
+      chip.appendChild(hn);
+      chip.title = "이 브라우저에서 숨긴 종목을 모두 되돌립니다";
+      chip.addEventListener("click", function () {
+        writeStore(KEY_EX, []);
+        render(state.data);
+        toast("숨긴 종목을 모두 되돌렸습니다");
+      });
+      el.filters.appendChild(chip);
+    }
+  }
+
+  function renderGrid(d) {
+    var rows = visibleRows(d).slice();
+    rows.sort(function (a, b) {
+      var ai = STATUS.indexOf(a.status), bi = STATUS.indexOf(b.status);
+      if (ai !== bi) return ai - bi;
+      return (b.hold_days || 0) - (a.hold_days || 0) || ((b.vol_ratio || 0) - (a.vol_ratio || 0));
+    });
+    if (state.filter !== "전체") rows = rows.filter(function (s) { return s.status === state.filter; });
+    el.grid.textContent = "";
+    if (!rows.length) {
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = state.filter === "전체"
+        ? "이 조건에 해당하는 종목이 없습니다."
+        : "이 상태에 해당하는 종목이 없습니다.";
+      el.grid.appendChild(e);
+      return;
+    }
+    rows.forEach(function (s) { el.grid.appendChild(card(s)); });
+  }
+
+  function renderNote(d) {
+    var fails = (d.failures || []).length;
+    var stale = d.stale || 0;
+    var repo = repoInfo();
+    el.note.textContent = "";
+    var ageHours = (Date.now() - new Date(d.generated_at).getTime()) / 3600000;
+    if (isFinite(ageHours) && ageHours > 36) {
+      var warn = document.createElement("div");
+      warn.style.color = "var(--amber)";
+      warn.style.marginBottom = "6px";
+      warn.textContent = "⚠ 마지막 갱신이 " + Math.floor(ageHours / 24) + "일 전입니다. 자동 갱신이 멈춘 것 같으면 저장소의 Actions 기록을 확인해 주세요.";
+      el.note.appendChild(warn);
+    }
+    var lines = [
+      "네이버 금융 일봉 기준 · 스팩·리츠·ETF·우선주 제외 · 최근 " +
+      Math.round((d.window_days || 180) / 30) + "개월 내 상장 " + (d.total || 0) + "종목" +
+      ((d.excluded_count || 0) ? " (제외 " + d.excluded_count + "건)" : "") +
+      (d.cutoff ? " · " + d.cutoff + " 이후 상장" : "") +
+      ((d.added_count || 0) ? " · 직접 추가 " + d.added_count + "건" : "") +
+      (fails ? " · 시세 누락 " + fails + "건" + (stale ? "(이전 값 " + stale + "건)" : "") : ""),
+      "반등초입 = 5거래일 이상 신저가 미갱신 + 양봉 & 5일선 위 + 거래량 5일 평균 1.5배 이상. 참고용 정보입니다."
+    ];
+    lines.forEach(function (t, i) {
+      var p = document.createElement("div");
+      p.textContent = t;
+      if (i === 0) p.style.marginBottom = "6px";
+      el.note.appendChild(p);
+    });
+    var p2 = document.createElement("div");
+    p2.appendChild(document.createTextNode("평일 장 마감 후 15:45(KST) 자동 갱신 · "));
+    var a1 = document.createElement("a");
+    a1.href = repo.actions; a1.target = "_blank"; a1.rel = "noopener";
+    a1.textContent = "갱신 기록";
+    var a2 = document.createElement("a");
+    a2.href = repo.blobOverrides; a2.target = "_blank"; a2.rel = "noopener";
+    a2.textContent = "영구 목록(overrides.json)";
+    p2.appendChild(a1);
+    p2.appendChild(document.createTextNode(" · "));
+    p2.appendChild(a2);
+    el.note.appendChild(p2);
+  }
+
+  function render(d) {
+    if (!d || !d.stocks) return;
+    state.data = d;
+    el.stamp.textContent = stampText(d);
+    renderStats(d); renderFilters(d); renderGrid(d); renderNote(d); renderWatch();
+  }
+
+  /* ------------------------------------------------------------ watch list */
+  function nameOf(code) {
+    if (state.names && state.names[code]) return state.names[code];
+    return code;
+  }
+
+  function renderWatch() {
+    var list = localWatch();
+    el.watchGrid.textContent = "";
+    if (!list.length) { el.watchSec.hidden = true; return; }
+    el.watchSec.hidden = false;
+    el.watchCap.textContent = "이 브라우저에만 저장됨 · " + list.length + "종목";
+    var tracked = {};
+    if (state.data && state.data.stocks) state.data.stocks.forEach(function (s) { tracked[s.code] = true; });
+    list.forEach(function (w) {
+      var box = document.createElement("div"); box.className = "wcard";
+      var nm = document.createElement("div"); nm.className = "wn";
+      nm.textContent = w.name || nameOf(w.code);
+      var cd = document.createElement("div"); cd.className = "wc"; cd.textContent = w.code + (tracked[w.code] ? " · 감시 중" : "");
+      var sp = document.createElement("div"); sp.className = "sp";
+      var acts = document.createElement("div"); acts.className = "acts";
+
+      var a = document.createElement("a");
+      a.className = "tiny"; a.href = naverUrl(w.code); a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "네이버 ↗";
+      acts.appendChild(a);
+
+      if (!tracked[w.code]) {
+        var perm = document.createElement("button");
+        perm.type = "button"; perm.className = "tiny"; perm.textContent = "영구 추가";
+        perm.addEventListener("click", function () { openAddModal(w.code, w.name || nameOf(w.code)); });
+        acts.appendChild(perm);
+      }
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "tiny"; del.textContent = "삭제";
+      del.addEventListener("click", function () {
+        writeStore(KEY_WATCH, localWatch().filter(function (i) { return i.code !== w.code; }));
+        renderWatch();
+        toast("관심 목록에서 뺐습니다");
+      });
+      acts.appendChild(del);
+
+      box.appendChild(nm); box.appendChild(cd); box.appendChild(sp); box.appendChild(acts);
+      el.watchGrid.appendChild(box);
+    });
+  }
+
+  /* ------------------------------------------------------------ modal */
+  function closeModal() { el.modalBg.classList.remove("on"); }
+  el.modalBg.addEventListener("click", function (ev) { if (ev.target === el.modalBg) closeModal(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeModal(); });
+
+  function openAddModal(code, name) {
+    var repo = repoInfo();
+    el.modalTitle.textContent = "영구 추가 — " + (name || code) + "(" + code + ")";
+    el.modalBody.textContent = "아래 한 줄을 data/overrides.json 의 \"added\" 목록에 붙여 넣고 저장하면, 다음 자동 갱신부터 감시 종목에 들어갑니다. (숫자 코드와 쉼표만 정확하면 됩니다.)";
+    el.modalSnip.textContent = '{ "code": "' + code + '", "name": "' + (name && name !== code ? name : "") + '", "market": "" },';
+    el.modalRow.textContent = "";
+    var copy = document.createElement("button");
+    copy.type = "button"; copy.className = "primary"; copy.textContent = "복사";
+    copy.addEventListener("click", function () { copyText(el.modalSnip.textContent, "복사했습니다. overrides.json에 붙여 넣으세요"); });
+    var go = document.createElement("a");
+    go.href = repo.editOverrides; go.target = "_blank"; go.rel = "noopener";
+    go.textContent = "overrides.json 열기 ↗";
+    var close = document.createElement("button");
+    close.type = "button"; close.textContent = "닫기";
+    close.addEventListener("click", closeModal);
+    el.modalRow.appendChild(copy); el.modalRow.appendChild(go); el.modalRow.appendChild(close);
+    el.modalBg.classList.add("on");
+  }
+
+  function copyText(text, okMessage) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMessage); } catch (e) { toast("복사하지 못했습니다. 길게 눌러 복사해 주세요"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMessage); }, fallback);
+    } else fallback();
+  }
+
+  /* ------------------------------------------------------------ add / hide */
+  function hideLocal(code, name) {
+    var list = localExcluded();
+    if (!list.some(function (i) { return i.code === code; })) {
+      list.push({ code: code, name: name || "" });
+      writeStore(KEY_EX, list);
+    }
+    render(state.data);
+    toast((name || code) + " 숨김 · 위 칩에서 되돌리기");
+  }
+
+  function addWatch(code, name) {
+    var list = localWatch();
+    if (!list.some(function (i) { return i.code === code; })) {
+      list.push({ code: code, name: name || "", market: "" });
+      writeStore(KEY_WATCH, list);
+    }
+    renderWatch();
+  }
+
+  function lookupByName(q) {
+    var items = state.nameList || [];
+    var needle = q.toLowerCase();
+    var exact = items.filter(function (i) { return i.name === q; });
+    if (exact.length) return exact.slice(0, 6);
+    return items.filter(function (i) { return i.name.toLowerCase().indexOf(needle) >= 0; }).slice(0, 6);
+  }
+
+  function suggest(items, error) {
+    el.suggest.textContent = "";
+    if (error) {
+      var e = document.createElement("div"); e.className = "err"; e.textContent = error;
+      el.suggest.appendChild(e); el.suggest.classList.add("on");
+      return;
+    }
+    (items || []).forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "sg";
+      var nm = document.createElement("span"); nm.textContent = c.name;
+      var cd = document.createElement("code"); cd.textContent = c.code + (c.market ? " · " + c.market : "");
+      b.appendChild(nm); b.appendChild(cd);
+      b.addEventListener("click", function () {
+        el.suggest.classList.remove("on");
+        el.adderInput.value = "";
+        addWatch(c.code, c.name);
+        toast((c.name || c.code) + "을 관심 목록에 담았습니다");
+      });
+      el.suggest.appendChild(b);
+    });
+    el.suggest.classList.toggle("on", !!(items || []).length);
+  }
+
+  el.adder.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = el.adderInput.value.trim();
+    if (!q) return;
+    var code = q.toUpperCase().replace(/\s/g, "");
+    if (/^[0-9A-Z]{5,8}$/.test(code) && !/[가-힣]/.test(q)) {
+      addWatch(code, (state.names && state.names[code]) || "");
+      el.adderInput.value = "";
+      suggest(null);
+      toast(code + "을 관심 목록에 담았습니다 (이름은 다음 갱신에 채워집니다)");
+      return;
+    }
+    var found = lookupByName(q);
+    if (found.length) { suggest(found); return; }
+    suggest(null, "‘" + q + "’에 맞는 종목을 찾지 못했습니다. 6자리 종목코드로 넣어 주세요.");
+  });
+  el.adderInput.addEventListener("input", function () {
+    if (!el.adderInput.value) suggest(null);
+  });
+
+  /* ------------------------------------------------------------ data load */
+  function fetchJSON(url) {
+    return fetch(url + (url.indexOf("?") < 0 ? "?_=" : "&_=") + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+
+  function setBusy(on) {
+    state.busy = on;
+    el.refresh.disabled = on;
+    el.refresh.classList.toggle("busy", on);
+    el.refreshLabel.textContent = on ? "읽는 중" : "새로고침";
+  }
+
+  function loadQuiet() {
+    if (state.busy) return Promise.resolve(null);
+    setBusy(true);
+    return fetchJSON("data/latest.json")
+      .then(function (d) { if (!d || !d.stocks) throw new Error("empty"); render(d); return d; })
+      .catch(function () { return null; })
+      .then(function (d) { setBusy(false); return d; });
+  }
+
+  function loadNames() {
+    return fetchJSON("data/names.json")
+      .then(function (d) {
+        var map = {}, list = [];
+        (d && d.items ? d.items : []).forEach(function (i) {
+          if (!i || !i.code) return;
+          map[i.code] = i.name;
+          list.push({ code: i.code, name: i.name || i.code, market: i.market || "" });
+        });
+        state.names = map; state.nameList = list;
+      })
+      .catch(function () { state.names = {}; state.nameList = []; });
+  }
+
+  function refresh() {
+    if (state.busy) return;
+    setBusy(true);
+    fetchJSON("data/latest.json")
+      .then(function (d) {
+        if (!d || !d.stocks) throw new Error("empty");
+        var before = state.data && state.data.generated_at;
+        render(d);
+        if (before && before !== d.generated_at) toast("새 시세로 바뀌었습니다");
+        else toast("지금 올라와 있는 최신 시세입니다");
+      })
+      .catch(function () {
+        toast("시세 파일을 읽지 못했습니다. 잠시 뒤 다시 눌러 주세요");
+      })
+      .then(function () { setBusy(false); });
+  }
+  el.refresh.addEventListener("click", refresh);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && state.data) loadQuiet();
+  });
+
+  setBusy(true);
+  loadNames().then(function () {
+    return fetchJSON("data/latest.json").then(function (d) {
+      if (!d || !d.stocks) throw new Error("empty");
+      render(d);
+      setBusy(false);
+      if (d.stale) toast("일부 종목은 이전 시세입니다");
+    });
+  }).catch(function (err) {
+    setBusy(false);
+    el.stamp.textContent = "시세 파일을 읽지 못했습니다 (" + (err && err.message ? err.message : "오류") + ")";
+    el.grid.textContent = "";
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "data/latest.json 을 불러오지 못했습니다. 첫 자동 갱신 전이라면 잠시 뒤 새로고침을 눌러 주세요.";
+    el.grid.appendChild(e);
+  });
+})();
+</script>
+</body>
+</html>
