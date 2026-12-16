@@ -816,10 +816,10 @@ def float_view(item, price, as_of, lean=False):
                 round(current / total * 100, 2) if (total and current is not None) else None
             ),
         }
-        amount = current * price if (current and price) else None
-        lean_out["current_float_amount"] = int(amount) if amount else None
-        lean_out["current_float_amount_100mn"] = round(amount / 1e8, 1) if amount else None
-        for key in ("total_shares", "initial_float_pct", "current_float_shares", "current_float_pct"):
+        if current and price:
+            lean_out["current_float_amount"] = int(current * price)
+            lean_out["current_float_amount_100mn"] = round(current * price / 1e8, 1)
+        for key in list(lean_out):
             if lean_out.get(key) is None:
                 lean_out.pop(key, None)
         if upcoming:
@@ -914,6 +914,8 @@ def apply_float(rows, cache, as_of=None, lean=True):
         if not isinstance(row, dict):
             continue
         item = items.get(row.get("code")) or {}
+        if not item and row.get("current_float_shares") is not None:
+            continue  # 이미 계산된 값이 있으면 빈 캐시로 덮어쓰지 않는다
         view = float_view(item, row.get("price"), today, lean=lean)
         if lean and item and not item.get("total_shares"):
             view.setdefault("float_note", item.get("note") or "유통물량 정보 없음")

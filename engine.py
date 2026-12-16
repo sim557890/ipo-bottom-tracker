@@ -1884,6 +1884,11 @@ def _apply_float_rows(rows, cache, as_of=None):
         return rows
 
 
+def apply_float_data(rows, cache, as_of=None):
+    """이미 읽어 둔 유통물량 캐시(dict)로 행을 채운다."""
+    return _apply_float_rows(rows, cache or {}, as_of=as_of)
+
+
 def apply_float_cache(rows, cache_dir, as_of=None):
     """저장된 dart_float.json 만으로 행마다 유통물량 필드를 채운다(네트워크 없음)."""
     if not cache_dir or _float is None:
