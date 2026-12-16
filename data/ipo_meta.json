@@ -1,185 +1,257 @@
 {
- "updated_at": "2026-12-16T15:43:08+09:00",
+ "updated_at": "2026-12-16T23:56:55+09:00",
  "items": {
   "0220W0": {
    "ipo_price": null,
    "source": "",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "",
+   "business_source": "",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0091L0": {
    "ipo_price": 16500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "핵심 기술인 공격형 보안 기술은 실제 공격자의 관점에서 정보시스템",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0175C0": {
    "ipo_price": 19000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "축적된 통신 시스템",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "498150": {
    "ipo_price": 7000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "실험 자동화 스크리닝 시스템",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "271160": {
    "ipo_price": 5700,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "종속회사는 항공기, 우주선, 위성체, 발사체 및 동 부품",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "471800": {
    "ipo_price": 17600,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "“인간의 감각을 모방하는 메카트로닉스 전문기업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "493260": {
    "ipo_price": 12000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "Gyroscope의 현재인 RLG",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "345290": {
    "ipo_price": 11000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "설립 초기부터 반도체 검사장비",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "493410": {
    "ipo_price": 8000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "Bispecific Antibody",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0153R0": {
    "ipo_price": 16400,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "의약품 주문 통합 서비스",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0162D0": {
    "ipo_price": 26500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "반도체 전공정",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "495910": {
    "ipo_price": 12400,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "디스플레이 및 반도체 제조 공정에 적용되는 부품",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0147B0": {
    "ipo_price": 19000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "AI 인프라 플랫폼",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "359410": {
    "ipo_price": 17000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "조선해양 부문에서는 선박 기관실에 설치",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "420610": {
    "ipo_price": 9000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "지능형 판단을 수행하는 ① ‘AI 안전관제 플랫폼",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "439270": {
    "ipo_price": 15000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "스윙과 샷의 데이터를 정밀하게 측정하고 분석하는 론치모니터 장비",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0053F0": {
    "ipo_price": 15300,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "",
+   "business_source": "",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0015M0": {
    "ipo_price": 18500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "산업용 플랜트 냉각 솔루션",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0013Y0": {
    "ipo_price": 7800,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "인체조직 및 생체재료 기반 의료기기",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0158S0": {
    "ipo_price": 90500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "이를 통해 당사는 AI 클라우드 인프라를 빠르게 확장하거나",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "179880": {
    "ipo_price": 12300,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "고객의 주문 사양에 부합하는 제품",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "250030": {
    "ipo_price": 19500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "화장품 ODM·OEM 사업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "468670": {
    "ipo_price": 19500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "로봇 자동화 솔루션",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "266690": {
    "ipo_price": 14600,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "특수목적용 항법 및 항재밍 솔루션",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0035S0": {
    "ipo_price": 18000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "온라인 로봇 자동화 플랫폼",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "486510": {
    "ipo_price": 10000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "디스플레이 구동 반도체 및 차세대 광원 응용 반도체를 핵심 사업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0010S0": {
    "ipo_price": 12000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "설립 이후 다양한 산업군의 광고주를 대상으로 퍼포먼스 디지털 마케팅 서비스",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0161M0": {
    "ipo_price": 10000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "개인 콘텐츠 크리에이터부터 대기업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "386380": {
    "ipo_price": 10000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "반지형 커프리스 24시간 혈압 모니터링 의료기기",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0155E0": {
    "ipo_price": 23000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "반도체 센서 IC 분야에 특화된 팹리스 기업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "417030": {
    "ipo_price": 41200,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "AI 기반 자율비행 드론 솔루션",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "282620": {
    "ipo_price": 28400,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "매출구조는 자사제품",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "487400": {
    "ipo_price": 11000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "KT 사내벤처기업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "483350": {
    "ipo_price": 7000,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "동대문 등 패션 B2B 시장에서 국내 도매 사업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0218L0": {
    "ipo_price": null,
    "source": "",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "",
+   "business_source": "",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   },
   "0156T0": {
    "ipo_price": 21500,
    "source": "stock-tracker.co.kr",
-   "checked_at": "2026-12-16T15:43:08+09:00"
+   "business": "합성 기반 원료의약품을 전문적으로 개발·제조하는 기업",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-16T23:56:55+09:00"
   }
  }
 }

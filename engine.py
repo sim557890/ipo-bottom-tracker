@@ -275,6 +275,63 @@ def fetch_bars(code, count=CHART_COUNT):
     return {"name": attrs.get("name") or "", "bars": bars, "symbol": attrs.get("symbol")}
 
 
+def _parse_market_value(text):
+    """네이버 '시총' 표기('1,638억' · '1조 2,345억') → 원 단위 정수."""
+    raw = str(text or "").replace(",", "").strip()
+    if not raw or raw.upper().startswith("N/A"):
+        return None
+    total = 0.0
+    jo = re.search(r"([\d.]+)\s*조", raw)
+    eok = re.search(r"([\d.]+)\s*억", raw)
+    if jo:
+        total += float(jo.group(1)) * 1e12
+    if eok:
+        total += float(eok.group(1)) * 1e8
+    if not jo and not eok:
+        digits = re.sub(r"[^0-9.]", "", raw)
+        try:
+            return int(float(digits)) if digits else None
+        except ValueError:
+            return None
+    return int(total)
+
+
+def fetch_market_value(code):
+    """네이버 통합 정보의 시가총액(원). 총주식수를 모를 때만 쓰는 보조 경로."""
+    try:
+        data = _get_json(NAVER_INTEGRATION % code, _mobile_headers())
+    except FetchError:
+        return None
+    for item in data.get("totalInfos") or []:
+        if str(item.get("code") or "") == "marketValue":
+            return _parse_market_value(item.get("value"))
+    return None
+
+
+def apply_market_cap(rows):
+    """시가총액 = 현재가 × 총상장주식수. 총주식수는 유통물량 계산(dart_float)에서 이미 받아 둔다."""
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        shares = row.get("total_shares")
+        price = row.get("price")
+        value = None
+        try:
+            if shares and price:
+                value = int(shares) * int(price)
+        except (TypeError, ValueError):
+            value = None
+        if value:
+            row["market_cap"] = value
+            row["market_cap_100mn"] = round(value / 1e8, 1)
+            row["market_cap_src"] = "price×total_shares"
+        else:
+            row.setdefault("market_cap", None)
+            row.setdefault("market_cap_100mn", None)
+            row.setdefault("market_cap_src", "")
+    return rows
+
+
 def fetch_market(code):
     """종목의 시장(코스피/코스닥). 실패하면 빈 문자열."""
     headers = {
@@ -997,16 +1054,22 @@ def enrich_meta(rows, cache_dir, log=print, allow_theme_index=True, workers=8):
         item = ipo_items.get(code)
         if not isinstance(item, dict):
             return True
+        age = _age_days(item.get("checked_at"))
+        if "business" not in item:
+            return True  # 이 필드를 만들기 전에 받아 둔 캐시 — 한 번 다시 본다
+        if not item.get("business"):
+            # 한 줄 사업 설명이 비어 있으면 가끔 다시 본다(나중에 채워지는 종목도 있다).
+            return age is None or age > IPO_RETRY_DAYS
         if item.get("ipo_price"):
             return False
-        age = _age_days(item.get("checked_at"))
         return age is None or age > IPO_RETRY_DAYS
 
     ipo_missing = [row for row in rows if ipo_stale(row)]
     if ipo_missing:
         def one_ipo(row):
-            price, source = fetch_ipo_price(row["name"], row["code"])
-            return {"ipo_price": price, "source": source, "checked_at": now}
+            meta = fetch_ipo_meta(row["name"], row["code"])
+            meta["checked_at"] = now
+            return meta
 
         try:
             with ThreadPoolExecutor(max_workers=min(4, workers)) as pool:
@@ -1036,6 +1099,7 @@ def enrich_meta(rows, cache_dir, log=print, allow_theme_index=True, workers=8):
         row["ipo_premium_pct"] = (
             _round((current / price - 1) * 100, 1) if price and current else None
         )
+        row["main_business"] = (ipo_items.get(code) or {}).get("business") or ""
 
     # ---- DART 목표밸류(할인 전 주당 평가가액) 캐시 적용 — 현재가 대비 업사이드는 매번 새로 계산
     dart_cache = _cache_load(os.path.join(cache_dir, DART_CACHE_NAME), {"items": {}})
@@ -1684,8 +1748,8 @@ def update_dart_valuations(rows, cache_dir, log=print):
 _IPO_CARD_RE = re.compile(r'aria-label="([^"]*?) 공모 상세" href="([^"]+)"(.*?)</a>', re.S)
 
 
-def fetch_ipo_price(name, code=""):
-    """공모가(확정공모가). 재상장·스팩합병처럼 공모가가 없는 종목은 (None, "")."""
+def _ipo_card(name, code=""):
+    """stock-tracker 검색 결과에서 이 종목 카드의 본문과 상세 링킬(/ipo/...)."""
     if not name:
         return None, ""
     url = STOCK_TRACKER_SEARCH % urllib.parse.quote(name)
@@ -1694,20 +1758,26 @@ def fetch_ipo_price(name, code=""):
     except FetchError:
         return None, ""
     text = raw.decode("utf-8", "replace")
-    picked = None
+    picked, href = None, ""
     for match in _IPO_CARD_RE.finditer(text):
         card_name = re.sub(r"&amp;", "&", url_unquote(match.group(1)))
         body = match.group(3)
         sub_match = re.search(r'text-\[11px\] text-muted">([^<]*)</p>', body)
         sub = url_unquote(sub_match.group(1)) if sub_match else ""
         if code and code in sub:
-            picked = body
+            picked, href = body, match.group(2)
             break
         if not code and card_name == name:
-            picked = body
+            picked, href = body, match.group(2)
             break
         if picked is None and card_name == name:
-            picked = body
+            picked, href = body, match.group(2)
+    return picked, href
+
+
+def fetch_ipo_price(name, code=""):
+    """공모가(확정공모가). 재상장·스팩합병처럼 공모가가 없는 종목은 (None, "")."""
+    picked, _ = _ipo_card(name, code)
     if picked is None:
         return None, ""
     price_match = re.search(r">확정공모가</dt><dd[^>]*>([^<]*)</dd>", picked)
@@ -1717,6 +1787,135 @@ def fetch_ipo_price(name, code=""):
     if not digits:
         return None, ""
     return int(digits), "stock-tracker.co.kr"
+
+
+BUSINESS_MARKERS = ("사업의 개요", "사업개요")
+
+
+BUSINESS_NOUNS = (
+    "전문업체", "업체", "전문기업", "기업", "회사", "사업부", "사업", "제품군", "제품",
+    "솔루션", "플랫폼", "장비", "부품", "소재", "의료기기", "시스템", "서비스",
+)
+
+
+def condense_business(text, limit=42):
+    """사업의 개요·사업 설명 문장 → 카드에 넣을 짧은 한 줄."""
+    s = re.sub(r"\s+", " ", text or "").strip()
+    for _ in range(6):
+        before = s
+        s = re.sub(r"^(?:요|접기|사업\s*설명|더\s*보기|가\.|나\.|다\.|·|-)\s*", "", s)
+        s = re.sub(r"^(?:당사가|당사는|당사의|당사와|당사|회사는|회사의|회사가|저희\s*회사는)\s*", "", s)
+        s = re.sub(
+            r"^(?:주요\s*제품\s*및\s*솔루션은|주요\s*제품은|주요\s*제품군은|제품군(?:\([^)]*\))?은|"
+            r"핵심\s*사업은|주요\s*사업은|사업은)\s*",
+            "",
+            s,
+        )
+        s = re.sub(r"^\d{4}년\s*(\d{1,2}월\s*)?(설립되어|설립된|설립한|창립된|출시한)?\s*", "", s)
+        s = re.sub(r"^(?:영위하는|영위하고\s*있는|운영하는|제공하는)\s*", "", s)
+        if s == before:
+            break
+    # 영문 표기는 짧게 걷어낸다: '커프리스(Cuffless) 24시간' → '커프리스 24시간'
+    s = re.sub(r"\(([A-Za-z0-9 ,.&/'\-]{1,40})\)", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+
+    def finish(value):
+        out = value.strip(" .,·-—:;")
+        out = re.sub(r"(입니다|입니다\.|으로|이며|하고)$", "", out).strip(" .,·-—:;")
+        out = re.sub(r"(을|를|의|와|과|이|가|은|는)$", "", out).strip()
+        if len(out) > limit:
+            out = out[:limit].rstrip() + "…"
+        return out
+
+    # 명사로 끝나는 가장 짧은 구를 고른다. 괄호가 그보다 앞에 있으면 괄호 앞까지만 쓴다.
+    nouns = sorted(
+        i + len(noun)
+        for noun in BUSINESS_NOUNS
+        for i in [s.find(noun)]
+        if i >= 0 and 6 <= i + len(noun) <= limit
+    )
+    paren = s.find("(")
+    if 5 <= paren <= limit and (not nouns or paren < nouns[0]):
+        return finish(s[:paren])
+    if nouns:
+        return finish(s[: nouns[0]])
+
+    # 없으면 어미·쉼표에서 자른다.
+    for marker in ("입니다", "으로,", "으로 ", "이며", "하고,", "영위하고", "영위하는",
+                   "로,", ",", "하는", "되는", "하여", "하고", "하며"):
+        idx = s.find(marker)
+        if 6 <= idx <= limit + 12:
+            return finish(s[:idx])
+    return finish(s)
+
+
+def fetch_business_summary(href):
+    """공모 상세 페이지의 ‘사업의 개요’·‘사업 설명’ → 짧은 한 줄(주매출·주력 사업)."""
+    if not href:
+        return ""
+    url = href if href.startswith("http") else ("https://www.stock-tracker.co.kr" + href)
+    try:
+        raw = _http(url, _browser_headers(), timeout=20, retries=1)
+    except FetchError:
+        return ""
+    text = raw.decode("utf-8", "replace")
+    plain = re.sub(r"<[^>]+>", " ", text)
+    plain = _html.unescape(plain).replace("\xa0", " ").replace("\u3000", " ")
+    plain = re.sub(r"\s+", " ", plain)
+
+    candidates = []
+    for marker, span in (("사업의 개요", 260), ("사업 설명", 260)):
+        idx = plain.find(marker)
+        if idx >= 0:
+            candidates.append(plain[idx + len(marker): idx + len(marker) + span])
+    if not candidates:
+        return ""
+
+    def score(phrase):
+        if not phrase:
+            return -99
+        weight = 0
+        if re.match(r"^(의|가|은|는|을|를|와|과|이|요)\s", phrase):
+            weight -= 4
+        if any(bad in phrase for bad in ("한계를", "목표로", "위하여", "경우", "다음과")):
+            weight -= 3
+        if any(word in phrase for word in (
+            "제품", "솔루션", "플랫폼", "부품", "장비", "소재", "의료기기", "반도체",
+            "시스템", "서비스", "업체", "기업", "개발", "제조", "공급",
+        )):
+            weight += 2
+        if 8 <= len(phrase) <= 36:
+            weight += 1
+        if len(phrase) < 6:
+            weight -= 3
+        return weight
+
+    best, best_score = "", -99
+    for candidate in candidates:
+        phrase = condense_business(candidate)
+        value = score(phrase)
+        if value > best_score:  # 같은 점수면 먼저 본 ‘사업의 개요’를 남긴다
+            best, best_score = phrase, value
+    return best
+
+
+def fetch_ipo_meta(name, code=""):
+    """공모가와 한 줄 사업 설명을 한 번에 — 검색 페이지는 한 번만 받는다."""
+    picked, href = _ipo_card(name, code)
+    price, source = None, ""
+    if picked is not None:
+        price_match = re.search(r">확정공모가</dt><dd[^>]*>([^<]*)</dd>", picked)
+        if price_match:
+            digits = re.sub(r"[^0-9]", "", price_match.group(1) or "")
+            if digits:
+                price, source = int(digits), "stock-tracker.co.kr"
+    business = fetch_business_summary(href)
+    return {
+        "ipo_price": price,
+        "source": source,
+        "business": business,
+        "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)" if business else "",
+    }
 
 
 def url_unquote(text):
@@ -1838,6 +2037,7 @@ def collect(
     else:
         for row in rows:
             row.setdefault("sector", "")
+            row.setdefault("main_business", "")
             row.setdefault("ipo_price", None)
             row.setdefault("ipo_premium_pct", None)
             row.setdefault("dart_eval_price", None)
@@ -1865,6 +2065,19 @@ def collect(
         except Exception as exc:  # noqa: BLE001
             log("차트 일봉을 저장하지 못했습니다: %s" % exc)
 
+    # 시가총액 = 현재가 × 총상장주식수(유통물량 계산 때 받아 둔 값).
+    apply_market_cap(rows)
+    missing_cap = [r for r in rows if not r.get("market_cap")][:10]
+    if missing_cap:
+        with ThreadPoolExecutor(max_workers=min(4, workers)) as pool:
+            for row, value in zip(
+                missing_cap, pool.map(lambda r: fetch_market_value(r["code"]), missing_cap)
+            ):
+                if value:
+                    row["market_cap"] = value
+                    row["market_cap_100mn"] = round(value / 1e8, 1)
+                    row["market_cap_src"] = "naver"
+
     rows.sort(key=lambda r: (STATUSES.index(r.get("status", STATUS_OTHER)), r["code"]))
     counts = {status: 0 for status in STATUSES}
     for row in rows:
@@ -1886,6 +2099,8 @@ def collect(
         "dart_tech_count": len([r for r in rows if r.get("dart_tech_special")]),
         "float_count": len([r for r in rows if r.get("current_float_shares")]),
         "fin_count": len([r for r in rows if isinstance(r.get("fin_score"), int)]),
+        "market_cap_count": len([r for r in rows if r.get("market_cap")]),
+        "business_count": len([r for r in rows if r.get("main_business")]),
         "stocks": rows,
         "failures": failures,
     }

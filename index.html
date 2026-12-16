@@ -167,6 +167,10 @@
     100% { box-shadow: 0 0 0 0 rgba(22,199,132,0); }
   }
   .sub { font-size: 11px; color: var(--dim); font-family: var(--mono); margin-top: 3px; }
+  .biz {
+    font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
 
   .row2 { display: flex; align-items: flex-end; gap: 10px; margin-top: 9px; }
   .price { font-family: var(--mono); font-size: 25px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -860,7 +864,16 @@
     r1.appendChild(nm); r1.appendChild(mk); r1.appendChild(badge); r1.appendChild(star);
 
     var sub = document.createElement("div"); sub.className = "sub";
-    sub.textContent = s.code + " · " + (s.listed_at ? listedShort(s.listed_at) + " 상장 · " : "") + (s.trading_days || 0) + "거래일";
+    sub.textContent = s.code + " · " + (s.listed_at ? listedShort(s.listed_at) + " 상장 · " : "") + (s.trading_days || 0) + "거래일" +
+      (s.market_cap ? " · 시총 " + eokAmt(s.market_cap) : "");
+
+    var biz = null;
+    if (s.main_business) {
+      biz = document.createElement("div");
+      biz.className = "biz";
+      biz.textContent = s.main_business;
+      biz.title = "주매출·주력 사업: " + s.main_business;
+    }
 
     var r2 = document.createElement("div"); r2.className = "row2";
     var price = document.createElement("div"); price.className = "price";
@@ -993,7 +1006,9 @@
     x.addEventListener("click", function () { hideLocal(s.code, s.name); });
     foot.appendChild(x);
 
-    c.appendChild(r1); c.appendChild(sub); c.appendChild(r2);
+    c.appendChild(r1); c.appendChild(sub);
+    if (biz) c.appendChild(biz);
+    c.appendChild(r2);
     c.appendChild(met); c.appendChild(floatBlock(s)); c.appendChild(gauge); c.appendChild(foot);
     return c;
   }

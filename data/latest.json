@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T23:46:49+09:00",
+ "generated_at": "2026-12-16T23:57:09+09:00",
  "window_days": 150,
  "cutoff": "2026-07-19",
  "source": "네이버금융 (stock.naver.com / fchart.stock.naver.com)",
@@ -20,6 +20,8 @@
  "dart_tech_count": 18,
  "float_count": 35,
  "fin_count": 35,
+ "market_cap_count": 37,
+ "business_count": 33,
  "stocks": [
   {
    "code": "0015M0",
@@ -77,6 +79,7 @@
    "sector": "석유화학 LNG",
    "ipo_price": 18500,
    "ipo_premium_pct": -40.5,
+   "main_business": "산업용 플랜트 냉각 솔루션",
    "dart_eval_price": 26380,
    "dart_upside_pct": 139.6,
    "dart_tech_special": false,
@@ -101,7 +104,10 @@
    "fin_score": 82,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 163608655050,
+   "market_cap_100mn": 1636.1,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0147B0",
@@ -159,6 +165,7 @@
    "sector": "AI",
    "ipo_price": 19000,
    "ipo_premium_pct": -20.9,
+   "main_business": "AI 인프라 플랫폼",
    "dart_eval_price": 29551,
    "dart_upside_pct": 96.6,
    "dart_tech_special": true,
@@ -183,7 +190,10 @@
    "fin_score": 96,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 218926063170,
+   "market_cap_100mn": 2189.3,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0155E0",
@@ -241,6 +251,7 @@
    "sector": "시스템반도체",
    "ipo_price": 23000,
    "ipo_premium_pct": -75.2,
+   "main_business": "반도체 센서 IC 분야에 특화된 팹리스 기업",
    "dart_eval_price": 43360,
    "dart_upside_pct": 660.7,
    "dart_tech_special": true,
@@ -265,7 +276,10 @@
    "fin_score": 35,
    "fin_grade": "weak",
    "fin_period": "2026.Q3",
-   "fin_note": ""
+   "fin_note": "",
+   "market_cap": 31504755000,
+   "market_cap_100mn": 315.0,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0162D0",
@@ -323,6 +337,7 @@
    "sector": "반도체 부품",
    "ipo_price": 26500,
    "ipo_premium_pct": -11.3,
+   "main_business": "반도체 전공정",
    "dart_eval_price": 32783,
    "dart_upside_pct": 39.5,
    "dart_tech_special": false,
@@ -347,7 +362,10 @@
    "fin_score": 87,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 217868852500,
+   "market_cap_100mn": 2178.7,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "179880",
@@ -405,6 +423,7 @@
    "sector": "반도체 장비",
    "ipo_price": 12300,
    "ipo_premium_pct": -10.1,
+   "main_business": "고객의 주문 사양에 부합하는 제품",
    "dart_eval_price": 14173,
    "dart_upside_pct": 28.1,
    "dart_tech_special": false,
@@ -429,7 +448,10 @@
    "fin_score": 92,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 139356000000,
+   "market_cap_100mn": 1393.6,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "345290",
@@ -487,6 +509,7 @@
    "sector": "반도체 부품",
    "ipo_price": 11000,
    "ipo_premium_pct": -13.5,
+   "main_business": "설립 초기부터 반도체 검사장비",
    "dart_eval_price": 15254,
    "dart_upside_pct": 60.4,
    "dart_tech_special": false,
@@ -511,7 +534,10 @@
    "fin_score": 73,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 137728869810,
+   "market_cap_100mn": 1377.3,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "359410",
@@ -569,6 +595,7 @@
    "sector": "조선기자재",
    "ipo_price": 17000,
    "ipo_premium_pct": -58.2,
+   "main_business": "조선해양 부문에서는 선박 기관실에 설치",
    "dart_eval_price": 21960,
    "dart_upside_pct": 209.3,
    "dart_tech_special": false,
@@ -593,7 +620,10 @@
    "fin_score": 66,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 64300887300,
+   "market_cap_100mn": 643.0,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "468670",
@@ -651,6 +681,7 @@
    "sector": "로봇",
    "ipo_price": 19500,
    "ipo_premium_pct": -8.2,
+   "main_business": "로봇 자동화 솔루션",
    "dart_eval_price": 27837,
    "dart_upside_pct": 55.5,
    "dart_tech_special": false,
@@ -675,7 +706,10 @@
    "fin_score": 88,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 203409317100,
+   "market_cap_100mn": 2034.1,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "483350",
@@ -733,6 +767,7 @@
    "sector": "패션",
    "ipo_price": 7000,
    "ipo_premium_pct": -67.0,
+   "main_business": "동대문 등 패션 B2B 시장에서 국내 도매 사업",
    "dart_eval_price": 9100,
    "dart_upside_pct": 293.9,
    "dart_tech_special": true,
@@ -757,7 +792,10 @@
    "fin_score": 96,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 50540397600,
+   "market_cap_100mn": 505.4,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "487400",
@@ -815,6 +853,7 @@
    "sector": "우주항공 방산",
    "ipo_price": 11000,
    "ipo_premium_pct": -59.9,
+   "main_business": "KT 사내벤처기업",
    "dart_eval_price": 19570,
    "dart_upside_pct": 343.8,
    "dart_tech_special": true,
@@ -839,7 +878,10 @@
    "fin_score": 37,
    "fin_grade": "weak",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 45250489620,
+   "market_cap_100mn": 452.5,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "493260",
@@ -897,6 +939,7 @@
    "sector": "방산",
    "ipo_price": 12000,
    "ipo_premium_pct": -28.3,
+   "main_business": "Gyroscope의 현재인 RLG",
    "dart_eval_price": 14615,
    "dart_upside_pct": 69.9,
    "dart_tech_special": false,
@@ -921,7 +964,10 @@
    "fin_score": 67,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 82267600000,
+   "market_cap_100mn": 822.7,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "495910",
@@ -979,6 +1025,7 @@
    "sector": "반도체 장비",
    "ipo_price": 12400,
    "ipo_premium_pct": -66.9,
+   "main_business": "디스플레이 및 반도체 제조 공정에 적용되는 부품",
    "dart_eval_price": 16649,
    "dart_upside_pct": 305.1,
    "dart_tech_special": true,
@@ -1003,7 +1050,10 @@
    "fin_score": 32,
    "fin_grade": "weak",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 57277782000,
+   "market_cap_100mn": 572.8,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0010S0",
@@ -1061,6 +1111,7 @@
    "sector": "광고 화장품",
    "ipo_price": 12000,
    "ipo_premium_pct": -53.8,
+   "main_business": "설립 이후 다양한 산업군의 광고주를 대상으로 퍼포먼스 디지털 마케팅 서비스",
    "dart_eval_price": 23240,
    "dart_upside_pct": 318.7,
    "dart_tech_special": false,
@@ -1085,7 +1136,10 @@
    "fin_score": 92,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 55611166500,
+   "market_cap_100mn": 556.1,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0013Y0",
@@ -1143,6 +1197,7 @@
    "sector": "의료기기",
    "ipo_price": 7800,
    "ipo_premium_pct": -33.8,
+   "main_business": "인체조직 및 생체재료 기반 의료기기",
    "dart_eval_price": 9347,
    "dart_upside_pct": 81.1,
    "dart_tech_special": false,
@@ -1167,7 +1222,10 @@
    "fin_score": 99,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 140365674000,
+   "market_cap_100mn": 1403.7,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0035S0",
@@ -1225,6 +1283,7 @@
    "sector": "로봇 피지컬AI",
    "ipo_price": 18000,
    "ipo_premium_pct": 77.8,
+   "main_business": "온라인 로봇 자동화 플랫폼",
    "dart_eval_price": 22526,
    "dart_upside_pct": -29.6,
    "dart_tech_special": false,
@@ -1249,7 +1308,10 @@
    "fin_score": 41,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 328653152000,
+   "market_cap_100mn": 3286.5,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0053F0",
@@ -1307,6 +1369,7 @@
    "sector": "연료전지 수처리",
    "ipo_price": 15300,
    "ipo_premium_pct": 44.4,
+   "main_business": "",
    "dart_eval_price": 21304,
    "dart_upside_pct": -3.6,
    "dart_tech_special": true,
@@ -1331,7 +1394,10 @@
    "fin_score": 54,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 250859221600,
+   "market_cap_100mn": 2508.6,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0156T0",
@@ -1389,6 +1455,7 @@
    "sector": "제약",
    "ipo_price": 21500,
    "ipo_premium_pct": -67.4,
+   "main_business": "합성 기반 원료의약품을 전문적으로 개발·제조하는 기업",
    "dart_eval_price": 26858,
    "dart_upside_pct": 283.7,
    "dart_tech_special": false,
@@ -1413,7 +1480,10 @@
    "fin_score": 99,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 54475127000,
+   "market_cap_100mn": 544.8,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0158S0",
@@ -1471,6 +1541,7 @@
    "sector": "데이터센터",
    "ipo_price": 90500,
    "ipo_premium_pct": -39.3,
+   "main_business": "이를 통해 당사는 AI 클라우드 인프라를 빠르게 확장하거나",
    "dart_eval_price": 106109,
    "dart_upside_pct": 93.3,
    "dart_tech_special": false,
@@ -1495,7 +1566,10 @@
    "fin_score": 87,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 610974633600,
+   "market_cap_100mn": 6109.7,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0161M0",
@@ -1553,6 +1627,7 @@
    "sector": "AI",
    "ipo_price": 10000,
    "ipo_premium_pct": -37.3,
+   "main_business": "개인 콘텐츠 크리에이터부터 대기업",
    "dart_eval_price": 22539,
    "dart_upside_pct": 259.5,
    "dart_tech_special": true,
@@ -1577,7 +1652,10 @@
    "fin_score": 41,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 76593348150,
+   "market_cap_100mn": 765.9,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0218L0",
@@ -1635,6 +1713,7 @@
    "sector": "디스플레이",
    "ipo_price": null,
    "ipo_premium_pct": null,
+   "main_business": "",
    "dart_eval_price": null,
    "dart_upside_pct": null,
    "dart_tech_special": false,
@@ -1649,7 +1728,10 @@
    "fin_score": 63,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 51900000000,
+   "market_cap_100mn": 519.0,
+   "market_cap_src": "naver"
   },
   {
    "code": "250030",
@@ -1707,6 +1789,7 @@
    "sector": "화장품",
    "ipo_price": 19500,
    "ipo_premium_pct": -41.6,
+   "main_business": "화장품 ODM·OEM 사업",
    "dart_eval_price": 24780,
    "dart_upside_pct": 117.8,
    "dart_tech_special": false,
@@ -1731,7 +1814,10 @@
    "fin_score": 64,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": ""
+   "fin_note": "",
+   "market_cap": 43090745540,
+   "market_cap_100mn": 430.9,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "266690",
@@ -1789,6 +1875,7 @@
    "sector": "드론 우주항공",
    "ipo_price": 14600,
    "ipo_premium_pct": -54.8,
+   "main_business": "특수목적용 항법 및 항재밍 솔루션",
    "dart_eval_price": 19544,
    "dart_upside_pct": 196.1,
    "dart_tech_special": true,
@@ -1813,7 +1900,10 @@
    "fin_score": 59,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": ""
+   "fin_note": "",
+   "market_cap": 124699667400,
+   "market_cap_100mn": 1247.0,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "282620",
@@ -1871,6 +1961,7 @@
    "sector": "패션",
    "ipo_price": 28400,
    "ipo_premium_pct": -58.3,
+   "main_business": "매출구조는 자사제품",
    "dart_eval_price": 36246,
    "dart_upside_pct": 206.1,
    "dart_tech_special": false,
@@ -1895,7 +1986,10 @@
    "fin_score": 82,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 69390770880,
+   "market_cap_100mn": 693.9,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "386380",
@@ -1953,6 +2047,7 @@
    "sector": "의료기기",
    "ipo_price": 10000,
    "ipo_premium_pct": -29.1,
+   "main_business": "반지형 커프리스 24시간 혈압 모니터링 의료기기",
    "dart_eval_price": 24682,
    "dart_upside_pct": 248.1,
    "dart_tech_special": true,
@@ -1977,7 +2072,10 @@
    "fin_score": 41,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 133022416930,
+   "market_cap_100mn": 1330.2,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "417030",
@@ -2035,6 +2133,7 @@
    "sector": "드론 방산",
    "ipo_price": 41200,
    "ipo_premium_pct": -76.9,
+   "main_business": "AI 기반 자율비행 드론 솔루션",
    "dart_eval_price": 53402,
    "dart_upside_pct": 460.4,
    "dart_tech_special": true,
@@ -2059,7 +2158,10 @@
    "fin_score": 33,
    "fin_grade": "weak",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 55060108680,
+   "market_cap_100mn": 550.6,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "420610",
@@ -2117,6 +2219,7 @@
    "sector": "보안 피지컬AI",
    "ipo_price": 9000,
    "ipo_premium_pct": 46.0,
+   "main_business": "지능형 판단을 수행하는 ① ‘AI 안전관제 플랫폼",
    "dart_eval_price": 10145,
    "dart_upside_pct": -22.8,
    "dart_tech_special": false,
@@ -2141,7 +2244,10 @@
    "fin_score": 41,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 148947261120,
+   "market_cap_100mn": 1489.5,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "439270",
@@ -2199,6 +2305,7 @@
    "sector": "골프",
    "ipo_price": 15000,
    "ipo_premium_pct": -66.0,
+   "main_business": "스윙과 샷의 데이터를 정밀하게 측정하고 분석하는 론치모니터 장비",
    "dart_eval_price": 35278,
    "dart_upside_pct": 591.7,
    "dart_tech_special": false,
@@ -2223,7 +2330,10 @@
    "fin_score": 72,
    "fin_grade": "good",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 66964938000,
+   "market_cap_100mn": 669.6,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "471800",
@@ -2281,6 +2391,7 @@
    "sector": "로봇 피지컬AI",
    "ipo_price": 17600,
    "ipo_premium_pct": 18.8,
+   "main_business": "“인간의 감각을 모방하는 메카트로닉스 전문기업",
    "dart_eval_price": 23076,
    "dart_upside_pct": 10.4,
    "dart_tech_special": true,
@@ -2305,7 +2416,10 @@
    "fin_score": 41,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 252172879200,
+   "market_cap_100mn": 2521.7,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "486510",
@@ -2363,6 +2477,7 @@
    "sector": "시스템반도체",
    "ipo_price": 10000,
    "ipo_premium_pct": -46.3,
+   "main_business": "디스플레이 구동 반도체 및 차세대 광원 응용 반도체를 핵심 사업",
    "dart_eval_price": 17557,
    "dart_upside_pct": 226.9,
    "dart_tech_special": true,
@@ -2387,7 +2502,10 @@
    "fin_score": 36,
    "fin_grade": "weak",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 105499793280,
+   "market_cap_100mn": 1055.0,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "493410",
@@ -2445,6 +2563,7 @@
    "sector": "항암제",
    "ipo_price": 8000,
    "ipo_premium_pct": -44.9,
+   "main_business": "Bispecific Antibody",
    "dart_eval_price": 17729,
    "dart_upside_pct": 302.0,
    "dart_tech_special": true,
@@ -2469,7 +2588,10 @@
    "fin_score": 55,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 202177503990,
+   "market_cap_100mn": 2021.8,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "950260",
@@ -2527,6 +2649,7 @@
    "sector": "바이오",
    "ipo_price": 12000,
    "ipo_premium_pct": 135.8,
+   "main_business": "",
    "dart_eval_price": 20265,
    "dart_upside_pct": -28.4,
    "dart_tech_special": true,
@@ -2551,7 +2674,10 @@
    "fin_score": 66,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 1400541841300,
+   "market_cap_100mn": 14005.4,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0153R0",
@@ -2609,6 +2735,7 @@
    "sector": "헬스케어",
    "ipo_price": 16400,
    "ipo_premium_pct": -59.9,
+   "main_business": "의약품 주문 통합 서비스",
    "dart_eval_price": 26547,
    "dart_upside_pct": 303.4,
    "dart_tech_special": true,
@@ -2633,7 +2760,10 @@
    "fin_score": 58,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 78733759860,
+   "market_cap_100mn": 787.3,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0175C0",
@@ -2684,6 +2814,7 @@
    "sector": "5G 통신장비",
    "ipo_price": 19000,
    "ipo_premium_pct": -49.9,
+   "main_business": "축적된 통신 시스템",
    "dart_eval_price": 31286,
    "dart_upside_pct": 229.0,
    "dart_tech_special": true,
@@ -2708,7 +2839,10 @@
    "fin_score": 37,
    "fin_grade": "weak",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 56079614100,
+   "market_cap_100mn": 560.8,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0220W0",
@@ -2766,6 +2900,7 @@
    "sector": "지주회사",
    "ipo_price": null,
    "ipo_premium_pct": null,
+   "main_business": "",
    "dart_eval_price": null,
    "dart_upside_pct": null,
    "dart_tech_special": false,
@@ -2780,7 +2915,10 @@
    "fin_score": 61,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 541500000000,
+   "market_cap_100mn": 5415.0,
+   "market_cap_src": "naver"
   },
   {
    "code": "271160",
@@ -2837,6 +2975,7 @@
    "sector": "우주항공 항공부품",
    "ipo_price": 5700,
    "ipo_premium_pct": 17.9,
+   "main_business": "종속회사는 항공기, 우주선, 위성체, 발사체 및 동 부품",
    "dart_eval_price": 6950,
    "dart_upside_pct": 3.4,
    "dart_tech_special": false,
@@ -2861,7 +3000,10 @@
    "fin_score": 47,
    "fin_grade": "mid",
    "fin_period": "2026.Q3",
-   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산"
+   "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
+   "market_cap": 119145358080,
+   "market_cap_100mn": 1191.5,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "498150",
@@ -2916,6 +3058,7 @@
    "sector": "오가노이드",
    "ipo_price": 7000,
    "ipo_premium_pct": -48.2,
+   "main_business": "실험 자동화 스크리닝 시스템",
    "dart_eval_price": 15840,
    "dart_upside_pct": 337.0,
    "dart_tech_special": true,
@@ -2940,7 +3083,10 @@
    "fin_score": null,
    "fin_grade": "",
    "fin_period": "",
-   "fin_note": "공시 재무제표 없음(상장 전 재무 공시 미비)"
+   "fin_note": "공시 재무제표 없음(상장 전 재무 공시 미비)",
+   "market_cap": 51990612750,
+   "market_cap_100mn": 519.9,
+   "market_cap_src": "price×total_shares"
   },
   {
    "code": "0091L0",
@@ -2982,6 +3128,7 @@
    "sector": "보안",
    "ipo_price": 16500,
    "ipo_premium_pct": 301.2,
+   "main_business": "핵심 기술인 공격형 보안 기술은 실제 공격자의 관점에서 정보시스템",
    "dart_eval_price": 21661,
    "dart_upside_pct": -67.3,
    "dart_tech_special": true,
@@ -3006,7 +3153,10 @@
    "fin_score": null,
    "fin_grade": "",
    "fin_period": "",
-   "fin_note": "공시 재무제표 없음(상장 전 재무 공시 미비)"
+   "fin_note": "공시 재무제표 없음(상장 전 재무 공시 미비)",
+   "market_cap": 701615006800,
+   "market_cap_100mn": 7016.2,
+   "market_cap_src": "price×total_shares"
   }
  ],
  "failures": []
