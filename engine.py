@@ -26,6 +26,11 @@ try:  # 유통물량·의무보유확약 계산 모듈(같은 폴더)
 except Exception:  # noqa: BLE001 - 모듈이 없어도 시세 감시는 돈다
     _float = None
 
+try:  # 재무제표 점수(1~99) 모듈(같은 폴더)
+    import dart_finance as _fin
+except Exception:  # noqa: BLE001 - 모듈이 없어도 시세 감시는 돈다
+    _fin = None
+
 WINDOW_DAYS = 150          # 최근 5개월 상장 종목
 CHART_COUNT = 160          # 5개월(약 100거래일) 여유 있게
 MAX_LIST_PAGES = 4
@@ -1734,6 +1739,7 @@ def _fetch_one(stock, deadline=None):
         if deadline and time.time() > deadline:
             raise FetchError("시간 초과")
         row = analyze(stock, chart["bars"])
+        row["_bars"] = chart["bars"][-CHART_MAX_BARS:]
         if not row.get("name") or row["name"] == stock["code"]:
             row["name"] = chart.get("name") or stock["name"]
         row["manual"] = bool(stock.get("manual"))
@@ -1784,9 +1790,13 @@ def collect(
         have.add(item["code"])
 
     rows, failures, failed = [], [], []
+    bars_map = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for row, error, stock in pool.map(lambda s: _fetch_one(s, deadline), stocks):
             if row:
+                bars = row.pop("_bars", None)
+                if bars:
+                    bars_map[row["code"]] = bars
                 rows.append(row)
             else:
                 failures.append({"code": stock["code"], "name": stock["name"], "error": error})
@@ -1844,6 +1854,16 @@ def collect(
     # 유통물량·유통금액·다음 의무보유 해제일은 캐시(dart_float.json)로 붙인다.
     if cache_dir:
         apply_float_cache(rows, cache_dir)
+        # 재무점수(1~99)는 캐시(dart_finance.json)로 붙인다.
+        try:
+            apply_finance_cache(rows, cache_dir)
+        except Exception:  # noqa: BLE001 - 재무점수는 덤이다
+            pass
+        # 6개월 차트용 일봉은 latest.json 을 무겁게 하지 않으려고 따로 보관한다.
+        try:
+            save_charts(cache_dir, bars_map)
+        except Exception as exc:  # noqa: BLE001
+            log("차트 일봉을 저장하지 못했습니다: %s" % exc)
 
     rows.sort(key=lambda r: (STATUSES.index(r.get("status", STATUS_OTHER)), r["code"]))
     counts = {status: 0 for status in STATUSES}
@@ -1865,6 +1885,7 @@ def collect(
         "dart_count": len([r for r in rows if r.get("dart_eval_price")]),
         "dart_tech_count": len([r for r in rows if r.get("dart_tech_special")]),
         "float_count": len([r for r in rows if r.get("current_float_shares")]),
+        "fin_count": len([r for r in rows if isinstance(r.get("fin_score"), int)]),
         "stocks": rows,
         "failures": failures,
     }
@@ -1873,6 +1894,9 @@ def collect(
 
 # ---------------------------------------------------------------- 유통물량·의무보유
 FLOAT_CACHE_NAME = "dart_float.json"
+FINANCE_CACHE_NAME = "dart_finance.json"
+CHARTS_CACHE_NAME = "charts.json"     # 6개월 차트용 일봉(최대 160거래일) 보관
+CHART_MAX_BARS = 160
 
 
 def _apply_float_rows(rows, cache, as_of=None):
@@ -1917,6 +1941,81 @@ def update_float(rows, cache_dir, log=print, as_of=None):
     data, added = _float.update_float_cache(rows, cache_dir, log=log)
     _apply_float_rows(rows, data or {}, as_of=as_of)
     return data or {}, added
+
+
+# ---------------------------------------------------------------- finance score
+def read_finance_cache(cache_dir):
+    """저장된 dart_finance.json (없으면 빈 캐시)."""
+    if not cache_dir:
+        return {}
+    data = read_json(os.path.join(cache_dir, FINANCE_CACHE_NAME), None)
+    return data if isinstance(data, dict) else {}
+
+
+def apply_finance_cache(rows, cache_dir):
+    """저장된 dart_finance.json 만으로 행마다 재무점수 배지를 붙인다(네트워크 없음)."""
+    if not cache_dir:
+        return rows
+    if _fin is not None:
+        return _fin.apply_finance(rows, read_finance_cache(cache_dir))
+    return rows
+
+
+def update_finance(rows, cache_dir, log=print, force=False):
+    """캐시에 없는(또는 오래된) 종목만 OpenDART 재무제표를 받아 점수를 갱신한다.
+
+    OPENDART_API_KEY 가 없으면 캐시만 쓴다. 반환: (캐시, 새로 조회한 종목 수)
+    """
+    if _fin is None:
+        return {}, 0
+    data, added = _fin.update_finance_cache(rows, cache_dir, log=log, force=force)
+    _fin.apply_finance(rows, data or {})
+    return data or {}, added
+
+
+# ---------------------------------------------------------------- daily bars
+# 6개월 차트(최대 160거래일)는 latest.json 에 넣으면 무거워지므로 charts.json 에 따로 둔다.
+def save_charts(cache_dir, bars_map):
+    """이번 수집에서 받은 일봉을 charts.json 에 합쳐 저장한다(못 받은 종목은 이전 값 유지)."""
+    if not cache_dir:
+        return {}
+    path = os.path.join(cache_dir, CHARTS_CACHE_NAME)
+    data = read_json(path, None)
+    if not isinstance(data, dict) or not isinstance(data.get("items"), dict):
+        data = {"updated_at": "", "items": {}}
+    items = data["items"]
+    for code, bars in (bars_map or {}).items():
+        if not bars:
+            continue
+        items[str(code)] = [[str(b[0])] + [int(x) for x in b[1:6]] for b in bars if b]
+    data["updated_at"] = datetime.now(KST).isoformat(timespec="seconds")
+    data["count"] = len(items)
+    data["description"] = (
+        "종목별 일봉(최대 %d거래일, [날짜, 시가, 고가, 저가, 종가, 거래량]) — "
+        "카드의 6개월 차트가 이 파일을 읽는다." % CHART_MAX_BARS
+    )
+    tmp = path + ".tmp"
+    try:
+        folder = os.path.dirname(os.path.abspath(path))
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, path)
+    except OSError:
+        pass
+    return data
+
+
+def load_chart(cache_dir, code):
+    """저장된 charts.json 에서 종목 하나의 일봉. 없으면 None."""
+    if not cache_dir or not code:
+        return None
+    data = read_json(os.path.join(cache_dir, CHARTS_CACHE_NAME), None)
+    if not isinstance(data, dict) or not isinstance(data.get("items"), dict):
+        return None
+    bars = data["items"].get(str(code))
+    return bars if isinstance(bars, list) and bars else None
 
 
 # ---------------------------------------------------------------- state files
@@ -2043,6 +2142,15 @@ def _run_check(state_dir, window_days=WINDOW_DAYS):
             note("유통물량 캐시 갱신: +%d종목" % float_added)
     except Exception as exc:  # noqa: BLE001 - 유통물량이 실패해도 시세 감시는 계속
         note("유통물량 갱신을 건너뜁니다: %s" % exc)
+
+    # 재무점수(1~99): 캐시에 없는(또는 오래된) 종목만 받아 캐시를 채운다(키가 있을 때만 조회).
+    try:
+        _, fin_added = update_finance(payload["stocks"], state_dir, log=note)
+        payload["fin_count"] = len([r for r in payload["stocks"] if isinstance(r.get("fin_score"), int)])
+        if fin_added:
+            note("재무점수 캐시 갱신: %d종목" % fin_added)
+    except Exception as exc:  # noqa: BLE001 - 재무점수가 실패해도 시세 감시는 계속
+        note("재무점수 갱신을 건너뜁니다: %s" % exc)
 
     save_state(state_dir, payload)
 

@@ -356,7 +356,78 @@
     border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
   }
   .modal .mrow .primary { background: var(--up); border-color: transparent; color: #04140d; }
-</style>
+
+  /* ---------- 즐겨찾기(★) ---------- */
+  .star {
+    flex: none; width: 26px; height: 26px; margin: -3px -4px -3px 2px;
+    border: 0; background: none; color: var(--dim); font-size: 17px; line-height: 1;
+    cursor: pointer; font-family: inherit; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .star.on { color: var(--amber); }
+  .star:active { transform: scale(.86); }
+  .chip.fav[aria-pressed="true"] { background: var(--amber); color: #2a1a00; }
+
+  /* ---------- 뉴스 · 재무 배지 ---------- */
+  .foot button.linkish, .fin {
+    font-size: 12px; font-weight: 600; color: var(--text); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
+    background: var(--panel-2); font-family: inherit; cursor: pointer;
+  }
+  .fin { font-family: var(--mono); letter-spacing: -.2px; }
+  .fin.good { color: var(--up); border-color: rgba(22,199,132,.45); background: rgba(22,199,132,.10); }
+  .fin.mid { color: var(--amber); border-color: rgba(242,169,59,.45); background: rgba(242,169,59,.10); }
+  .fin.weak { color: var(--down); border-color: rgba(239,77,90,.45); background: rgba(239,77,90,.10); }
+  .fin.na { color: var(--dim); }
+  .spark-btn { margin-left: auto; flex: none; border: 0; background: none; padding: 0; cursor: pointer; }
+  .spark-btn .spark { margin-left: 0; }
+
+  /* ---------- 정보 모달 (차트·재무·뉴스) ---------- */
+  .modal.wide { max-width: 640px; }
+  .modal .close-x {
+    position: absolute; top: 10px; right: 12px; border: 0; background: none;
+    color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .modal { position: relative; }
+  .chart-box { margin: 6px 0 4px; }
+  .chart-box svg { display: block; width: 100%; height: auto; }
+  .chart-legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px;
+    color: var(--muted); font-family: var(--mono); margin-top: 6px;
+  }
+  .chart-legend b { color: var(--text); font-weight: 700; }
+  .fin-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px; margin: 4px 0 10px;
+  }
+  .fin-grid .fg { min-width: 0; }
+  .fin-grid .fg .k { font-size: 10.5px; color: var(--dim); }
+  .fin-grid .fg .v { font-family: var(--mono); font-size: 14px; font-weight: 700; margin-top: 1px; }
+  .fin-grid .fg .v small { font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+  .fin-score {
+    display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px;
+  }
+  .fin-score .big { font-family: var(--mono); font-size: 30px; font-weight: 700; line-height: 1; }
+  .fin-score .big.good { color: var(--up); }
+  .fin-score .big.mid { color: var(--amber); }
+  .fin-score .big.weak { color: var(--down); }
+  .fin-score .meta { font-size: 11.5px; color: var(--muted); }
+  .basis { margin: 0 0 8px; padding: 0; list-style: none; }
+  .basis li {
+    font-size: 11.5px; color: var(--muted); font-family: var(--mono);
+    padding: 2px 0; border-bottom: 1px dotted var(--line);
+  }
+  .news-list { display: flex; flex-direction: column; gap: 2px; max-height: 58vh; overflow: auto; }
+  .news-item {
+    display: block; padding: 9px 2px; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--text);
+  }
+  .news-item:last-child { border-bottom: 0; }
+  .news-item .t { font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .news-item .m { font-size: 10.5px; color: var(--dim); font-family: var(--mono); margin-top: 3px; }
+  .news-item .b { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+  .news-empty { font-size: 12.5px; color: var(--muted); padding: 18px 4px; text-align: center; }
+  .modal p.src { font-size: 10.5px; color: var(--dim); margin: 6px 0 0; }</style>
 </head>
 <body>
 <header>
@@ -412,6 +483,15 @@
   </div>
 </div>
 
+<div class="modal-bg" id="infoBg" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="modal wide">
+    <button class="close-x" id="infoClose" type="button" aria-label="닫기">×</button>
+    <h3 id="infoTitle"></h3>
+    <div id="infoBody"></div>
+    <div class="mrow" id="infoRow"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -419,7 +499,9 @@
   var CLS = { "반등초입": "reb", "바닥다지기": "base", "하락중": "fall", "상승/기타": "other" };
   var KEY_EX = "ipoBottom.excluded.v1";
   var KEY_WATCH = "ipoBottom.watch.v1";
-  var state = { data: null, filter: "전체", busy: false, names: null, nameList: [], loading: false, fx: null };
+  var KEY_FAV = "ipoBottom.fav.v1.";   // 종목마다 따로 저장한다(코드 하나 = 키 하나)
+  var state = { data: null, filter: "전체", busy: false, names: null, nameList: [], loading: false, fx: null,
+                charts: null, chartsPromise: null, finance: null, financePromise: null };
 
   var el = {
     stamp: document.getElementById("stamp"),
@@ -442,8 +524,21 @@
     modalTitle: document.getElementById("modalTitle"),
     modalBody: document.getElementById("modalBody"),
     modalSnip: document.getElementById("modalSnip"),
-    modalRow: document.getElementById("modalRow")
+    modalRow: document.getElementById("modalRow"),
+    infoBg: document.getElementById("infoBg"),
+    infoTitle: document.getElementById("infoTitle"),
+    infoBody: document.getElementById("infoBody"),
+    infoRow: document.getElementById("infoRow"),
+    infoClose: document.getElementById("infoClose")
   };
+
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("on"); }, 2600);
+  }
 
   /* ------------------------------------------------------------ repo links */
   function repoInfo() {
@@ -480,6 +575,30 @@
     return set;
   }
   function localWatch() { return readStore(KEY_WATCH); }
+
+  /* 즐겨찾기 — 종목 코드마다 키를 따로 둔다(값은 "1"). page를 다시 열어도 남는다. */
+  function isFav(code) {
+    try { return localStorage.getItem(KEY_FAV + code) === "1"; } catch (e) { return false; }
+  }
+  function setFav(code, on) {
+    try {
+      if (on) localStorage.setItem(KEY_FAV + code, "1");
+      else localStorage.removeItem(KEY_FAV + code);
+    } catch (e) { /* 사생활 모드 등 */ }
+  }
+  function favCodes() {
+    var out = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(KEY_FAV) === 0 && localStorage.getItem(k) === "1") {
+          out[k.slice(KEY_FAV.length)] = 1;
+        }
+      }
+    } catch (e) { /* 무시 */ }
+    return out;
+  }
+  function favCount() { return Object.keys(favCodes()).length; }
 
   /* ------------------------------------------------------------ format */
   function num(v, d) {
@@ -719,7 +838,26 @@
       var dot = document.createElement("span"); dot.className = "pulse"; badge.appendChild(dot);
     }
     badge.appendChild(document.createTextNode(s.status));
-    r1.appendChild(nm); r1.appendChild(mk); r1.appendChild(badge);
+    var star = document.createElement("button");
+    star.type = "button";
+    var on = isFav(s.code);
+    star.className = "star" + (on ? " on" : "");
+    star.textContent = on ? "★" : "☆";
+    star.title = on ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기";
+    star.setAttribute("aria-label", s.name + (on ? " 즐겨찾기 해제" : " 즐겨찾기 추가"));
+    star.setAttribute("aria-pressed", on ? "true" : "false");
+    star.addEventListener("click", function () {
+      var next = !isFav(s.code);
+      setFav(s.code, next);
+      star.className = "star" + (next ? " on" : "");
+      star.textContent = next ? "★" : "☆";
+      star.title = next ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기";
+      star.setAttribute("aria-pressed", next ? "true" : "false");
+      toast((s.name || s.code) + (next ? " 즐겨찾기에 담았습니다" : " 즐겨찾기에서 뺐습니다"));
+      renderFilters(state.data);
+      if (!next && state.filter === "즐겨찾기") renderGrid(state.data);
+    });
+    r1.appendChild(nm); r1.appendChild(mk); r1.appendChild(badge); r1.appendChild(star);
 
     var sub = document.createElement("div"); sub.className = "sub";
     sub.textContent = s.code + " · " + (s.listed_at ? listedShort(s.listed_at) + " 상장 · " : "") + (s.trading_days || 0) + "거래일";
@@ -734,7 +872,13 @@
     chg.textContent = (s.change_pct > 0 ? "▲ " : s.change_pct < 0 ? "▼ " : "") +
       pct(Math.abs(s.change_pct || 0)).replace("+", "");
     r2.appendChild(price); r2.appendChild(chg);
-    r2.appendChild(sparkline(s.spark, (s.gap_ma5_pct === null || s.gap_ma5_pct === undefined || s.gap_ma5_pct >= 0)));
+    var sparkBtn = document.createElement("button");
+    sparkBtn.type = "button"; sparkBtn.className = "spark-btn";
+    sparkBtn.title = s.name + " · 최근 6개월 일봉 차트";
+    sparkBtn.setAttribute("aria-label", s.name + " 6개월 차트 열기");
+    sparkBtn.appendChild(sparkline(s.spark, (s.gap_ma5_pct === null || s.gap_ma5_pct === undefined || s.gap_ma5_pct >= 0)));
+    sparkBtn.addEventListener("click", function () { openChart(s); });
+    r2.appendChild(sparkBtn);
 
     var met = document.createElement("div"); met.className = "metrics";
     met.appendChild(metric("신저가", num(s.low) + "원", mmdd(s.low_date)));
@@ -794,6 +938,33 @@
     link.target = "_blank"; link.rel = "noopener";
     link.textContent = "네이버 금융 ↗";
     foot.appendChild(link);
+
+    var newsBtn = document.createElement("button");
+    newsBtn.type = "button"; newsBtn.className = "linkish"; newsBtn.textContent = "뉴스";
+    newsBtn.title = s.name + " 최신 뉴스 (네이버 뉴스·최신순) — 새 창으로 열립니다";
+    newsBtn.addEventListener("click", function () { openNaverNews(s); });
+    foot.appendChild(newsBtn);
+
+    var chartBtn = document.createElement("button");
+    chartBtn.type = "button"; chartBtn.className = "linkish"; chartBtn.textContent = "6개월 차트";
+    chartBtn.title = s.name + " 최근 6개월 일봉 차트";
+    chartBtn.addEventListener("click", function () { openChart(s); });
+    foot.appendChild(chartBtn);
+
+    var fin = document.createElement("button");
+    fin.type = "button";
+    if (typeof s.fin_score === "number") {
+      var grade = s.fin_grade || (s.fin_score >= 70 ? "good" : (s.fin_score >= 40 ? "mid" : "weak"));
+      fin.className = "fin " + grade;
+      fin.textContent = "재무 " + s.fin_score + "점";
+      fin.title = "재무제표로 매긴 1~99점 (수익성 50 · 안정성 30 · 성장성 20). 누르면 상세";
+    } else {
+      fin.className = "fin na";
+      fin.textContent = "재무 –";
+      fin.title = s.fin_note || "공개된 재무제표가 없습니다";
+    }
+    fin.addEventListener("click", function () { openFinance(s); });
+    foot.appendChild(fin);
     if (s.sector) {
       var sec = document.createElement("span");
       sec.className = "sector";
@@ -857,7 +1028,10 @@
     var counts = { "반등초입": 0, "바닥다지기": 0, "하락중": 0, "상승/기타": 0 };
     rows.forEach(function (s) { if (counts[s.status] !== undefined) counts[s.status]++; });
     el.filters.textContent = "";
-    var items = [{ key: "전체", n: rows.length, cls: "" }].concat(STATUS.map(function (s) {
+    var favs = favCodes();
+    var favRows = rows.filter(function (s) { return favs[s.code]; }).length;
+    var items = [{ key: "전체", n: rows.length, cls: "" },
+                 { key: "즐겨찾기", n: favRows, cls: "fav" }].concat(STATUS.map(function (s) {
       return { key: s, n: counts[s] || 0, cls: CLS[s] === "reb" ? "sig" : "" };
     }));
     items.forEach(function (it) {
@@ -866,7 +1040,7 @@
       b.className = "chip " + it.cls;
       b.setAttribute("role", "tab");
       b.setAttribute("aria-pressed", String(state.filter === it.key));
-      b.appendChild(document.createTextNode(it.key));
+      b.appendChild(document.createTextNode(it.key === "즐겨찾기" ? "★ 즐겨찾기" : it.key));
       var n = document.createElement("span"); n.className = "n"; n.textContent = it.n;
       b.appendChild(n);
       b.addEventListener("click", function () { state.filter = it.key; renderFilters(state.data); renderGrid(state.data); });
@@ -896,14 +1070,19 @@
       if (ai !== bi) return ai - bi;
       return (b.hold_days || 0) - (a.hold_days || 0) || ((b.vol_ratio || 0) - (a.vol_ratio || 0));
     });
-    if (state.filter !== "전체") rows = rows.filter(function (s) { return s.status === state.filter; });
+    if (state.filter === "즐겨찾기") {
+      var favs = favCodes();
+      rows = rows.filter(function (s) { return favs[s.code]; });
+    } else if (state.filter !== "전체") rows = rows.filter(function (s) { return s.status === state.filter; });
     el.grid.textContent = "";
     if (!rows.length) {
       var e = document.createElement("div");
       e.className = "empty";
-      e.textContent = state.filter === "전체"
-        ? "이 조건에 해당하는 종목이 없습니다."
-        : "이 상태에 해당하는 종목이 없습니다.";
+      e.textContent = state.filter === "즐겨찾기"
+        ? "즐겨찾기한 종목이 없습니다. 카드 오른쪽 위 ☆를 누르면 여기에 모입니다."
+        : (state.filter === "전체"
+          ? "이 조건에 해당하는 종목이 없습니다."
+          : "이 상태에 해당하는 종목이 없습니다.");
       el.grid.appendChild(e);
       return;
     }
@@ -932,6 +1111,7 @@
       (fails ? " · 시세 누락 " + fails + "건" + (stale ? "(이전 값 " + stale + "건)" : "") : ""),
       "목표밸류 = DART 증권신고서(발행조건확정)의 할인 전 주당 평가가액 · 기술특례는 미래 추정실적 현재가치 기준이라 시나리오 값 · 증권신고서가 없는 종목은 –",
       "유통물량 = DART 증권신고서(발행조건확정)의 상장일 유통가능물량에서 기관 의무보유확약 배정분을 뺀 뒤, 해제일이 지난 물량을 더한 값 · 유통금액 = 현재가 × 유통물량 · 해제 일정은 같은 신고서의 누적 유통가능표와 증권발행실적보고서의 확약기간별 배정현황에서 계산",
+      "재무 점수 = 금감원 OpenDART 재무제표(최신 분기·반기·사업보고서)로 매긴 1~99점 — 수익성 50(영업·순이익 흑자, 이익률, 전년 대비 개선) · 안정성 30(부채비율, 현금여력, 유동비율) · 성장성 20(매출 성장률). 배지를 누르면 상세, ★는 즐겨찾기(이 브라우저 저장), 스파크라인이나 ‘6개월 차트’를 누르면 6개월 일봉이 열립니다",
       "반등초입 = 5거래일 이상 신저가 미갱신 + 양봉 & 5일선 위 + 거래량 5일 평균 1.5배 이상. 참고용 정보입니다."
     ];
     lines.forEach(function (t, i) {
@@ -1042,6 +1222,283 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(okMessage); }, fallback);
     } else fallback();
+  }
+
+  /* ------------------------------------------------------------ info modal */
+  function closeInfo() { el.infoBg.classList.remove("on"); }
+  el.infoClose.addEventListener("click", closeInfo);
+  el.infoBg.addEventListener("click", function (ev) { if (ev.target === el.infoBg) closeInfo(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { closeInfo(); closeModal(); }
+  });
+
+  function openInfo(title, fill, actions) {
+    el.infoTitle.textContent = title;
+    el.infoBody.textContent = "";
+    el.infoRow.textContent = "";
+    fill(el.infoBody);
+    (actions || []).forEach(function (a) {
+      var node;
+      if (a.href) {
+        node = document.createElement("a");
+        node.href = a.href; node.target = "_blank"; node.rel = "noopener";
+        node.textContent = a.label;
+        if (a.primary) node.className = "primary";
+      } else {
+        node = document.createElement("button");
+        node.type = "button"; node.textContent = a.label;
+        node.addEventListener("click", a.onClick || closeInfo);
+        if (a.primary) node.className = "primary";
+      }
+      el.infoRow.appendChild(node);
+    });
+    var close = document.createElement("button");
+    close.type = "button"; close.textContent = "닫기";
+    close.addEventListener("click", closeInfo);
+    el.infoRow.appendChild(close);
+    el.infoBg.classList.add("on");
+  }
+
+  /* 뉴스 — 네이버 뉴스 검색을 최신순(sort=1) 팝업 창으로 연다. */
+  function naverNewsUrl(name) {
+    return "https://search.naver.com/search.naver?where=news&query=" +
+      encodeURIComponent(name) + "&sort=1";
+  }
+  function openNaverNews(s) {
+    var url = naverNewsUrl(s.name);
+    var win = window.open(url, "news_" + s.code, "width=520,height=760,scrollbars=yes,resizable=yes");
+    if (win) { try { win.focus(); } catch (e) { /* 무시 */ } return; }
+    // 팝업이 막히면 같은 창으로 연다.
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.click();
+  }
+
+  /* ------------------------------------------------------------ 6개월 차트 */
+  function loadCharts() {
+    if (state.charts) return Promise.resolve(state.charts);
+    if (!state.chartsPromise) {
+      state.chartsPromise = fetchJSON("data/charts.json")
+        .then(function (d) { state.charts = (d && d.items) || {}; return state.charts; })
+        .catch(function () { state.charts = {}; return state.charts; });
+    }
+    return state.chartsPromise;
+  }
+
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+
+  function drawChart(bars) {
+    var W = 600, PADL = 8, PADR = 56, PADT = 12, PADB = 20, VOLH = 46, GAP = 12;
+    var priceH = 220 - PADT - PADB - VOLH - GAP;
+    var H = PADT + priceH + GAP + VOLH + PADB;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "일봉 차트" });
+    var highs = bars.map(function (b) { return b[2]; });
+    var lows = bars.map(function (b) { return b[3]; });
+    var closes = bars.map(function (b) { return b[4]; });
+    var vols = bars.map(function (b) { return b[5]; });
+    var hi = Math.max.apply(null, highs);
+    var lo = Math.min.apply(null, lows);
+    var vmax = Math.max.apply(null, vols) || 1;
+    var span = hi - lo || 1;
+    var innerW = W - PADL - PADR;
+    var step = innerW / bars.length;
+    var bw = Math.max(0.9, step * 0.62);
+    function y(v) { return PADT + (hi - v) / span * priceH; }
+
+    // 가로선 + 가격 축
+    [hi, (hi + lo) / 2, lo].forEach(function (v) {
+      svg.appendChild(svgEl("line", {
+        x1: PADL, x2: PADL + innerW, y1: y(v), y2: y(v),
+        stroke: "var(--line)", "stroke-width": "0.8", "stroke-dasharray": "3 4"
+      }));
+      var t = svgEl("text", {
+        x: PADL + innerW + 6, y: y(v) + 3.5, fill: "var(--dim)",
+        "font-size": "9", "font-family": "JetBrains Mono, monospace"
+      });
+      t.textContent = num(v);
+      svg.appendChild(t);
+    });
+
+    var lowIdx = lows.indexOf(lo);
+    bars.forEach(function (b, i) {
+      var cx = PADL + step * (i + 0.5);
+      var up = b[4] >= b[1];
+      var color = up ? "var(--up)" : "var(--down)";
+      svg.appendChild(svgEl("line", {
+        x1: cx, x2: cx, y1: y(b[2]), y2: y(b[3]), stroke: color,
+        "stroke-width": Math.max(0.6, step * 0.14), "stroke-linecap": "round"
+      }));
+      var top = y(Math.max(b[1], b[4]));
+      var bot = y(Math.min(b[1], b[4]));
+      svg.appendChild(svgEl("rect", {
+        x: cx - bw / 2, y: top, width: bw, height: Math.max(0.8, bot - top), fill: color
+      }));
+      var vh = (b[5] / vmax) * VOLH;
+      svg.appendChild(svgEl("rect", {
+        x: cx - bw / 2, y: PADT + priceH + GAP + VOLH - vh, width: bw, height: vh,
+        fill: color, opacity: "0.30"
+      }));
+    });
+
+    // 신저가 지점
+    if (lowIdx >= 0) {
+      svg.appendChild(svgEl("circle", {
+        cx: PADL + step * (lowIdx + 0.5), cy: y(lo), r: "3",
+        fill: "var(--amber)", stroke: "var(--panel)", "stroke-width": "1"
+      }));
+    }
+
+    // 날짜 축 (처음·중간·끝)
+    [0, Math.floor(bars.length / 2), bars.length - 1].forEach(function (i, k) {
+      var t = svgEl("text", {
+        x: PADL + step * (i + 0.5), y: H - 6, fill: "var(--dim)",
+        "font-size": "9", "font-family": "JetBrains Mono, monospace",
+        "text-anchor": k === 0 ? "start" : (k === 2 ? "end" : "middle")
+      });
+      t.textContent = mmdd(bars[i][0]);
+      svg.appendChild(t);
+    });
+    return svg;
+  }
+
+  function chartLegend(bars) {
+    var first = bars[0], last = bars[bars.length - 1];
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    var change = first[4] ? ((last[4] / first[4] - 1) * 100) : null;
+    var parts = [
+      ["기간", mmdd(first[0]) + " ~ " + mmdd(last[0]) + " (" + bars.length + "거래일)"],
+      ["현재", num(last[4]) + "원"],
+      ["구간 등락", change === null ? "–" : (change > 0 ? "+" : "") + change.toFixed(1) + "%"],
+      ["최고", num(Math.max.apply(null, bars.map(function (b) { return b[2]; }))) + "원"],
+      ["최저", num(Math.min.apply(null, bars.map(function (b) { return b[3]; }))) + "원"]
+    ];
+    parts.forEach(function (p) {
+      var s = document.createElement("span");
+      s.appendChild(document.createTextNode(p[0] + " "));
+      var b = document.createElement("b"); b.textContent = p[1];
+      s.appendChild(b);
+      box.appendChild(s);
+    });
+    return box;
+  }
+
+  function openChart(s) {
+    openInfo(s.name + " · 최근 6개월 일봉", function (body) {
+      var box = document.createElement("div");
+      box.className = "chart-box";
+      box.textContent = "차트를 불러오는 중…";
+      body.appendChild(box);
+      loadCharts().then(function (items) {
+        var bars = items && items[s.code];
+        box.textContent = "";
+        if (!bars || bars.length < 2) {
+          box.className = "news-empty";
+          box.textContent = "차트 일봉이 아직 없습니다. 다음 자동 갱신(data/charts.json) 뒤에 보입니다.";
+          return;
+        }
+        box.className = "chart-box";
+        box.appendChild(drawChart(bars));
+        box.appendChild(chartLegend(bars));
+        var p = document.createElement("p");
+        p.className = "src";
+        p.textContent = "네이버 금융 일봉 · 카드의 미니 스파크라인은 최근 20거래일, 여기는 최대 160거래일(약 6~7개월)입니다. · " +
+          "최저점은 주황 점";
+        box.appendChild(p);
+      });
+    }, [{ label: "네이버 금융 차트 ↗", href: s.naver_url || naverUrl(s.code), primary: true }]);
+  }
+
+  /* ------------------------------------------------------------ 재무 상세 */
+  function loadFinance() {
+    if (state.finance) return Promise.resolve(state.finance);
+    if (!state.financePromise) {
+      state.financePromise = fetchJSON("data/dart_finance.json")
+        .then(function (d) { state.finance = (d && d.items) || {}; return state.finance; })
+        .catch(function () { state.finance = {}; return state.finance; });
+    }
+    return state.financePromise;
+  }
+
+  function moneyCell(k, value, extra) {
+    var g = document.createElement("div"); g.className = "fg";
+    var kk = document.createElement("div"); kk.className = "k"; kk.textContent = k;
+    var vv = document.createElement("div"); vv.className = "v";
+    vv.textContent = value === null || value === undefined ? "–" : eokAmt(value);
+    if (extra) { var sm = document.createElement("small"); sm.textContent = extra; vv.appendChild(sm); }
+    g.appendChild(kk); g.appendChild(vv);
+    if (value !== null && value !== undefined) g.title = num(value) + "원";
+    return g;
+  }
+
+  function rateCell(k, value, suffix) {
+    var g = document.createElement("div"); g.className = "fg";
+    var kk = document.createElement("div"); kk.className = "k"; kk.textContent = k;
+    var vv = document.createElement("div"); vv.className = "v";
+    vv.textContent = value === null || value === undefined ? "–" : (Number(value).toFixed(1) + (suffix || "%"));
+    if (value !== null && value !== undefined) vv.className += " " + tone(value);
+    g.appendChild(kk); g.appendChild(vv);
+    return g;
+  }
+
+  function openFinance(s) {
+    var head = typeof s.fin_score === "number" ? ("재무 " + s.fin_score + "점") : "재무 점수 없음";
+    openInfo(s.name + " · " + head, function (body) {
+      var box = document.createElement("div");
+      box.textContent = "불러오는 중…";
+      box.className = "news-empty";
+      body.appendChild(box);
+      loadFinance().then(function (items) {
+        var f = items && items[s.code];
+        box.textContent = "";
+        box.className = "";
+        if (!f) {
+          box.className = "news-empty";
+          box.textContent = s.fin_note || "이 종목의 재무제표 자료가 아직 없습니다.";
+          return;
+        }
+        var score = document.createElement("div");
+        score.className = "fin-score";
+        var big = document.createElement("div");
+        var grade = f.grade || (f.score >= 70 ? "good" : (f.score >= 40 ? "mid" : "weak"));
+        big.className = "big " + (typeof f.score === "number" ? grade : "");
+        big.textContent = typeof f.score === "number" ? f.score + "점" : "–";
+        var meta = document.createElement("div"); meta.className = "meta";
+        meta.textContent = [f.period_label, f.fs_label ? f.fs_label + "재무제표" : "",
+          "수익성 50 · 안정성 30 · 성장성 20"].filter(Boolean).join(" · ");
+        score.appendChild(big); score.appendChild(meta);
+        box.appendChild(score);
+
+        var m = f.metrics || {};
+        var r = f.ratios || {};
+        var grid = document.createElement("div"); grid.className = "fin-grid";
+        grid.appendChild(moneyCell("매출액", m.revenue));
+        grid.appendChild(moneyCell("영업이익", m.operating, r.op_margin === null || r.op_margin === undefined ? "" : Number(r.op_margin).toFixed(1) + "%"));
+        grid.appendChild(moneyCell("당기순이익", m.net, r.net_margin === null || r.net_margin === undefined ? "" : Number(r.net_margin).toFixed(1) + "%"));
+        grid.appendChild(rateCell("부채비율", r.debt_ratio));
+        grid.appendChild(moneyCell("현금성자산", m.cash));
+        grid.appendChild(rateCell("매출 성장률", r.revenue_growth));
+        box.appendChild(grid);
+
+        if ((f.basis || []).length) {
+          var ul = document.createElement("ul"); ul.className = "basis";
+          f.basis.forEach(function (line) {
+            var li = document.createElement("li"); li.textContent = line;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+        var note = document.createElement("p");
+        note.className = "src";
+        note.textContent = (f.note ? f.note + " · " : "") +
+          "금융감독원 OpenDART 재무제표(" + (f.period_label || "") + ", " + (f.fs_label || "") + ") 기준 · 괄호 안은 항목별 배점";
+        box.appendChild(note);
+      });
+    }, [{ label: "DART 공시 ↗", href: "https://dart.fss.or.kr/", primary: true }]);
   }
 
   /* ------------------------------------------------------------ add / hide */
