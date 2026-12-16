@@ -636,19 +636,19 @@
     var k1 = document.createElement("div"); k1.className = "k"; k1.textContent = "현재 유통금액";
     var v1 = document.createElement("div"); v1.className = "v";
     v1.textContent = eokAmt(s.current_float_amount);
-    var s1 = document.createElement("small");
-    s1.textContent = s.current_float_amount ? "현재가 기준" : "";
     c1.appendChild(k1); c1.appendChild(v1);
-    c1.title = "현재가 × 현재 유통물량";
+    c1.title = "현재가 × 현재 유통물량 = " + num(s.current_float_amount) + "원";
 
     var c2 = document.createElement("div"); c2.className = "fl-cell";
     var k2 = document.createElement("div"); k2.className = "k"; k2.textContent = "현재 유통물량";
     var v2 = document.createElement("div"); v2.className = "v";
-    v2.textContent = num(s.current_float_shares);
+    v2.textContent = munShares(s.current_float_shares);
     var s2 = document.createElement("small");
-    s2.textContent = "주 · " + pctTxt(s.current_float_pct);
+    s2.textContent = pctTxt(s.current_float_pct);
+    v2.appendChild(s2);
     c2.appendChild(k2); c2.appendChild(v2);
-    c2.title = "총 상장주식수 " + num(s.total_shares) + "주 중 " + pctTxt(s.current_float_pct);
+    c2.title = "현재 유통 " + num(s.current_float_shares) + "주 · 총 상장주식수 " +
+      num(s.total_shares) + "주 중 " + pctTxt(s.current_float_pct);
     top.appendChild(c1); top.appendChild(c2);
     box.appendChild(top);
 
