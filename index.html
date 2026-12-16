@@ -212,6 +212,47 @@
   }
   .foot .stale { font-size: 10.5px; color: var(--amber); }
 
+  /* ---------- 유통물량 · 의무보유확약 ---------- */
+  .fl { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 9px; }
+  .fl-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .fl-cell { min-width: 0; }
+  .fl-cell .k { font-size: 10.5px; color: var(--dim); letter-spacing: -.1px; }
+  .fl-cell .v {
+    font-family: var(--mono); font-size: 15.5px; font-weight: 700; line-height: 1.2;
+    font-variant-numeric: tabular-nums; margin-top: 1px;
+  }
+  .fl-cell .v small {
+    font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 500;
+    color: var(--muted); margin-left: 3px;
+  }
+  .fl-next {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+    margin-top: 8px; padding: 7px 9px; border-radius: 10px;
+    background: var(--panel-2); border: 1px solid var(--line);
+  }
+  .fl-next.hot { border-color: rgba(242, 169, 59, .48); background: rgba(242, 169, 59, .10); }
+  .fl-next .k { font-size: 10.5px; color: var(--dim); }
+  .fl-next b { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--amber); }
+  .fl-next i {
+    font-style: normal; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--amber); opacity: .9;
+  }
+  .fl-next em { font-style: normal; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .fl-next .lab { font-size: 10.5px; color: var(--muted); }
+  .lk-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .lk {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    font-size: 10.5px; font-family: var(--mono); color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px;
+    background: var(--panel-2); white-space: nowrap;
+  }
+  .lk b { color: var(--text); font-weight: 700; }
+  .lk em { font-style: normal; color: var(--slate); font-weight: 700; }
+  .lk .lkn { color: var(--dim); }
+  .lk.done { opacity: .42; }
+  .lk.done b { text-decoration: line-through; }
+  .fl-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
+
   .empty {
     text-align: center; color: var(--muted); font-size: 13px;
     padding: 42px 10px; border: 1px dashed var(--line); border-radius: var(--radius);
@@ -378,7 +419,7 @@
   var CLS = { "반등초입": "reb", "바닥다지기": "base", "하락중": "fall", "상승/기타": "other" };
   var KEY_EX = "ipoBottom.excluded.v1";
   var KEY_WATCH = "ipoBottom.watch.v1";
-  var state = { data: null, filter: "전체", busy: false, names: null, nameList: [], loading: false };
+  var state = { data: null, filter: "전체", busy: false, names: null, nameList: [], loading: false, fx: null };
 
   var el = {
     stamp: document.getElementById("stamp"),
@@ -515,6 +556,156 @@
   }
 
   /* ------------------------------------------------------------ cards */
+  /* ---------- 유통물량 · 유통금액 · 의무보유확약 ---------- */
+  function eokAmt(v) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    if (v >= 1e12) return (v / 1e12).toFixed(2).replace(/\.?0+$/, "") + "조";
+    var e = v / 1e8;
+    if (e >= 100) return num(Math.round(e)) + "억";
+    if (e >= 10) return e.toFixed(1).replace(/\.0$/, "") + "억";
+    return e.toFixed(2).replace(/0$/, "") + "억";
+  }
+  function munShares(v) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    if (v >= 1e8) return (v / 1e8).toFixed(2).replace(/\.?0+$/, "") + "억주";
+    if (v >= 1e4) return (v / 1e4).toFixed(v >= 1e6 ? 0 : 1).replace(/\.0$/, "") + "만주";
+    return num(v) + "주";
+  }
+  function mdOf(iso) {
+    var s = String(iso || "");
+    if (s.length < 10) return "–";
+    return Number(s.slice(5, 7)) + "/" + Number(s.slice(8, 10));
+  }
+  function ddayTxt(n) {
+    if (n === null || n === undefined || isNaN(n)) return "";
+    return n > 0 ? "D-" + n : (n === 0 ? "D-day" : "해제");
+  }
+  function pctTxt(v) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    return Number(v).toFixed(1) + "%";
+  }
+
+  /* 현재 유통금액·유통물량과 의무보유 해제 일정 블록.
+     해제 회차마다 날짜·당시 물량·총주식수 대비 비율을 함께 보여 준다. */
+  /* 해제 일정은 latest.json 을 가볍게 두려고 dart_float.json(캐시)에서 따로 읽는다.
+     여기서 총주식수 대비 비율과 해제 여부를 계산해 카드에 붙인다. */
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1); if (m.length < 2) m = "0" + m;
+    var dd = String(d.getDate()); if (dd.length < 2) dd = "0" + dd;
+    return d.getFullYear() + "-" + m + "-" + dd;
+  }
+  function eventsOf(s) {
+    var evs = (state.fx && state.fx[s.code]) || s.lockup_events || [];
+    var today = todayISO();
+    return evs.map(function (e) {
+      var pct = (e.pct !== null && e.pct !== undefined) ? e.pct
+        : (s.total_shares ? (e.shares / s.total_shares) * 100 : null);
+      return {
+        date: e.date, label: e.label, shares: e.shares, pct: pct,
+        source: e.source, holders: e.holders || [],
+        released: e.date ? String(e.date) <= today : false
+      };
+    });
+  }
+  function mergeFloat(raw) {
+    var items = (raw && raw.items) || {};
+    var out = {};
+    Object.keys(items).forEach(function (code) {
+      var it = items[code] || {};
+      var evs = it.lockup_events || it;
+      if (Array.isArray(evs)) out[code] = evs;
+    });
+    state.fx = out;
+    if (state.data) renderGrid(state.data);
+  }
+
+  function floatBlock(s) {
+    var box = document.createElement("div"); box.className = "fl";
+    var has = s.current_float_shares !== null && s.current_float_shares !== undefined &&
+      s.current_float_shares > 0;
+    if (!has) {
+      var na = document.createElement("div"); na.className = "fl-note";
+      na.textContent = s.float_note || "증권신고서 유통물량 정보 없음(공모 없는 재상장·이전상장 등)";
+      box.appendChild(na);
+      return box;
+    }
+    var top = document.createElement("div"); top.className = "fl-top";
+
+    var c1 = document.createElement("div"); c1.className = "fl-cell";
+    var k1 = document.createElement("div"); k1.className = "k"; k1.textContent = "현재 유통금액";
+    var v1 = document.createElement("div"); v1.className = "v";
+    v1.textContent = eokAmt(s.current_float_amount);
+    var s1 = document.createElement("small");
+    s1.textContent = s.current_float_amount ? "현재가 기준" : "";
+    c1.appendChild(k1); c1.appendChild(v1);
+    c1.title = "현재가 × 현재 유통물량";
+
+    var c2 = document.createElement("div"); c2.className = "fl-cell";
+    var k2 = document.createElement("div"); k2.className = "k"; k2.textContent = "현재 유통물량";
+    var v2 = document.createElement("div"); v2.className = "v";
+    v2.textContent = num(s.current_float_shares);
+    var s2 = document.createElement("small");
+    s2.textContent = "주 · " + pctTxt(s.current_float_pct);
+    c2.appendChild(k2); c2.appendChild(v2);
+    c2.title = "총 상장주식수 " + num(s.total_shares) + "주 중 " + pctTxt(s.current_float_pct);
+    top.appendChild(c1); top.appendChild(c2);
+    box.appendChild(top);
+
+    if (s.next_lockup_date) {
+      var hot = s.next_lockup_dday !== null && s.next_lockup_dday !== undefined &&
+        s.next_lockup_dday <= 7;
+      var nx = document.createElement("div"); nx.className = "fl-next" + (hot ? " hot" : "");
+      var nk = document.createElement("span"); nk.className = "k"; nk.textContent = "다음 해제";
+      var nb = document.createElement("b"); nb.textContent = mdOf(s.next_lockup_date);
+      var nd = document.createElement("i"); nd.textContent = ddayTxt(s.next_lockup_dday);
+      var nem = document.createElement("em");
+      nem.textContent = "+" + pctTxt(s.next_lockup_pct) + " (" + munShares(s.next_lockup_shares) + ")";
+      var nlab = document.createElement("span"); nlab.className = "lab";
+      nlab.textContent = [s.next_lockup_label, (s.next_lockup_sources || []).join("+")]
+        .filter(Boolean).join(" · ");
+      nx.appendChild(nk); nx.appendChild(nb); nx.appendChild(nd);
+      nx.appendChild(nem); nx.appendChild(nlab);
+      nx.title = "다음 의무보유 해제 " + s.next_lockup_date + " · " + (s.next_lockup_label || "") +
+        " · 총주식수 대비 " + pctTxt(s.next_lockup_pct) + " (" + num(s.next_lockup_shares) + "주)";
+      box.appendChild(nx);
+    } else if (s.total_shares && s.current_float_shares >= s.total_shares) {
+      var all = document.createElement("div"); all.className = "fl-note";
+      all.textContent = "남은 해제 일정 없음 · 전량 유통 중";
+      box.appendChild(all);
+    }
+
+    var evs = eventsOf(s);
+    if (evs.length) {
+      var list = document.createElement("div"); list.className = "lk-list";
+      evs.forEach(function (e) {
+        var chip = document.createElement("span");
+        chip.className = "lk" + (e.released ? " done" : "");
+        var b = document.createElement("b"); b.textContent = mdOf(e.date);
+        var lab = document.createElement("span"); lab.textContent = e.label || "";
+        var em = document.createElement("em");
+        em.textContent = (e.released ? "" : "+") + pctTxt(e.pct);
+        var sh = document.createElement("span"); sh.className = "lkn";
+        sh.textContent = munShares(e.shares);
+        chip.appendChild(b); chip.appendChild(lab); chip.appendChild(em); chip.appendChild(sh);
+        var who = (e.holders || []).join(", ");
+        chip.title = (e.released ? "해제됨 " : "예정 ") + e.date + " · " + (e.label || "") +
+          " · " + (e.source || "") + " " + num(e.shares) + "주" +
+          (who ? " (" + who + ")" : "") + " · 총주식수 대비 " + pctTxt(e.pct);
+        list.appendChild(chip);
+      });
+      box.appendChild(list);
+    }
+
+    var note = document.createElement("div"); note.className = "fl-note";
+    note.textContent = "유통물량 = 상장일 유통가능물량 - 기관 의무보유확약분 + 기간 지난 해제분" +
+      (s.initial_float_pct !== null && s.initial_float_pct !== undefined
+        ? " · 상장일 " + pctTxt(s.initial_float_pct) + " → 지금 " + pctTxt(s.current_float_pct)
+        : "");
+    box.appendChild(note);
+    return box;
+  }
+
   function card(s) {
     var c = document.createElement("article");
     c.className = "card " + (CLS[s.status] || "other");
@@ -632,7 +823,7 @@
     foot.appendChild(x);
 
     c.appendChild(r1); c.appendChild(sub); c.appendChild(r2);
-    c.appendChild(met); c.appendChild(gauge); c.appendChild(foot);
+    c.appendChild(met); c.appendChild(floatBlock(s)); c.appendChild(gauge); c.appendChild(foot);
     return c;
   }
 
@@ -740,6 +931,7 @@
       ((d.added_count || 0) ? " · 직접 추가 " + d.added_count + "건" : "") +
       (fails ? " · 시세 누락 " + fails + "건" + (stale ? "(이전 값 " + stale + "건)" : "") : ""),
       "목표밸류 = DART 증권신고서(발행조건확정)의 할인 전 주당 평가가액 · 기술특례는 미래 추정실적 현재가치 기준이라 시나리오 값 · 증권신고서가 없는 종목은 –",
+      "유통물량 = DART 증권신고서(발행조건확정)의 상장일 유통가능물량에서 기관 의무보유확약 배정분을 뺀 뒤, 해제일이 지난 물량을 더한 값 · 유통금액 = 현재가 × 유통물량 · 해제 일정은 같은 신고서의 누적 유통가능표와 증권발행실적보고서의 확약기간별 배정현황에서 계산",
       "반등초입 = 5거래일 이상 신저가 미갱신 + 양봉 & 5일선 위 + 거래량 5일 평균 1.5배 이상. 참고용 정보입니다."
     ];
     lines.forEach(function (t, i) {
@@ -937,6 +1129,12 @@
     el.refreshLabel.textContent = on ? "읽는 중" : "새로고침";
   }
 
+  function loadFloatEvents() {
+    fetchJSON("data/dart_float.json")
+      .then(function (d) { mergeFloat(d); })
+      .catch(function () { state.fx = state.fx || {}; });
+  }
+
   function loadQuiet() {
     if (state.busy) return Promise.resolve(null);
     setBusy(true);
@@ -983,6 +1181,7 @@
   });
 
   setBusy(true);
+  loadFloatEvents();
   loadNames().then(function () {
     return fetchJSON("data/latest.json").then(function (d) {
       if (!d || !d.stocks) throw new Error("empty");

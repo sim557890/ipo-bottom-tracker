@@ -111,6 +111,17 @@ def main():
     except Exception as exc:  # noqa: BLE001 - DART 조회가 실패해도 시세 갱신은 계속한다
         log("DART 목표밸류 갱신을 건너뜁니다: %s" % exc)
 
+    # 유통물량·유통금액·의무보유확약: data/dart_float.json에 없는 새 상장 종목만 조회한다.
+    # OPENDART_API_KEY(로컬 또는 GitHub Actions Secret)가 있을 때만 네트워크를 쓰고,
+    # 없으면 저장된 캐시로 현재 유통물량·다음 해제일만 다시 계산한다.
+    try:
+        _, float_added = engine.update_float(payload["stocks"], DATA, log=log)
+        payload["float_count"] = len([r for r in payload["stocks"] if r.get("current_float_shares")])
+        if float_added:
+            log("유통물량 캐시 갱신: +%d종목 (유통물량 %d)" % (float_added, payload["float_count"]))
+    except Exception as exc:  # noqa: BLE001 - 유통물량 조회가 실패해도 시세 갱신은 계속한다
+        log("유통물량 갱신을 건너뜁니다: %s" % exc)
+
     engine.write_json(LATEST, payload)
 
     try:
@@ -125,7 +136,7 @@ def main():
 
     counts = payload.get("counts", {})
     log(
-        "완료: %s · 감시 %d종목 · 반등초입 %d / 바닥다지기 %d / 하락중 %d / 상승·기타 %d · 누락 %d · 섹터 %d · 공모가 %d · 목표밸류 %d(기술특례 %d)"
+        "완료: %s · 감시 %d종목 · 반등초입 %d / 바닥다지기 %d / 하락중 %d / 상승·기타 %d · 누락 %d · 섹터 %d · 공모가 %d · 목표밸류 %d(기술특례 %d) · 유통물량 %d"
         % (
             payload["generated_at"],
             payload["total"],
@@ -138,6 +149,7 @@ def main():
             payload.get("ipo_count", 0),
             payload.get("dart_count", 0),
             payload.get("dart_tech_count", 0),
+            payload.get("float_count", 0),
         )
     )
     for line in [engine.signal_line(r) for r in payload.get("stocks", []) if r.get("status") == engine.STATUS_REBOUND]:

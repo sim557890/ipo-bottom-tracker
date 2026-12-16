@@ -1,0 +1,4299 @@
+{
+ "updated_at": "2026-12-16T17:53:00+09:00",
+ "source": "OpenDART [발행조건확정]증권신고서(지분증권·증권예탁증권) 유통물량 표 + 증권발행실적보고서 기관 의무보유확약 배정현황",
+ "description": "종목별 상장 당시 유통가능물량·주주별 매각제한(보호예수)·기관 의무보유확약 해제 일정 캐시. 현재 유통물량·유통금액·다음 해제일은 engine.py가 날짜 기준으로 계산한다.",
+ "items": {
+  "0015M0": {
+   "name": "디티에스",
+   "listed_at": "2026-10-23",
+   "total_shares": 14860005,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2250787,
+   "initial_float_pct": 15.12,
+   "inst_lockup_shares": 1019693,
+   "initial_float_free_shares": 1231094,
+   "lockup_events": [
+    {
+     "date": "2026-11-07",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 628360,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-23",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 187752,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-23",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 132106,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-23",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1018606,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-23",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 71475,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-23",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 3814038,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-06-23",
+     "label": "8개월",
+     "months": 8,
+     "days": 0,
+     "shares": 343660,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-08-23",
+     "label": "10개월",
+     "months": 10,
+     "days": 0,
+     "shares": 343660,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-10-23",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 515489,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-04-23",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 6573765,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-10-23",
+     "float_shares": 2250787,
+     "float_pct": 15.12
+    },
+    {
+     "label": "상장후 3개월뒤 유통가능",
+     "date": "2027-01-23",
+     "float_shares": 3269393,
+     "float_pct": 21.97
+    },
+    {
+     "label": "상장후 6개월뒤 유통가능",
+     "date": "2027-04-23",
+     "float_shares": 7083431,
+     "float_pct": 47.6
+    },
+    {
+     "label": "상장후 8개월뒤 유통가능",
+     "date": "2027-06-23",
+     "float_shares": 7427091,
+     "float_pct": 49.91
+    },
+    {
+     "label": "상장후 10개월뒤 유통가능",
+     "date": "2027-08-23",
+     "float_shares": 7770751,
+     "float_pct": 52.22
+    },
+    {
+     "label": "상장후 1년뒤 유통가능",
+     "date": "2027-10-23",
+     "float_shares": 8286240,
+     "float_pct": 55.68
+    },
+    {
+     "label": "상장후 30개월뒤 유통가능",
+     "date": "2029-04-23",
+     "float_shares": 14860005,
+     "float_pct": 99.85
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261012000308",
+   "perf_rcept_no": "20261016000472",
+   "checked_at": "2026-12-16T17:49:14+09:00"
+  },
+  "0147B0": {
+   "name": "래블업",
+   "listed_at": "2026-11-03",
+   "total_shares": 14565939,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 5172746,
+   "initial_float_pct": 35.51,
+   "inst_lockup_shares": 201000,
+   "initial_float_free_shares": 4971746,
+   "lockup_events": [
+    {
+     "date": "2026-11-18",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 160000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-03",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 754678,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-03",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 41000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-03",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 807315,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-03",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 21800,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-03",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 549400,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-11-03",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 3630000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-03",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 3630000,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-03",
+     "float_shares": 5172746,
+     "float_pct": 35.51
+    },
+    {
+     "label": "상장후 1개월 뒤 유통가능",
+     "date": "2026-12-03",
+     "float_shares": 5927424,
+     "float_pct": 40.69
+    },
+    {
+     "label": "상장후 3개월 뒤 유통가능",
+     "date": "2027-02-03",
+     "float_shares": 6734739,
+     "float_pct": 46.24
+    },
+    {
+     "label": "상장후 6개월 뒤 유통가능",
+     "date": "2027-05-03",
+     "float_shares": 6756539,
+     "float_pct": 46.39
+    },
+    {
+     "label": "상장후 1년 뒤 유통가능",
+     "date": "2027-11-03",
+     "float_shares": 7305939,
+     "float_pct": 50.16
+    },
+    {
+     "label": "상장후 2년 뒤 유통가능",
+     "date": "2028-11-03",
+     "float_shares": 10935939,
+     "float_pct": 75.08
+    },
+    {
+     "label": "상장후 3년 뒤 유통가능",
+     "date": "2029-11-03",
+     "float_shares": 14565939,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261021000334",
+   "perf_rcept_no": "20261027000261",
+   "checked_at": "2026-12-16T17:49:17+09:00"
+  },
+  "0162D0": {
+   "name": "동원파츠",
+   "listed_at": "2026-11-10",
+   "total_shares": 9271015,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2734201,
+   "initial_float_pct": 29.49,
+   "inst_lockup_shares": 1110353,
+   "initial_float_free_shares": 1623848,
+   "lockup_events": [
+    {
+     "date": "2026-11-25",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 478593,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-10",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 208446,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-10",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 415584,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-10",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 277056,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-10",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 269386,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-10",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 37735,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-10",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 153928,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-10",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 265439,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-05-10",
+     "label": "1년 6개월",
+     "months": 18,
+     "days": 0,
+     "shares": 831000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-11-10",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 225000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-05-10",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 4485000,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-10",
+     "float_shares": 2734201,
+     "float_pct": 29.49
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-12-10",
+     "float_shares": 3149785,
+     "float_pct": 33.97
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2027-01-10",
+     "float_shares": 3426841,
+     "float_pct": 36.96
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-02-10",
+     "float_shares": 3464576,
+     "float_pct": 37.37
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-05-10",
+     "float_shares": 3730015,
+     "float_pct": 40.23
+    },
+    {
+     "label": "상장 후 1년 6개월 뒤 유통가능",
+     "date": "2028-05-10",
+     "float_shares": 4561015,
+     "float_pct": 49.2
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능",
+     "date": "2028-11-10",
+     "float_shares": 4786015,
+     "float_pct": 51.62
+    },
+    {
+     "label": "상장 후 2년 6개월 뒤 유통가능",
+     "date": "2029-05-10",
+     "float_shares": 9271015,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261030000113",
+   "perf_rcept_no": "20261105000056",
+   "checked_at": "2026-12-16T17:49:20+09:00"
+  },
+  "179880": {
+   "name": "멜콘",
+   "listed_at": "2026-10-15",
+   "total_shares": 12600000,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 4346680,
+   "initial_float_pct": 34.5,
+   "inst_lockup_shares": 1349369,
+   "initial_float_free_shares": 2997311,
+   "lockup_events": [
+    {
+     "date": "2026-10-30",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 753847,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-15",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 255768,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 221616,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 75000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-15",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 118138,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-15",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 25000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-10-15",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 173880,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-04-15",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 7979440,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-10-15",
+     "float_shares": 4346680,
+     "float_pct": 34.5
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능 주식수",
+     "date": "2027-01-15",
+     "float_shares": 4421680,
+     "float_pct": 35.09
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-04-15",
+     "float_shares": 4446680,
+     "float_pct": 35.29
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능 주식수",
+     "date": "2027-10-15",
+     "float_shares": 4620560,
+     "float_pct": 36.67
+    },
+    {
+     "label": "상장 후 30개월 뒤 유통가능 주식수",
+     "date": "2029-04-15",
+     "float_shares": 12600000,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260929000191",
+   "perf_rcept_no": "20261007000189",
+   "checked_at": "2026-12-16T17:49:26+09:00"
+  },
+  "345290": {
+   "name": "영광와이케이엠씨",
+   "listed_at": "2026-11-16",
+   "total_shares": 14482531,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 5041041,
+   "initial_float_pct": 34.81,
+   "inst_lockup_shares": 993125,
+   "initial_float_free_shares": 4047916,
+   "lockup_events": [
+    {
+     "date": "2026-12-01",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 789085,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-16",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 27351,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-16",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1782853,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-16",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 686861,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-16",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 49399,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-16",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 139640,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-16",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 127290,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-16",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 186039,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-16",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 30160,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-05-16",
+     "label": "18개월",
+     "months": 18,
+     "days": 0,
+     "shares": 140000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-05-16",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 6398051,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-11-16",
+     "float_shares": 5041041,
+     "float_pct": 34.81
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능 주식수",
+     "date": "2026-12-16",
+     "float_shares": 6823894,
+     "float_pct": 47.12
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능 주식수",
+     "date": "2027-01-16",
+     "float_shares": 7510755,
+     "float_pct": 51.86
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능 주식수",
+     "date": "2027-02-16",
+     "float_shares": 7650395,
+     "float_pct": 52.82
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-05-16",
+     "float_shares": 7836434,
+     "float_pct": 54.11
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능 주식수",
+     "date": "2027-11-16",
+     "float_shares": 7866594,
+     "float_pct": 54.32
+    },
+    {
+     "label": "상장 후 18개월 뒤 유통가능 주식수",
+     "date": "2028-05-16",
+     "float_shares": 8006594,
+     "float_pct": 55.28
+    },
+    {
+     "label": "상장 후 30개월 뒤 유통가능 주식수",
+     "date": "2029-05-16",
+     "float_shares": 14404645,
+     "float_pct": 99.46
+    }
+   ],
+   "reconcile_gap": 77886,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261103000312",
+   "perf_rcept_no": "20261109000183",
+   "checked_at": "2026-12-16T17:49:28+09:00"
+  },
+  "359410": {
+   "name": "영광",
+   "listed_at": "2026-11-02",
+   "total_shares": 9056463,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 2870800,
+   "initial_float_pct": 31.7,
+   "inst_lockup_shares": 630096,
+   "initial_float_free_shares": 2240704,
+   "lockup_events": [
+    {
+     "date": "2026-11-17",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 222850,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-02",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 179855,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-02",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 58823,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-02",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 227391,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-02",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 522600,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-05-02",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 5604240,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-02",
+     "float_shares": 2870800,
+     "float_pct": 31.7
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-02-02",
+     "float_shares": 2929623,
+     "float_pct": 32.35
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-05-02",
+     "float_shares": 3452223,
+     "float_pct": 38.12
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-11-02",
+     "float_shares": 3452223,
+     "float_pct": 38.12
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능",
+     "date": "2028-11-02",
+     "float_shares": 3452223,
+     "float_pct": 38.12
+    },
+    {
+     "label": "상장 후 2년 6개월 뒤 유통가능",
+     "date": "2029-05-02",
+     "float_shares": 9056463,
+     "float_pct": null
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261021000239",
+   "perf_rcept_no": "20261027000139",
+   "checked_at": "2026-12-16T17:49:31+09:00"
+  },
+  "468670": {
+   "name": "브릴스",
+   "listed_at": "2026-10-01",
+   "total_shares": 11363649,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 3002063,
+   "initial_float_pct": 26.42,
+   "inst_lockup_shares": 614808,
+   "initial_float_free_shares": 2387255,
+   "lockup_events": [
+    {
+     "date": "2026-10-16",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 320765,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-01",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 144506,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-01",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 695698,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-12-01",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 777017,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 34715,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1499284,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-01",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 114822,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-10-01",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 576241,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-10-01",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 4813346,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-10-01",
+     "float_shares": 3002063,
+     "float_pct": 26.42
+    },
+    {
+     "label": "상장후 1개월뒤 유통가능",
+     "date": "2026-11-01",
+     "float_shares": 3697761,
+     "float_pct": 32.54
+    },
+    {
+     "label": "상장후 2개월뒤 유통가능",
+     "date": "2026-12-01",
+     "float_shares": 4474778,
+     "float_pct": 39.38
+    },
+    {
+     "label": "상장후 3개월뒤 유통가능",
+     "date": "2027-01-01",
+     "float_shares": 5974062,
+     "float_pct": 52.57
+    },
+    {
+     "label": "상장후 1년뒤 유통가능",
+     "date": "2027-10-01",
+     "float_shares": 6550303,
+     "float_pct": 57.64
+    },
+    {
+     "label": "상장후 2년뒤 유통가능",
+     "date": "2028-10-01",
+     "float_shares": 6550303,
+     "float_pct": 57.64
+    },
+    {
+     "label": "상장후 3년뒤 유통가능",
+     "date": "2029-10-01",
+     "float_shares": 11363649,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260825000476",
+   "perf_rcept_no": "20260922000214",
+   "checked_at": "2026-12-16T17:49:40+09:00"
+  },
+  "483350": {
+   "name": "딜리셔스",
+   "listed_at": "2026-08-12",
+   "total_shares": 21878960,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 8071582,
+   "initial_float_pct": 36.89,
+   "inst_lockup_shares": 103000,
+   "initial_float_free_shares": 7968582,
+   "lockup_events": [
+    {
+     "date": "2026-08-27",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 89000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-12",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 10000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-12",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 2289279,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-10-12",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 2289279,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-12",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 4000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-12",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 2424648,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-12",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 645232,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-08-12",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 198000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-08-12",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 5960940,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-08-12",
+     "float_shares": 8071582,
+     "float_pct": 36.89
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-09-12",
+     "float_shares": 10360861,
+     "float_pct": 47.36
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2026-10-12",
+     "float_shares": 12650140,
+     "float_pct": 57.82
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2026-11-12",
+     "float_shares": 15074788,
+     "float_pct": 68.9
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-02-12",
+     "float_shares": 15720020,
+     "float_pct": 71.85
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-08-12",
+     "float_shares": 15720020,
+     "float_pct": 71.85
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능",
+     "date": "2028-08-12",
+     "float_shares": 15918020,
+     "float_pct": 72.75
+    },
+    {
+     "label": "상장 후 3년 뒤 유통가능",
+     "date": "2029-08-12",
+     "float_shares": 21878960,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260731000443",
+   "perf_rcept_no": "20260806000333",
+   "checked_at": "2026-12-16T17:49:43+09:00"
+  },
+  "487400": {
+   "name": "케이앤에스아이앤씨",
+   "listed_at": "2026-08-13",
+   "total_shares": 10260882,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 3081038,
+   "initial_float_pct": 30.03,
+   "inst_lockup_shares": 1273133,
+   "initial_float_free_shares": 1807905,
+   "lockup_events": [
+    {
+     "date": "2026-08-28",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 369985,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-13",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 317416,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-13",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1068407,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-13",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 79993,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-13",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 183110,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-13",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 505739,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-08-13",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 350736,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-08-13",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 5463761,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-08-13",
+     "float_shares": 3081038,
+     "float_pct": 30.03
+    },
+    {
+     "label": "상장후 1개월뒤 유통가능",
+     "date": "2026-09-13",
+     "float_shares": 4149445,
+     "float_pct": 40.44
+    },
+    {
+     "label": "상장후 2개월뒤 유통가능",
+     "date": "2026-10-13",
+     "float_shares": 4149445,
+     "float_pct": 40.44
+    },
+    {
+     "label": "상장후 3개월뒤 유통가능",
+     "date": "2026-11-13",
+     "float_shares": 4332555,
+     "float_pct": 42.22
+    },
+    {
+     "label": "상장후 1년뒤 유통가능",
+     "date": "2027-08-13",
+     "float_shares": 4683291,
+     "float_pct": 45.64
+    },
+    {
+     "label": "상장후 2년뒤 유통가능",
+     "date": "2028-08-13",
+     "float_shares": 4683291,
+     "float_pct": 45.64
+    },
+    {
+     "label": "상장후 3년뒤 유통가능",
+     "date": "2029-08-13",
+     "float_shares": 10147052,
+     "float_pct": 98.89
+    }
+   ],
+   "reconcile_gap": 113830,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260803000165",
+   "perf_rcept_no": "20260807000525",
+   "checked_at": "2026-12-16T17:49:46+09:00"
+  },
+  "495910": {
+   "name": "이에스티",
+   "listed_at": "2026-11-04",
+   "total_shares": 13936200,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 5243400,
+   "initial_float_pct": 37.62,
+   "inst_lockup_shares": 231275,
+   "initial_float_free_shares": 5012125,
+   "lockup_events": [
+    {
+     "date": "2026-11-19",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 3149,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1056600,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-04",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 544448,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-04",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 21000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-04",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 229906,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-04",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 207126,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-04",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 22000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-04",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 16200,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-04",
+     "label": "36개월",
+     "months": 36,
+     "days": 0,
+     "shares": 6823646,
+     "source": "보호예수",
+     "holders": [
+      "최대주주 본인",
+      "대표이사",
+      "최대주주의최대주주"
+     ]
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-04",
+     "float_shares": 5243400,
+     "float_pct": 37.62
+    },
+    {
+     "label": "상장 1개월 후 유통가능",
+     "date": "2026-12-04",
+     "float_shares": 6300000,
+     "float_pct": 45.21
+    },
+    {
+     "label": "상장 2개월 후 유통가능",
+     "date": "2027-01-04",
+     "float_shares": 6844448,
+     "float_pct": 49.11
+    },
+    {
+     "label": "상장 3개월 후 유통가능",
+     "date": "2027-02-04",
+     "float_shares": 7074354,
+     "float_pct": 50.76
+    },
+    {
+     "label": "상장 6개월 후 유통가능",
+     "date": "2027-05-04",
+     "float_shares": 7096354,
+     "float_pct": 50.92
+    },
+    {
+     "label": "상장 12개월 후 유통가능",
+     "date": "2027-11-04",
+     "float_shares": 7112554,
+     "float_pct": 51.04
+    },
+    {
+     "label": "상장 36개월 후 유통가능",
+     "date": "2029-11-04",
+     "float_shares": 13936200,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261021000363",
+   "perf_rcept_no": "20261027000044",
+   "checked_at": "2026-12-16T17:49:52+09:00"
+  },
+  "0010S0": {
+   "name": "와이즈플래닛컴퍼니",
+   "listed_at": "2026-09-23",
+   "total_shares": 10020030,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2112650,
+   "initial_float_pct": 21.08,
+   "inst_lockup_shares": 667294,
+   "initial_float_free_shares": 1445356,
+   "lockup_events": [
+    {
+     "date": "2026-10-08",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 543406,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-23",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 7223,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 12413,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 233150,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-23",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 104252,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-23",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 1532630,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-03-23",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 6141600,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장당일 유통가능 주식수",
+     "date": "2026-09-23",
+     "float_shares": 2112650,
+     "float_pct": 21.08
+    },
+    {
+     "label": "상장후 3개월 뒤 유통가능 주식수",
+     "date": "2026-12-23",
+     "float_shares": 2345800,
+     "float_pct": 23.41
+    },
+    {
+     "label": "상장후 6개월 뒤 유통가능 주식수",
+     "date": "2027-03-23",
+     "float_shares": 3878430,
+     "float_pct": 38.71
+    },
+    {
+     "label": "상장후 2년 6개월 뒤 유통가능 주식수",
+     "date": "2029-03-23",
+     "float_shares": 10020030,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260911000209",
+   "perf_rcept_no": "20260917000071",
+   "checked_at": "2026-12-16T17:49:55+09:00"
+  },
+  "0013Y0": {
+   "name": "엠에스바이오",
+   "listed_at": "2026-10-22",
+   "total_shares": 27202650,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 6347310,
+   "initial_float_pct": 23.33,
+   "inst_lockup_shares": 2343686,
+   "initial_float_free_shares": 4003624,
+   "lockup_events": [
+    {
+     "date": "2026-11-06",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 720765,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-22",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 996974,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-22",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 154660,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-22",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 6071865,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-22",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 471287,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-22",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 1662635,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-10-22",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 5879885,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-04-22",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 7240955,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-10-22",
+     "float_shares": 6347310,
+     "float_pct": 23.33
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-01-22",
+     "float_shares": 12419175,
+     "float_pct": 45.65
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-04-22",
+     "float_shares": 14081810,
+     "float_pct": 51.77
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-10-22",
+     "float_shares": 19961695,
+     "float_pct": 73.38
+    },
+    {
+     "label": "상장 후 2년 6개월 뒤 유통가능",
+     "date": "2029-04-22",
+     "float_shares": 27202650,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260929000496",
+   "perf_rcept_no": "20261015000326",
+   "checked_at": "2026-12-16T17:50:00+09:00"
+  },
+  "0035S0": {
+   "name": "빅웨이브로보틱스",
+   "listed_at": "2026-09-29",
+   "total_shares": 10270411,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2748793,
+   "initial_float_pct": 26.76,
+   "inst_lockup_shares": 864590,
+   "initial_float_free_shares": 1884203,
+   "lockup_events": [
+    {
+     "date": "2026-10-14",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 311650,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-29",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 174440,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-29",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 791676,
+     "source": "보호예수",
+     "holders": [
+      "일반법인"
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 218700,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-29",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 739480,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-29",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 159800,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-09-29",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 679071,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-09-29",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 5311391,
+     "source": "보호예수",
+     "holders": [
+      "본인"
+     ]
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-09-29",
+     "float_shares": 2748793,
+     "float_pct": 26.76
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-10-29",
+     "float_shares": 3540469,
+     "float_pct": 34.47
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2026-12-29",
+     "float_shares": 4279949,
+     "float_pct": 41.67
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-03-29",
+     "float_shares": 4279949,
+     "float_pct": 41.67
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-09-29",
+     "float_shares": 4959020,
+     "float_pct": 48.28
+    },
+    {
+     "label": "상장 후 3년 뒤 유통가능",
+     "date": "2029-09-29",
+     "float_shares": 10270411,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260903000077",
+   "perf_rcept_no": "20260918000412",
+   "checked_at": "2026-12-16T17:50:08+09:00"
+  },
+  "0053F0": {
+   "name": "티앤이코리아",
+   "listed_at": "2026-10-29",
+   "total_shares": 11351096,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 3551856,
+   "initial_float_pct": 31.29,
+   "inst_lockup_shares": 1622708,
+   "initial_float_free_shares": 1929148,
+   "lockup_events": [
+    {
+     "date": "2026-11-13",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 585550,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-29",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 233924,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-29",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1785498,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-12-29",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 1472535,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-29",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 189808,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-29",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1010267,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-29",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 613426,
+     "source": "기관확약"
+    },
+    {
+     "date": "2029-04-29",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 3530940,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-10-29",
+     "float_shares": 3551856,
+     "float_pct": 31.29
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-11-29",
+     "float_shares": 5337354,
+     "float_pct": 47.02
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2026-12-29",
+     "float_shares": 6809889,
+     "float_pct": 59.99
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-01-29",
+     "float_shares": 7820156,
+     "float_pct": 68.89
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-04-29",
+     "float_shares": 7820156,
+     "float_pct": 68.89
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능",
+     "date": "2027-10-29",
+     "float_shares": 7820156,
+     "float_pct": 68.89
+    },
+    {
+     "label": "상장 후 30개월 뒤 유통가능",
+     "date": "2029-04-29",
+     "float_shares": 11351096,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261016000158",
+   "perf_rcept_no": "20261023000136",
+   "checked_at": "2026-12-16T17:50:12+09:00"
+  },
+  "0155E0": {
+   "name": "해치텍",
+   "listed_at": "2026-08-25",
+   "total_shares": 5527150,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2119460,
+   "initial_float_pct": 38.35,
+   "inst_lockup_shares": 40000,
+   "initial_float_free_shares": 2079460,
+   "lockup_events": [
+    {
+     "date": "2026-09-09",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 32000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-25",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 547017,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-25",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 8000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-25",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 30000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-25",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 88673,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-08-25",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 283000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-08-25",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 2459000,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-08-25",
+     "float_shares": 2119460,
+     "float_pct": 38.35
+    },
+    {
+     "label": "상장후 1개월 뒤 유통가능",
+     "date": "2026-09-25",
+     "float_shares": 2666477,
+     "float_pct": 48.24
+    },
+    {
+     "label": "상장후 3개월 뒤 유통가능",
+     "date": "2026-11-25",
+     "float_shares": 2696477,
+     "float_pct": 48.79
+    },
+    {
+     "label": "상장후 6개월 뒤 유통가능",
+     "date": "2027-02-25",
+     "float_shares": 2785150,
+     "float_pct": 50.39
+    },
+    {
+     "label": "상장후 1년 뒤 유통가능",
+     "date": "2027-08-25",
+     "float_shares": 3068150,
+     "float_pct": 55.51
+    },
+    {
+     "label": "상장후 3년 뒤 유통가능",
+     "date": "2029-08-25",
+     "float_shares": 5527150,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260810000663",
+   "perf_rcept_no": "20260818000023",
+   "checked_at": "2026-12-16T17:50:15+09:00"
+  },
+  "0156T0": {
+   "name": "에이치엘지노믹스",
+   "listed_at": "2026-07-24",
+   "total_shares": 7782161,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2565000,
+   "initial_float_pct": 32.96,
+   "inst_lockup_shares": 665319,
+   "initial_float_free_shares": 1899681,
+   "lockup_events": [
+    {
+     "date": "2026-08-08",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 419808,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-08-24",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 9307,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-24",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 9935,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-24",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 226269,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-07-24",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 72161,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-01-24",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 5145000,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-07-24",
+     "float_shares": 2565000,
+     "float_pct": 32.96
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-07-24",
+     "float_shares": 2637161,
+     "float_pct": 33.89
+    },
+    {
+     "label": "상장 후 2년 6개월 뒤 유통가능",
+     "date": "2029-01-24",
+     "float_shares": 7782161,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260710000294",
+   "perf_rcept_no": "20260716000654",
+   "checked_at": "2026-12-16T17:50:18+09:00"
+  },
+  "0158S0": {
+   "name": "엘리스",
+   "listed_at": "2026-10-20",
+   "total_shares": 11128864,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2311880,
+   "initial_float_pct": 20.77,
+   "inst_lockup_shares": 522110,
+   "initial_float_free_shares": 1789770,
+   "lockup_events": [
+    {
+     "date": "2026-11-04",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 337383,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-20",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 35654,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-20",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1328151,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 53771,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 103034,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-20",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 95302,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-20",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 1995635,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-10-20",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 1262912,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-10-20",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 4127252,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-10-20",
+     "float_shares": 2311880,
+     "float_pct": 20.77
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능 주식수",
+     "date": "2026-11-20",
+     "float_shares": 3640031,
+     "float_pct": 32.71
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능 주식수",
+     "date": "2027-01-20",
+     "float_shares": 3743065,
+     "float_pct": 33.63
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-04-20",
+     "float_shares": 5738700,
+     "float_pct": 51.57
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능 주식수",
+     "date": "2027-10-20",
+     "float_shares": 7001612,
+     "float_pct": 62.91
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능 주식수",
+     "date": "2028-10-20",
+     "float_shares": 11128864,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261006000447",
+   "perf_rcept_no": "20261013000356",
+   "checked_at": "2026-12-16T17:50:21+09:00"
+  },
+  "0161M0": {
+   "name": "네오사피엔스",
+   "listed_at": "2026-09-21",
+   "total_shares": 12215845,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 3495095,
+   "initial_float_pct": 28.61,
+   "inst_lockup_shares": 660322,
+   "initial_float_free_shares": 2834773,
+   "lockup_events": [
+    {
+     "date": "2026-10-06",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 660322,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-21",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1025700,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-21",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 1143690,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-12-21",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1854375,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-09-21",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 101135,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-09-21",
+     "label": "36개월",
+     "months": 36,
+     "days": 0,
+     "shares": 4595850,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-09-21",
+     "float_shares": 3495095,
+     "float_pct": 28.61
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-10-21",
+     "float_shares": 4520795,
+     "float_pct": 37.01
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2026-11-21",
+     "float_shares": 5664485,
+     "float_pct": 46.37
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2026-12-21",
+     "float_shares": 7518860,
+     "float_pct": 61.55
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능",
+     "date": "2027-09-21",
+     "float_shares": 7619995,
+     "float_pct": 62.38
+    },
+    {
+     "label": "상장 후 24개월 뒤 유통가능",
+     "date": "2028-09-21",
+     "float_shares": 7619995,
+     "float_pct": 62.38
+    },
+    {
+     "label": "상장 후 36개월 뒤 유통가능",
+     "date": "2029-09-21",
+     "float_shares": 12215845,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260909000307",
+   "perf_rcept_no": "20260915000379",
+   "checked_at": "2026-12-16T17:50:25+09:00"
+  },
+  "0218L0": {
+   "name": "네오뷰",
+   "listed_at": "2026-07-27",
+   "total_shares": null,
+   "initial_float_shares": null,
+   "lockup_events": [],
+   "note": "증권신고서에서 유통물량 표를 찾지 못했습니다(공모 없는 재상장·이전상장 등).",
+   "decl_rcept_no": null,
+   "perf_rcept_no": null,
+   "checked_at": "2026-12-16T17:50:26+09:00"
+  },
+  "250030": {
+   "name": "진코스텍",
+   "listed_at": "2026-10-15",
+   "total_shares": 3786533,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2212851,
+   "initial_float_pct": 58.44,
+   "inst_lockup_shares": 464855,
+   "initial_float_free_shares": 1747996,
+   "lockup_events": [
+    {
+     "date": "2026-10-30",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 94117,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-15",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 54686,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 228659,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-15",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 87393,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-15",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 85457,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-10-15",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 1488225,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-10-15",
+     "float_shares": 2212851,
+     "float_pct": 58.44
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-04-15",
+     "float_shares": 2298308,
+     "float_pct": 60.7
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능 주식수",
+     "date": "2027-10-15",
+     "float_shares": 3786533,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260910000579",
+   "perf_rcept_no": "20261008000730",
+   "checked_at": "2026-12-16T17:50:58+09:00"
+  },
+  "266690": {
+   "name": "덕산넵코어스",
+   "listed_at": "2026-09-30",
+   "total_shares": 18893889,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 7577904,
+   "initial_float_pct": 40.11,
+   "inst_lockup_shares": 1288389,
+   "initial_float_free_shares": 6289515,
+   "lockup_events": [
+    {
+     "date": "2026-10-15",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 638253,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-30",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 115708,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-30",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 55800,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-30",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 902078,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-12-30",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 272781,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-30",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 324903,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 261647,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 30000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-09-30",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 355000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-09-30",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 9648204,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-09-30",
+     "float_shares": 7577904,
+     "float_pct": 40.11
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-10-30",
+     "float_shares": 7633704,
+     "float_pct": 40.4
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2026-11-30",
+     "float_shares": 8535782,
+     "float_pct": 45.18
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2026-12-30",
+     "float_shares": 8860685,
+     "float_pct": 46.9
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-03-30",
+     "float_shares": 8890685,
+     "float_pct": 47.06
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-09-30",
+     "float_shares": 9245685,
+     "float_pct": 48.93
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능",
+     "date": "2028-09-30",
+     "float_shares": 9245685,
+     "float_pct": 48.93
+    },
+    {
+     "label": "상장 후 3년 뒤 유통가능",
+     "date": "2029-09-30",
+     "float_shares": 18893889,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260915000085",
+   "perf_rcept_no": "20260921000143",
+   "checked_at": "2026-12-16T17:51:01+09:00"
+  },
+  "282620": {
+   "name": "기도산업",
+   "listed_at": "2026-08-21",
+   "total_shares": 5860707,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 1899185,
+   "initial_float_pct": 32.41,
+   "inst_lockup_shares": 0,
+   "initial_float_free_shares": 1899185,
+   "lockup_events": [
+    {
+     "date": "2027-02-21",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 546557,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-08-21",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 34000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-08-21",
+     "label": "24개월",
+     "months": 24,
+     "days": 0,
+     "shares": 3380965,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-08-21",
+     "float_shares": 1899185,
+     "float_pct": 32.41
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-02-21",
+     "float_shares": 2445742,
+     "float_pct": 41.73
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능 주식수",
+     "date": "2027-08-21",
+     "float_shares": 2479742,
+     "float_pct": 42.31
+    },
+    {
+     "label": "상장 후 24개월 뒤 유통가능 주식수",
+     "date": "2028-08-21",
+     "float_shares": 5860707,
+     "float_pct": null
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260810000682",
+   "perf_rcept_no": "20260814001904",
+   "checked_at": "2026-12-16T17:51:04+09:00"
+  },
+  "386380": {
+   "name": "스카이랩스",
+   "listed_at": "2026-09-04",
+   "total_shares": 18761977,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 5115178,
+   "initial_float_pct": 27.26,
+   "inst_lockup_shares": 164000,
+   "initial_float_free_shares": 4951178,
+   "lockup_events": [
+    {
+     "date": "2026-09-19",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 9000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-04",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 155000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-04",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 4347203,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-04",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 905366,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-12-04",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 4167846,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-04",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 20000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-09-04",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 322062,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-09-04",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 3884322,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-09-04",
+     "float_shares": 5115178,
+     "float_pct": 27.26
+    },
+    {
+     "label": "상장후 1개월 뒤 유통가능",
+     "date": "2026-10-04",
+     "float_shares": 9462381,
+     "float_pct": 50.43
+    },
+    {
+     "label": "상장후 2개월 뒤 유통가능",
+     "date": "2026-11-04",
+     "float_shares": 10367747,
+     "float_pct": 55.26
+    },
+    {
+     "label": "상장후 3개월 뒤 유통가능",
+     "date": "2026-12-04",
+     "float_shares": 14535593,
+     "float_pct": 77.47
+    },
+    {
+     "label": "상장후 6개월 뒤 유통가능",
+     "date": "2027-03-04",
+     "float_shares": 14555593,
+     "float_pct": 77.58
+    },
+    {
+     "label": "상장후 1년 뒤 유통가능",
+     "date": "2027-09-04",
+     "float_shares": 14877655,
+     "float_pct": 79.3
+    },
+    {
+     "label": "상장후 2년 뒤 유통가능",
+     "date": "2028-09-04",
+     "float_shares": 14877655,
+     "float_pct": 79.3
+    },
+    {
+     "label": "상장후 3년 뒤 유통가능",
+     "date": "2029-09-04",
+     "float_shares": 18761977,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260825000417",
+   "perf_rcept_no": "20260831001467",
+   "checked_at": "2026-12-16T17:51:09+09:00"
+  },
+  "417030": {
+   "name": "니어스랩",
+   "listed_at": "2026-08-24",
+   "total_shares": 5777556,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 5019929,
+   "initial_float_pct": 86.89,
+   "inst_lockup_shares": 269012,
+   "initial_float_free_shares": 4750917,
+   "lockup_events": [
+    {
+     "date": "2026-09-08",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 57049,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-08",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 105467,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-09-24",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 49202,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-24",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 136479,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-24",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 642522,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-24",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 26282,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-08-24",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 9638,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260811000060",
+   "perf_rcept_no": "20260818000030",
+   "checked_at": "2026-12-16T17:51:12+09:00"
+  },
+  "420610": {
+   "name": "인텔리빅스",
+   "listed_at": "2026-10-30",
+   "total_shares": 11335408,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2715067,
+   "initial_float_pct": 23.95,
+   "inst_lockup_shares": 1371054,
+   "initial_float_free_shares": 1344013,
+   "lockup_events": [
+    {
+     "date": "2026-11-14",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 853824,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-30",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 173890,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-30",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 21980,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-30",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 237434,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 321360,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-04-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 1566028,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-10-30",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 2029,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-10-30",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 6814850,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-10-30",
+     "float_shares": 2715067,
+     "float_pct": 23.95
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능 주식수",
+     "date": "2027-01-30",
+     "float_shares": 2952501,
+     "float_pct": 26.05
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-04-30",
+     "float_shares": 4518529,
+     "float_pct": 39.86
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능 주식수",
+     "date": "2027-10-30",
+     "float_shares": 4520558,
+     "float_pct": 39.88
+    },
+    {
+     "label": "상장 후 3년 뒤 유통가능 주식수",
+     "date": "2029-10-30",
+     "float_shares": 11335408,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261008000310",
+   "perf_rcept_no": "20261026000059",
+   "checked_at": "2026-12-16T17:51:38+09:00"
+  },
+  "439270": {
+   "name": "크리에이츠",
+   "listed_at": "2026-10-30",
+   "total_shares": 13130380,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 5176832,
+   "initial_float_pct": 39.43,
+   "inst_lockup_shares": 5000,
+   "initial_float_free_shares": 5171832,
+   "lockup_events": [
+    {
+     "date": "2026-11-14",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 5000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-30",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 722561,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-30",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 631077,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-04-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 425910,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-10-30",
+     "label": "24개월",
+     "months": 24,
+     "days": 0,
+     "shares": 1369000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-04-30",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 4805000,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-10-30",
+     "float_shares": 5176832,
+     "float_pct": 39.43
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2026-12-30",
+     "float_shares": 5899393,
+     "float_pct": 44.93
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-01-30",
+     "float_shares": 6530470,
+     "float_pct": 49.74
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-04-30",
+     "float_shares": 6956380,
+     "float_pct": 52.98
+    },
+    {
+     "label": "상장 후 24개월 뒤 유통가능",
+     "date": "2028-10-30",
+     "float_shares": 8325380,
+     "float_pct": 63.41
+    },
+    {
+     "label": "상장 후 30개월 뒤 유통가능",
+     "date": "2029-04-30",
+     "float_shares": 13130380,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261019000283",
+   "perf_rcept_no": "20261023000137",
+   "checked_at": "2026-12-16T17:51:42+09:00"
+  },
+  "471800": {
+   "name": "에이엘로봇",
+   "listed_at": "2026-11-18",
+   "total_shares": 12065688,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 4218360,
+   "initial_float_pct": 34.96,
+   "inst_lockup_shares": 320607,
+   "initial_float_free_shares": 3897753,
+   "lockup_events": [
+    {
+     "date": "2026-12-03",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 269294,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-18",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 3008,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-18",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 880484,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-18",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 705782,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-18",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 16918,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-18",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 762600,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-18",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 31387,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-18",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 314462,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-18",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 124630,
+     "source": "보호예수",
+     "holders": [
+      "오픈워터 시그니처 Pre-IPO 투자조합1호"
+     ]
+    },
+    {
+     "date": "2029-05-18",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 465770,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-18",
+     "label": "36개월",
+     "months": 36,
+     "days": 0,
+     "shares": 4593600,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 출회가능",
+     "date": "2026-11-18",
+     "float_shares": 4218360,
+     "float_pct": 34.96
+    },
+    {
+     "label": "상장후 1개월뒤 추가 출회가능",
+     "date": "2026-12-18",
+     "float_shares": 5098844,
+     "float_pct": 42.26
+    },
+    {
+     "label": "상장후 2개월뒤 추가 출회가능",
+     "date": "2027-01-18",
+     "float_shares": 5804626,
+     "float_pct": 48.11
+    },
+    {
+     "label": "상장후 3개월뒤 추가 출회가능",
+     "date": "2027-02-18",
+     "float_shares": 6567226,
+     "float_pct": 54.43
+    },
+    {
+     "label": "상장후 6개월뒤 추가 출회가능",
+     "date": "2027-05-18",
+     "float_shares": 6881688,
+     "float_pct": 57.04
+    },
+    {
+     "label": "상장후 12개월뒤 추가 출회가능",
+     "date": "2027-11-18",
+     "float_shares": 7006318,
+     "float_pct": 58.07
+    },
+    {
+     "label": "상장후 30개월뒤 추가 출회가능",
+     "date": "2029-05-18",
+     "float_shares": 7472088,
+     "float_pct": 61.93
+    },
+    {
+     "label": "상장후 36개월뒤 추가 출회가능",
+     "date": "2029-11-18",
+     "float_shares": 12065688,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261104000314",
+   "perf_rcept_no": "20261111000281",
+   "checked_at": "2026-12-16T17:51:45+09:00"
+  },
+  "486510": {
+   "name": "글로벌테크놀로지",
+   "listed_at": "2026-09-29",
+   "total_shares": 19646144,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 4359571,
+   "initial_float_pct": 22.19,
+   "inst_lockup_shares": 990000,
+   "initial_float_free_shares": 3369571,
+   "lockup_events": [
+    {
+     "date": "2026-10-14",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 990000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-10-29",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1913156,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-12-29",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 100000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-29",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 40000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-09-29",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 36120,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-09-29",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 1576896,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-09-29",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 5525151,
+     "source": "보호예수"
+    },
+    {
+     "date": "2030-09-29",
+     "label": "4년",
+     "months": 48,
+     "days": 0,
+     "shares": 6095250,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-09-29",
+     "float_shares": 4359571,
+     "float_pct": 22.19
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-10-29",
+     "float_shares": 6272727,
+     "float_pct": 31.93
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2026-12-29",
+     "float_shares": 6372727,
+     "float_pct": 32.44
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-03-29",
+     "float_shares": 6412727,
+     "float_pct": 32.64
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-09-29",
+     "float_shares": 6448847,
+     "float_pct": 32.83
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능",
+     "date": "2028-09-29",
+     "float_shares": 8025743,
+     "float_pct": 40.85
+    },
+    {
+     "label": "상장 후 3년 뒤 유통가능",
+     "date": "2029-09-29",
+     "float_shares": 13550894,
+     "float_pct": 68.97
+    },
+    {
+     "label": "상장 후 4년 뒤 유통가능",
+     "date": "2030-09-29",
+     "float_shares": 19646144,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20260915000237",
+   "perf_rcept_no": "20260921000349",
+   "checked_at": "2026-12-16T17:51:53+09:00"
+  },
+  "493260": {
+   "name": "옵토닉스",
+   "listed_at": "2026-11-17",
+   "total_shares": 9566000,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2172890,
+   "initial_float_pct": 22.71,
+   "inst_lockup_shares": 1238785,
+   "initial_float_free_shares": 934105,
+   "lockup_events": [
+    {
+     "date": "2026-12-02",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 597678,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 276024,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 212233,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-17",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 121233,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-17",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 37016,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-17",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 187234,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-17",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 328067,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-17",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 550000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-17",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 2632510,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-05-17",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 3689900,
+     "source": "보호예수",
+     "holders": [
+      "각자대표"
+     ]
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-17",
+     "float_shares": 2172890,
+     "float_pct": 22.71
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-12-17",
+     "float_shares": 2385123,
+     "float_pct": 24.93
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2027-01-17",
+     "float_shares": 2506356,
+     "float_pct": 26.2
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-02-17",
+     "float_shares": 2693590,
+     "float_pct": 28.16
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-05-17",
+     "float_shares": 3243590,
+     "float_pct": 33.91
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-11-17",
+     "float_shares": 5876100,
+     "float_pct": 61.43
+    },
+    {
+     "label": "상장 후 2년 6개월 뒤 유통가능",
+     "date": "2029-05-17",
+     "float_shares": 9566000,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261021000210",
+   "perf_rcept_no": "20261110000258",
+   "checked_at": "2026-12-16T17:51:59+09:00"
+  },
+  "493410": {
+   "name": "넥스아이",
+   "listed_at": "2026-11-12",
+   "total_shares": 45845239,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 16947525,
+   "initial_float_pct": 36.97,
+   "inst_lockup_shares": 162000,
+   "initial_float_free_shares": 16785525,
+   "lockup_events": [
+    {
+     "date": "2026-11-27",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 155000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-12",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 10631535,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-12",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 1589576,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-12",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 7000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-12",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 4197573,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-12",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 252831,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-12",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 1802424,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-12",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 10423775,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261030000467",
+   "perf_rcept_no": "20261106000215",
+   "checked_at": "2026-12-16T17:52:02+09:00"
+  },
+  "950260": {
+   "name": "인제니아테라퓨틱스(Reg.S)",
+   "listed_at": "2026-08-18",
+   "total_shares": 49489111,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 12652939,
+   "initial_float_pct": 25.6,
+   "inst_lockup_shares": 117358,
+   "initial_float_free_shares": 12535581,
+   "lockup_events": [
+    {
+     "date": "2026-09-18",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 72358,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-09-18",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 16218189,
+     "source": "보호예수"
+    },
+    {
+     "date": "2026-11-18",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 45000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-11-18",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 2140459,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-18",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 616887,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-08-18",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 4259525,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-02-18",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 5097817,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-08-18",
+     "label": "36개월",
+     "months": 36,
+     "days": 0,
+     "shares": 8503295,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-08-18",
+     "float_shares": 12652939,
+     "float_pct": 25.6
+    },
+    {
+     "label": "상장후 1개월뒤 유통가능",
+     "date": "2026-09-18",
+     "float_shares": 28871128,
+     "float_pct": 58.3
+    },
+    {
+     "label": "상장후 3개월뒤 유통가능",
+     "date": "2026-11-18",
+     "float_shares": 31011587,
+     "float_pct": 62.7
+    },
+    {
+     "label": "상장후 6개월뒤 유통가능",
+     "date": "2027-02-18",
+     "float_shares": 31628474,
+     "float_pct": 63.9
+    },
+    {
+     "label": "상장후 12개월뒤 유통가능",
+     "date": "2027-08-18",
+     "float_shares": 35887999,
+     "float_pct": 72.5
+    },
+    {
+     "label": "상장후 30개월뒤 유통가능",
+     "date": "2029-02-18",
+     "float_shares": 40985816,
+     "float_pct": 82.8
+    },
+    {
+     "label": "상장후 36개월뒤 유통가능",
+     "date": "2029-08-18",
+     "float_shares": 49489111,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "DR",
+   "decl_rcept_no": "20260728000400",
+   "perf_rcept_no": "20260804000371",
+   "checked_at": "2026-12-16T17:52:09+09:00"
+  },
+  "0153R0": {
+   "name": "바로팜",
+   "listed_at": "2026-11-11",
+   "total_shares": 11965617,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 3629716,
+   "initial_float_pct": 30.33,
+   "inst_lockup_shares": 5360,
+   "initial_float_free_shares": 3624356,
+   "lockup_events": [
+    {
+     "date": "2026-11-26",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 5360,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-11",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 3244703,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-11",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 46948,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-11",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 53400,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-11",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 135295,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-05-11",
+     "label": "1년 6개월",
+     "months": 18,
+     "days": 0,
+     "shares": 115855,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-05-11",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 4739700,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-11",
+     "float_shares": 3629716,
+     "float_pct": 30.33
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2026-12-11",
+     "float_shares": 6874419,
+     "float_pct": 57.45
+    },
+    {
+     "label": "상장 후 2개월 뒤 유통가능",
+     "date": "2027-01-11",
+     "float_shares": 6921367,
+     "float_pct": 57.84
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-02-11",
+     "float_shares": 6974767,
+     "float_pct": 58.29
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능",
+     "date": "2027-05-11",
+     "float_shares": 7110062,
+     "float_pct": 59.42
+    },
+    {
+     "label": "상장 후 1년 6개월 뒤 유통가능",
+     "date": "2028-05-11",
+     "float_shares": 7225917,
+     "float_pct": 60.39
+    },
+    {
+     "label": "상장 후 2년 6개월 뒤 유통가능",
+     "date": "2029-05-11",
+     "float_shares": 11965617,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261030000396",
+   "perf_rcept_no": "20261105000006",
+   "checked_at": "2026-12-16T17:52:12+09:00"
+  },
+  "0175C0": {
+   "name": "유캐스트",
+   "listed_at": "2026-11-30",
+   "total_shares": 5896910,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2167869,
+   "initial_float_pct": 36.76,
+   "inst_lockup_shares": 235444,
+   "initial_float_free_shares": 1932425,
+   "lockup_events": [
+    {
+     "date": "2026-12-15",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 10,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-30",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 704219,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-30",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 580845,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-28",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 454094,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-30",
+     "label": "4개월",
+     "months": 4,
+     "days": 0,
+     "shares": 342730,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 235434,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-05-30",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 108923,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-11-30",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 351758,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-30",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 1186472,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-30",
+     "float_shares": 2167869,
+     "float_pct": 36.76
+    },
+    {
+     "label": "상장후 1개월뒤 유통가능",
+     "date": "2026-12-30",
+     "float_shares": 2872088,
+     "float_pct": 48.7
+    },
+    {
+     "label": "상장후 2개월뒤 유통가능",
+     "date": "2027-01-30",
+     "float_shares": 3452933,
+     "float_pct": 58.55
+    },
+    {
+     "label": "상장후 3개월뒤 유통가능",
+     "date": "2027-02-28",
+     "float_shares": 3907027,
+     "float_pct": 66.26
+    },
+    {
+     "label": "상장후 4개월뒤 유통가능",
+     "date": "2027-03-30",
+     "float_shares": 4249757,
+     "float_pct": 72.07
+    },
+    {
+     "label": "상장후 6개월뒤 유통가능",
+     "date": "2027-05-30",
+     "float_shares": 4358680,
+     "float_pct": 73.91
+    },
+    {
+     "label": "상장후 1년뒤 유통가능",
+     "date": "2027-11-30",
+     "float_shares": 4358680,
+     "float_pct": 73.91
+    },
+    {
+     "label": "상장후 2년뒤 유통가능",
+     "date": "2028-11-30",
+     "float_shares": 4710438,
+     "float_pct": 79.88
+    },
+    {
+     "label": "상장후 3년뒤 유통가능",
+     "date": "2029-11-30",
+     "float_shares": 5896910,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261117000109",
+   "perf_rcept_no": "20261123000249",
+   "checked_at": "2026-12-16T17:52:15+09:00"
+  },
+  "0220W0": {
+   "name": "한화머시너리앤서비스홀딩스",
+   "listed_at": "2026-08-25",
+   "total_shares": null,
+   "initial_float_shares": null,
+   "lockup_events": [],
+   "note": "증권신고서에서 유통물량 표를 찾지 못했습니다(공모 없는 재상장·이전상장 등).",
+   "decl_rcept_no": null,
+   "perf_rcept_no": null,
+   "checked_at": "2026-12-16T17:52:16+09:00"
+  },
+  "271160": {
+   "name": "하나에어로",
+   "listed_at": "2026-11-20",
+   "total_shares": 17729964,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 5465381,
+   "initial_float_pct": 30.83,
+   "inst_lockup_shares": 2398777,
+   "initial_float_free_shares": 3066604,
+   "lockup_events": [
+    {
+     "date": "2026-12-05",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 1694200,
+     "source": "기관확약"
+    },
+    {
+     "date": "2026-12-20",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 91275,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 1772997,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-20",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 15824,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-20",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 243308,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-20",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 597478,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-11-20",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 1344378,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-11-20",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 700000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-20",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 8203900,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-20",
+     "float_shares": 5465381,
+     "float_pct": 30.83
+    },
+    {
+     "label": "상장후 1개월뒤 유통가능",
+     "date": "2026-12-20",
+     "float_shares": 5465381,
+     "float_pct": 30.83
+    },
+    {
+     "label": "상장후 2개월뒤 유통가능",
+     "date": "2027-01-20",
+     "float_shares": 7238378,
+     "float_pct": 83.0
+    },
+    {
+     "label": "상장후 3개월뒤 유통가능",
+     "date": "2027-02-20",
+     "float_shares": 7481686,
+     "float_pct": 42.2
+    },
+    {
+     "label": "상장후 1년뒤 유통가능",
+     "date": "2027-11-20",
+     "float_shares": 8826064,
+     "float_pct": 49.78
+    },
+    {
+     "label": "상장후 2년뒤 유통가능",
+     "date": "2028-11-20",
+     "float_shares": 9526064,
+     "float_pct": 53.73
+    },
+    {
+     "label": "상장후 3년뒤 유통가능",
+     "date": "2029-11-20",
+     "float_shares": 17729964,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261109000048",
+   "perf_rcept_no": "20261113000458",
+   "checked_at": "2026-12-16T17:52:47+09:00"
+  },
+  "498150": {
+   "name": "엠비디",
+   "listed_at": "2026-11-24",
+   "total_shares": 14342238,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 4878263,
+   "initial_float_pct": 34.01,
+   "inst_lockup_shares": 0,
+   "initial_float_free_shares": 4878263,
+   "lockup_events": [
+    {
+     "date": "2026-12-24",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 4537926,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-01-24",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 1248860,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-02-24",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 476689,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-05-24",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 20000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-11-24",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 60000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-11-24",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 3120500,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-11-24",
+     "float_shares": 4878263,
+     "float_pct": 34.01
+    },
+    {
+     "label": "상장후 1개월 뒤 유통가능",
+     "date": "2026-12-24",
+     "float_shares": 9416189,
+     "float_pct": 65.65
+    },
+    {
+     "label": "상장후 2개월 뒤 유통가능",
+     "date": "2027-01-24",
+     "float_shares": 10665049,
+     "float_pct": 74.36
+    },
+    {
+     "label": "상장후 3개월 뒤 유통가능",
+     "date": "2027-02-24",
+     "float_shares": 11141738,
+     "float_pct": 77.68
+    },
+    {
+     "label": "상장후 6개월 뒤 유통가능",
+     "date": "2027-05-24",
+     "float_shares": 11161738,
+     "float_pct": 77.82
+    },
+    {
+     "label": "상장후 1년 뒤 유통가능",
+     "date": "2027-11-24",
+     "float_shares": 11221738,
+     "float_pct": 78.24
+    },
+    {
+     "label": "상장후 2년 뒤 유통가능",
+     "date": "2028-11-24",
+     "float_shares": 11221738,
+     "float_pct": 78.24
+    },
+    {
+     "label": "상장후 3년 뒤 유통가능",
+     "date": "2029-11-24",
+     "float_shares": 14342238,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261110000253",
+   "perf_rcept_no": "20261117000038",
+   "checked_at": "2026-12-16T17:52:55+09:00"
+  },
+  "0091L0": {
+   "name": "엔키화이트햇",
+   "listed_at": "2026-12-11",
+   "total_shares": 10598414,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 4021887,
+   "initial_float_pct": 37.95,
+   "inst_lockup_shares": 918442,
+   "initial_float_free_shares": 3103445,
+   "lockup_events": [
+    {
+     "date": "2026-12-26",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 364904,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-11",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 53687,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-01-11",
+     "label": "1개월",
+     "months": 1,
+     "days": 0,
+     "shares": 1027267,
+     "source": "보호예수",
+     "holders": [
+      "전문투자자"
+     ]
+    },
+    {
+     "date": "2027-03-11",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 252881,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-11",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 664250,
+     "source": "보호예수",
+     "holders": [
+      "전문투자자"
+     ]
+    },
+    {
+     "date": "2027-06-11",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 246970,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-12-11",
+     "label": "1년",
+     "months": 12,
+     "days": 0,
+     "shares": 744000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2028-12-11",
+     "label": "2년",
+     "months": 24,
+     "days": 0,
+     "shares": 17000,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-12-11",
+     "label": "3년",
+     "months": 36,
+     "days": 0,
+     "shares": 4124010,
+     "source": "보호예수",
+     "holders": [
+      "최대주주",
+      "등기임원",
+      "미등기임원"
+     ]
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능",
+     "date": "2026-12-11",
+     "float_shares": 4021887,
+     "float_pct": 37.95
+    },
+    {
+     "label": "상장 후 1개월 뒤 유통가능",
+     "date": "2027-01-11",
+     "float_shares": 5049154,
+     "float_pct": 47.64
+    },
+    {
+     "label": "상장 후 3개월 뒤 유통가능",
+     "date": "2027-03-11",
+     "float_shares": 5713404,
+     "float_pct": 53.91
+    },
+    {
+     "label": "상장 후 1년 뒤 유통가능",
+     "date": "2027-12-11",
+     "float_shares": 6457404,
+     "float_pct": 60.93
+    },
+    {
+     "label": "상장 후 2년 뒤 유통가능",
+     "date": "2028-12-11",
+     "float_shares": 6474404,
+     "float_pct": 61.09
+    },
+    {
+     "label": "상장 후 3년 뒤 유통가능",
+     "date": "2029-12-11",
+     "float_shares": 10598414,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261118000343",
+   "perf_rcept_no": "20261204000207",
+   "checked_at": "2026-12-16T17:53:00+09:00"
+  }
+ },
+ "counts": {
+  "total": 37,
+  "float": 35,
+  "missing": 2,
+  "with_inst": 33
+ }
+}

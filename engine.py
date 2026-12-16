@@ -21,6 +21,11 @@ from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
 
+try:  # 유통물량·의무보유확약 계산 모듈(같은 폴더)
+    import dart_float as _float
+except Exception:  # noqa: BLE001 - 모듈이 없어도 시세 감시는 돈다
+    _float = None
+
 WINDOW_DAYS = 150          # 최근 5개월 상장 종목
 CHART_COUNT = 160          # 5개월(약 100거래일) 여유 있게
 MAX_LIST_PAGES = 4
@@ -1836,6 +1841,10 @@ def collect(
             row.setdefault("dart_url", "")
             row.setdefault("dart_note", "")
 
+    # 유통물량·유통금액·다음 의무보유 해제일은 캐시(dart_float.json)로 붙인다.
+    if cache_dir:
+        apply_float_cache(rows, cache_dir)
+
     rows.sort(key=lambda r: (STATUSES.index(r.get("status", STATUS_OTHER)), r["code"]))
     counts = {status: 0 for status in STATUSES}
     for row in rows:
@@ -1855,10 +1864,54 @@ def collect(
         "sector_count": len([r for r in rows if r.get("sector")]),
         "dart_count": len([r for r in rows if r.get("dart_eval_price")]),
         "dart_tech_count": len([r for r in rows if r.get("dart_tech_special")]),
+        "float_count": len([r for r in rows if r.get("current_float_shares")]),
         "stocks": rows,
         "failures": failures,
     }
     return payload
+
+
+# ---------------------------------------------------------------- 유통물량·의무보유
+FLOAT_CACHE_NAME = "dart_float.json"
+
+
+def _apply_float_rows(rows, cache, as_of=None):
+    if _float is None:
+        return rows
+    try:
+        return _float.apply_float(rows, cache, as_of=as_of)
+    except Exception:  # noqa: BLE001 - 유통물량은 덤이다
+        return rows
+
+
+def apply_float_cache(rows, cache_dir, as_of=None):
+    """저장된 dart_float.json 만으로 행마다 유통물량 필드를 채운다(네트워크 없음)."""
+    if not cache_dir or _float is None:
+        return rows
+    cache = read_json(os.path.join(cache_dir, FLOAT_CACHE_NAME), None)
+    return _apply_float_rows(rows, cache or {}, as_of=as_of)
+
+
+def float_events_map(cache, as_of=None):
+    """캐시 → {코드: [해제 일정]}. 카드의 일정 목록이 이걸 읽는다."""
+    if _float is None:
+        return {}
+    try:
+        return _float.events_view(cache or {}, as_of=as_of)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def update_float(rows, cache_dir, log=print, as_of=None):
+    """새 상장 종목만 OpenDART에서 유통물량을 받아 캐시를 채우고, 행에 필드를 붙인다.
+
+    OPENDART_API_KEY 가 없으면 캐시만 쓴다. 반환: (캐시, 새로 추가한 종목 수)
+    """
+    if _float is None:
+        return {}, 0
+    data, added = _float.update_float_cache(rows, cache_dir, log=log)
+    _apply_float_rows(rows, data or {}, as_of=as_of)
+    return data or {}, added
 
 
 # ---------------------------------------------------------------- state files
@@ -1976,6 +2029,15 @@ def _run_check(state_dir, window_days=WINDOW_DAYS):
         payload["dart_tech_count"] = len([r for r in payload["stocks"] if r.get("dart_tech_special")])
     except Exception as exc:  # noqa: BLE001 - DART 갱신이 실패해도 시세 감시는 계속
         note("DART 목표밸류 갱신을 건너뜁니다: %s" % exc)
+
+    # 유통물량·의무보유확약도 새 종목만 받아 캐시를 채운다(키가 있을 때만 조회).
+    try:
+        _, float_added = update_float(payload["stocks"], state_dir, log=note)
+        payload["float_count"] = len([r for r in payload["stocks"] if r.get("current_float_shares")])
+        if float_added:
+            note("유통물량 캐시 갱신: +%d종목" % float_added)
+    except Exception as exc:  # noqa: BLE001 - 유통물량이 실패해도 시세 감시는 계속
+        note("유통물량 갱신을 건너뜁니다: %s" % exc)
 
     save_state(state_dir, payload)
 
