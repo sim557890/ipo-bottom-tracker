@@ -95,7 +95,22 @@ def main():
         log=log,
         previous=previous,
         overrides=overrides,
+        cache_dir=DATA,  # 섹터·공모가 캐시(data/sectors.json, data/ipo_meta.json)
     )
+
+    # DART 목표밸류: data/dart_valuations.json에 없는 새 상장 종목만 OpenDART에서 추가 조회.
+    # OPENDART_API_KEY 환경변수(로컬 또는 GitHub Actions Secret)가 있을 때만 조회하고,
+    # 없으면 저장된 캐시를 그대로 써서 현재가 대비 업사이드만 새로 계산한다.
+    try:
+        dart_data, dart_added = engine.update_dart_valuations(payload["stocks"], DATA, log=log)
+        payload["dart_count"] = len([r for r in payload["stocks"] if r.get("dart_eval_price")])
+        payload["dart_tech_count"] = len([r for r in payload["stocks"] if r.get("dart_tech_special")])
+        if dart_added:
+            log("DART 목표밸류 캐시 갱신: +%d종목 (평가가액 %d · 기술특례 %d)" % (
+                dart_added, payload["dart_count"], payload["dart_tech_count"]))
+    except Exception as exc:  # noqa: BLE001 - DART 조회가 실패해도 시세 갱신은 계속한다
+        log("DART 목표밸류 갱신을 건너뜁니다: %s" % exc)
+
     engine.write_json(LATEST, payload)
 
     try:
@@ -110,7 +125,7 @@ def main():
 
     counts = payload.get("counts", {})
     log(
-        "완료: %s · 감시 %d종목 · 반등초입 %d / 바닥다지기 %d / 하락중 %d / 상승·기타 %d · 누락 %d"
+        "완료: %s · 감시 %d종목 · 반등초입 %d / 바닥다지기 %d / 하락중 %d / 상승·기타 %d · 누락 %d · 섹터 %d · 공모가 %d · 목표밸류 %d(기술특례 %d)"
         % (
             payload["generated_at"],
             payload["total"],
@@ -119,6 +134,10 @@ def main():
             counts.get(engine.STATUS_FALLING, 0),
             counts.get(engine.STATUS_OTHER, 0),
             len(payload.get("failures", [])),
+            payload.get("sector_count", 0),
+            payload.get("ipo_count", 0),
+            payload.get("dart_count", 0),
+            payload.get("dart_tech_count", 0),
         )
     )
     for line in [engine.signal_line(r) for r in payload.get("stocks", []) if r.get("status") == engine.STATUS_REBOUND]:

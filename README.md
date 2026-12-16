@@ -9,6 +9,18 @@
 - 갱신: 평일 15:45(KST) — `.github/workflows/update-ipo.yml` (`cron: 45 6 * * 1-5` UTC)
 - 데이터: 네이버 금융 일봉 (`stock.naver.com`, `fchart.stock.naver.com`)
 
+## 카드에 보이는 것
+
+- **섹터 배지** — 네이버 금융 링크 바로 옆에 `AI 보안`, `반도체 부품`처럼 짧은 업종·테마 라벨이 붙습니다.
+  네이버 테마(263개)에서 고른 라벨을 먼저 쓰고, 테마가 없는 종목은 네이버 업종으로 대신합니다.
+- **공모가 대비** — 고점·저점 대비 옆에 확정 공모가와 그 대비 등락률을 함께 보여 줍니다.
+  재상장(인적분할)·스팩합병처럼 공모가가 없는 종목은 `–`로 나옵니다.
+- **목표밸류 대비** — DART 증권신고서(발행조건확정)의 [공모가 산정 요약표]에 적힌 **할인 전 주당 평가가액**을
+  `평가가액`으로 보여 주고, 현재가 대비 업사이드(%)를 함께 계산합니다. 증권신고서가 없는 종목(인적분할
+  재상장·공모 없는 이전상장 등)은 `–`와 사유를 표시합니다.
+  - **기술특례 배지**(주황색) — 미래 추정실적을 할인한 현재가치에 PER 등을 적용한 기술특례·기술성장기업
+    특례 종목입니다. 평가가액이 확정 목표가가 아닌 시나리오 값이므로 일반기업과 구분해 표시합니다.
+
 ## 보는 법
 
 | 상태 | 조건 |
@@ -51,5 +63,18 @@ python scripts/update.py     # 표준 라이브러리만 사용, 파이썬 3.9+
 - `data/latest.json` — 화면이 읽는 시세 스냅샷
 - `data/names.json` — 종목코드 → 이름 색인(주 1회 갱신)
 - `data/overrides.json` — 손으로 고치는 추가·제외 목록
+- `data/sectors.json` — 종목별 섹터 라벨 캐시(네이버 테마 색인 포함, 새 종목만 조회)
+- `data/ipo_meta.json` — 종목별 확정 공모가 캐시(`stock-tracker.co.kr` 검색, 새 종목만 조회)
+- `data/dart_valuations.json` — 종목별 DART 증권신고서 목표밸류(할인 전 주당 평가가액) 캐시
+  (`eval_price`, 평가방법·모델, 실적치/추정치, 확정공모가·할인율, 출처 접수번호·URL, 기술특례 여부)
+- `data/dart_corp_codes.json` — 종목코드 → DART 고유번호 색인 캐시
+
+## DART 목표밸류 자동 갱신
+
+`scripts/update.py`는 `data/dart_valuations.json`에 없는 **새 상장 종목**만 OpenDART API로 조회해
+캐시에 추가합니다. 저장소의 **Settings → Secrets and variables → Actions → New repository secret**에
+이름 `OPENDART_API_KEY`, 값은 OpenDART(`opendart.fss.or.kr`)에서 발급받은 인증키를 넣어 두면
+GitHub Actions가 사람 없이도 매일 새 종목의 목표밸류까지 채웁니다. 시크릿이 없으면 저장된 캐시만
+쓰고 현재가 대비 업사이드(%)는 그대로 계산합니다.
 
 참고용 정보이며 투자 권유가 아닙니다.

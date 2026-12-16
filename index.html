@@ -196,6 +196,20 @@
     border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
     background: var(--panel-2); font-family: inherit; cursor: pointer;
   }
+  .sector {
+    font-size: 11.5px; font-weight: 700; letter-spacing: -.2px; white-space: nowrap;
+    color: var(--slate); background: rgba(129,149,176,.15);
+    border: 1px solid rgba(129,149,176,.3); border-radius: 999px; padding: 4px 9px;
+    max-width: 46vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  .metrics .m.ipo { grid-column: span 2; }
+  .metrics .m.ipo .v { font-size: 14px; }
+  .metrics .m.target { border-top: 1px dotted var(--line); padding-top: 8px; }
+  .tech {
+    font-size: 11px; font-weight: 700; letter-spacing: -.2px; white-space: nowrap;
+    color: var(--amber); background: rgba(242,169,59,.14);
+    border: 1px solid rgba(242,169,59,.42); border-radius: 999px; padding: 4px 9px;
+  }
   .foot .stale { font-size: 10.5px; color: var(--amber); }
 
   .empty {
@@ -454,7 +468,7 @@
     return (g.getMonth() + 1) + "월 " + g.getDate() + "일 " + hh + ":" + mi + " 기준 · " +
       (d.total || 0) + "종목 · 최근 " + Math.round((d.window_days || 180) / 30) + "개월 상장분";
   }
-  function naverUrl(code) { return "https://finance.naver.com/item/main.naver?code=" + code; }
+  function naverUrl(code) { return "https://m.stock.naver.com/domestic/stock/" + code + "/total"; }
 
   /* ------------------------------------------------------------ charts */
   function sparkline(values, up) {
@@ -491,10 +505,10 @@
     return svg;
   }
 
-  function metric(k, v, suffix) {
+  function metric(k, v, suffix, cls) {
     var box = document.createElement("div"); box.className = "m";
     var kk = document.createElement("div"); kk.className = "k"; kk.textContent = k;
-    var vv = document.createElement("div"); vv.className = "v"; vv.textContent = v;
+    var vv = document.createElement("div"); vv.className = "v" + (cls ? " " + cls : ""); vv.textContent = v;
     if (suffix) { var sm = document.createElement("small"); sm.textContent = suffix; vv.appendChild(sm); }
     box.appendChild(kk); box.appendChild(vv);
     return box;
@@ -541,6 +555,36 @@
     met.appendChild(metric("거래량", (s.vol_ratio === null || s.vol_ratio === undefined ? "–" : Number(s.vol_ratio).toFixed(2)) + "배", "5일 평균 대비"));
     met.appendChild(metric("고점 대비", "−" + (s.drop_pct === null || s.drop_pct === undefined ? "–" : Number(s.drop_pct).toFixed(0)) + "%", "최고 " + num(s.high) + "원"));
     met.appendChild(metric("저점 대비", "+" + (s.from_low_pct === null || s.from_low_pct === undefined ? "–" : Number(s.from_low_pct).toFixed(1)) + "%", ""));
+    var ipoCell = metric(
+      "공모가 대비",
+      (s.ipo_premium_pct === null || s.ipo_premium_pct === undefined)
+        ? "–"
+        : (s.ipo_premium_pct >= 0 ? "+" : "−") + Math.abs(Number(s.ipo_premium_pct)).toFixed(1) + "%",
+      s.ipo_price ? "공모가 " + num(s.ipo_price) + "원" : "공모가 정보 없음",
+      (s.ipo_premium_pct === null || s.ipo_premium_pct === undefined) ? "" : tone(s.ipo_premium_pct)
+    );
+    ipoCell.classList.add("ipo");
+    met.appendChild(ipoCell);
+    var hasTarget = s.dart_eval_price !== null && s.dart_eval_price !== undefined;
+    var hasUpside = hasTarget && s.dart_upside_pct !== null && s.dart_upside_pct !== undefined;
+    var targetCell = metric(
+      "목표밸류 대비",
+      hasUpside
+        ? (s.dart_upside_pct >= 0 ? "+" : "−") + Math.abs(Number(s.dart_upside_pct)).toFixed(1) + "%"
+        : "–",
+      hasTarget
+        ? "평가가액 " + num(s.dart_eval_price) + "원" + (s.dart_per_dr ? "/DR" : "")
+        : (s.dart_type || "증권신고서 없음"),
+      hasUpside ? tone(s.dart_upside_pct) : ""
+    );
+    targetCell.classList.add("ipo", "target");
+    targetCell.title = hasTarget
+      ? ("DART 증권신고서의 할인 전 주당 평가가액 기준" +
+         (s.dart_method ? " · " + s.dart_method : "") +
+         (s.dart_base ? " · " + s.dart_base : "") +
+         (s.dart_note ? " · " + s.dart_note : ""))
+      : (s.dart_note || "DART 증권신고서에서 목표밸류를 찾지 못했습니다");
+    met.appendChild(targetCell);
 
     var gauge = document.createElement("div"); gauge.className = "gauge";
     var lbl = document.createElement("div"); lbl.className = "lbl";
@@ -559,6 +603,20 @@
     link.target = "_blank"; link.rel = "noopener";
     link.textContent = "네이버 금융 ↗";
     foot.appendChild(link);
+    if (s.sector) {
+      var sec = document.createElement("span");
+      sec.className = "sector";
+      sec.textContent = s.sector;
+      sec.title = "업종·테마: " + s.sector;
+      foot.appendChild(sec);
+    }
+    if (s.dart_tech_special) {
+      var tech = document.createElement("span");
+      tech.className = "tech";
+      tech.textContent = "기술특례";
+      tech.title = "기술특례 상장: 미래 추정실적을 할인한 현재가치 기반 평가가액(시나리오 값)";
+      foot.appendChild(tech);
+    }
     if (s.manual) {
       var tag = document.createElement("span"); tag.className = "tag-manual";
       tag.textContent = "직접추가"; foot.appendChild(tag);
@@ -681,6 +739,7 @@
       (d.cutoff ? " · " + d.cutoff + " 이후 상장" : "") +
       ((d.added_count || 0) ? " · 직접 추가 " + d.added_count + "건" : "") +
       (fails ? " · 시세 누락 " + fails + "건" + (stale ? "(이전 값 " + stale + "건)" : "") : ""),
+      "목표밸류 = DART 증권신고서(발행조건확정)의 할인 전 주당 평가가액 · 기술특례는 미래 추정실적 현재가치 기준이라 시나리오 값 · 증권신고서가 없는 종목은 –",
       "반등초입 = 5거래일 이상 신저가 미갱신 + 양봉 & 5일선 위 + 거래량 5일 평균 1.5배 이상. 참고용 정보입니다."
     ];
     lines.forEach(function (t, i) {
