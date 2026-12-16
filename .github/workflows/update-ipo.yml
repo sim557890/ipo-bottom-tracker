@@ -1,0 +1,48 @@
+name: 신규상장주 바닥 감시 갱신
+
+on:
+  schedule:
+    - cron: '45 6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipo-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 시세 모아 data/latest.json 만들기
+        run: python scripts/update.py
+        env:
+          TZ: Asia/Seoul
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+
+      - name: 바뀐 시세 커밋·푸시
+        run: |
+          set -euo pipefail
+          test -s data/latest.json
+          test -s data/dart_valuations.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/names.json data/sectors.json data/ipo_meta.json data/dart_valuations.json
+          if [ -f data/dart_corp_codes.json ]; then git add data/dart_corp_codes.json; fi
+          if git diff --cached --quiet; then
+            echo "바뀐 내용이 없어 커밋을 건너뜁니다."
+            exit 0
+          fi
+          git commit -m "chore: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST 시세 갱신"
+          git push
