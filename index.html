@@ -107,6 +107,17 @@
   .stat.sig .bar { background: var(--up); }
   .stat.base .bar { background: var(--amber); }
   .stat.fall .bar { background: var(--down); }
+  .stat.cond {
+    cursor: pointer; font-family: inherit; text-align: left; color: inherit;
+    width: 100%; -webkit-appearance: none; appearance: none;
+  }
+  .stat.cond:active { transform: scale(.98); }
+  .stat .q {
+    position: absolute; top: 7px; right: 8px; width: 15px; height: 15px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--dim);
+    font-size: 9.5px; font-weight: 700; line-height: 1; display: inline-flex;
+    align-items: center; justify-content: center; font-family: var(--mono);
+  }
 
   /* ---------- filters ---------- */
   .filters {
@@ -127,6 +138,14 @@
   .chip .n { font-family: var(--mono); font-size: 11px; opacity: .85; }
   .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: transparent; }
   .chip.sig[aria-pressed="true"] { background: var(--up); color: #04140d; }
+  .chip-wrap { display: inline-flex; align-items: stretch; flex: none; }
+  .chip-wrap .chip { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .chip-q {
+    flex: none; border: 1px solid var(--line); border-left: 0; background: var(--panel);
+    color: var(--dim); border-radius: 0 999px 999px 0; padding: 0 9px;
+    font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .chip-q:active { color: var(--text); }
   .chip.ghost { border-style: dashed; color: var(--dim); }
 
   /* ---------- list ---------- */
@@ -206,9 +225,15 @@
     border: 1px solid rgba(129,149,176,.3); border-radius: 999px; padding: 4px 9px;
     max-width: 46vw; overflow: hidden; text-overflow: ellipsis;
   }
-  .metrics .m.ipo { grid-column: span 2; }
   .metrics .m.ipo .v { font-size: 14px; }
-  .metrics .m.target { border-top: 1px dotted var(--line); padding-top: 8px; }
+  .band {
+    display: inline-block; vertical-align: 1px; margin-left: 4px;
+    font-family: Pretendard, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: -.2px;
+    padding: 1px 5px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+  }
+  .band.up { color: var(--up); background: rgba(22,199,132,.14); border-color: rgba(22,199,132,.38); }
+  .band.mid { color: var(--amber); background: rgba(242,169,59,.13); border-color: rgba(242,169,59,.38); }
+  .band.low { color: var(--slate); background: rgba(129,149,176,.15); border-color: rgba(129,149,176,.35); }
   .tech {
     font-size: 11px; font-weight: 700; letter-spacing: -.2px; white-space: nowrap;
     color: var(--amber); background: rgba(242,169,59,.14);
@@ -234,13 +259,14 @@
     margin-top: 8px; padding: 7px 9px; border-radius: 10px;
     background: var(--panel-2); border: 1px solid var(--line);
   }
-  .fl-next.hot { border-color: rgba(242, 169, 59, .48); background: rgba(242, 169, 59, .10); }
+  .fl-next.soon { border-color: rgba(239, 77, 90, .55); background: rgba(239, 77, 90, .10); }
   .fl-next .k { font-size: 10.5px; color: var(--dim); }
   .fl-next b { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--amber); }
   .fl-next i {
     font-style: normal; font-family: var(--mono); font-size: 11px; font-weight: 700;
     color: var(--amber); opacity: .9;
   }
+  .fl-next.soon b, .fl-next.soon i { color: var(--down); }
   .fl-next em { font-style: normal; font-family: var(--mono); font-size: 12px; font-weight: 700; }
   .fl-next .lab { font-size: 10.5px; color: var(--muted); }
   .lk-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
@@ -255,6 +281,8 @@
   .lk .lkn { color: var(--dim); }
   .lk.done { opacity: .58; }
   .lk.done b { text-decoration: line-through; }
+  .lk.soon { border-color: rgba(239, 77, 90, .5); }
+  .lk.soon b, .lk.soon em { color: var(--down); }
   .fl-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
 
   .empty {
@@ -431,7 +459,19 @@
   .news-item .m { font-size: 10.5px; color: var(--dim); font-family: var(--mono); margin-top: 3px; }
   .news-item .b { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
   .news-empty { font-size: 12.5px; color: var(--muted); padding: 18px 4px; text-align: center; }
-  .modal p.src { font-size: 10.5px; color: var(--dim); margin: 6px 0 0; }</style>
+  .modal p.src { font-size: 10.5px; color: var(--dim); margin: 6px 0 0; }
+  /* ---------- 상태 판정 조건 ---------- */
+  .cond-sum { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .cond-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; margin: 0 0 10px; }
+  .cond-box .t { font-size: 10.5px; color: var(--dim); margin-bottom: 2px; }
+  .cond-box .v { font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+  .cond-list { margin: 0 0 10px; padding: 0; list-style: none; }
+  .cond-list li { position: relative; padding: 6px 0 6px 16px; font-size: 12.5px; line-height: 1.5; border-bottom: 1px dotted var(--line); }
+  .cond-list li:last-child { border-bottom: 0; }
+  .cond-list li:before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+  .cond-list li.on:before { background: var(--up); }
+  .cond-note { margin: 6px 0 0; font-size: 11px; color: var(--dim); line-height: 1.55; }
+</style>
 </head>
 <body>
 <header>
@@ -678,6 +718,29 @@
     return box;
   }
 
+  /* 공모 희망밴드 대비 확정 공모가 위치를 작은 배지로: 밴드상 · 밴드중 · 밴드하 · 밴드초과 */
+  function bandBadge(s) {
+    var pos = s.dart_band_pos;
+    if (!pos) return null;
+    var label = pos === "상단" ? "밴드상"
+      : (pos === "하단" || pos === "하단 미만") ? "밴드하"
+      : pos === "밴드 상회" ? "밴드초과"
+      : (pos === "밴드 내" || pos === "확정") ? "밴드중" : "";
+    if (!label) return null;
+    var cls = (label === "밴드상" || label === "밴드초과") ? "up" : (label === "밴드중" ? "mid" : "low");
+    var sp = document.createElement("span");
+    sp.className = "band " + cls;
+    sp.textContent = label;
+    var parts = [];
+    if (s.dart_band_low && s.dart_band_high) {
+      parts.push("공모 희망밴드 " + num(s.dart_band_low) + "~" + num(s.dart_band_high) + "원");
+    }
+    if (s.dart_ipo_final) parts.push("확정 공모가 " + num(s.dart_ipo_final) + "원");
+    parts.push((pos === "하단 미만" ? "밴드 하단 미만" : pos === "상단" ? "밴드 상단" : pos === "하단" ? "밴드 하단" : pos === "밴드 상회" ? "밴드 상회" : pos === "밴드 내" ? "밴드 내" : pos));
+    sp.title = parts.join(" · ");
+    return sp;
+  }
+
   /* ------------------------------------------------------------ cards */
   /* ---------- 유통물량 · 유통금액 · 의무보유확약 ---------- */
   function eokAmt(v) {
@@ -717,6 +780,17 @@
     var m = String(d.getMonth() + 1); if (m.length < 2) m = "0" + m;
     var dd = String(d.getDate()); if (dd.length < 2) dd = "0" + dd;
     return d.getFullYear() + "-" + m + "-" + dd;
+  }
+  /* 오늘(한국 시간 기준 날짜)부터 iso 날짜까지 남은 일수. 오늘이면 0, 지났으면 음수. */
+  function daysUntil(iso) {
+    var s = String(iso || "");
+    if (s.length < 10) return null;
+    var p = s.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return null;
+    var t = new Date();
+    t.setHours(0, 0, 0, 0);
+    return Math.round((d.getTime() - t.getTime()) / 86400000);
   }
   function eventsOf(s) {
     var evs = (state.fx && state.fx[s.code]) || s.lockup_events || [];
@@ -776,12 +850,12 @@
     box.appendChild(top);
 
     if (s.next_lockup_date) {
-      var hot = s.next_lockup_dday !== null && s.next_lockup_dday !== undefined &&
-        s.next_lockup_dday <= 7;
-      var nx = document.createElement("div"); nx.className = "fl-next" + (hot ? " hot" : "");
+      var ndday = daysUntil(s.next_lockup_date);
+      var soon = ndday !== null && ndday >= 0 && ndday <= 10;
+      var nx = document.createElement("div"); nx.className = "fl-next" + (soon ? " soon" : "");
       var nk = document.createElement("span"); nk.className = "k"; nk.textContent = "다음 해제";
       var nb = document.createElement("b"); nb.textContent = mdOf(s.next_lockup_date);
-      var nd = document.createElement("i"); nd.textContent = ddayTxt(s.next_lockup_dday);
+      var nd = document.createElement("i"); nd.textContent = ddayTxt(ndday);
       var nem = document.createElement("em");
       nem.textContent = "+" + pctTxt(s.next_lockup_pct) + " (" + munShares(s.next_lockup_shares) + ")";
       var nlab = document.createElement("span"); nlab.className = "lab";
@@ -803,7 +877,9 @@
       var list = document.createElement("div"); list.className = "lk-list";
       evs.forEach(function (e) {
         var chip = document.createElement("span");
-        chip.className = "lk" + (e.released ? " done" : "");
+        var edday = daysUntil(e.date);
+        var esoon = !e.released && edday !== null && edday >= 0 && edday <= 10;
+        chip.className = "lk" + (e.released ? " done" : "") + (esoon ? " soon" : "");
         var b = document.createElement("b"); b.textContent = mdOf(e.date);
         var lab = document.createElement("span"); lab.textContent = e.label || "";
         var em = document.createElement("em");
@@ -912,6 +988,11 @@
       (s.ipo_premium_pct === null || s.ipo_premium_pct === undefined) ? "" : tone(s.ipo_premium_pct)
     );
     ipoCell.classList.add("ipo");
+    var band = bandBadge(s);
+    if (band) {
+      var ipoVal = ipoCell.querySelector(".v");
+      if (ipoVal) ipoVal.appendChild(band);
+    }
     met.appendChild(ipoCell);
     var hasTarget = s.dart_eval_price !== null && s.dart_eval_price !== undefined;
     var hasUpside = hasTarget && s.dart_upside_pct !== null && s.dart_upside_pct !== undefined;
@@ -949,7 +1030,8 @@
     var link = document.createElement("a");
     link.href = s.naver_url || naverUrl(s.code);
     link.target = "_blank"; link.rel = "noopener";
-    link.textContent = "네이버 금융 ↗";
+    link.textContent = "네이버";
+    link.title = s.name + " 네이버 금융";
     foot.appendChild(link);
 
     var newsBtn = document.createElement("button");
@@ -957,12 +1039,6 @@
     newsBtn.title = s.name + " 최신 뉴스 (네이버 뉴스·최신순) — 새 창으로 열립니다";
     newsBtn.addEventListener("click", function () { openNaverNews(s); });
     foot.appendChild(newsBtn);
-
-    var chartBtn = document.createElement("button");
-    chartBtn.type = "button"; chartBtn.className = "linkish"; chartBtn.textContent = "6개월 차트";
-    chartBtn.title = s.name + " 최근 6개월 일봉 차트";
-    chartBtn.addEventListener("click", function () { openChart(s); });
-    foot.appendChild(chartBtn);
 
     var fin = document.createElement("button");
     fin.type = "button";
@@ -1014,21 +1090,119 @@
   }
 
   /* ------------------------------------------------------------ renders */
+  /* ------------------------------------------------------------ 상태 판정 조건 */
+  /* engine.py analyze() 의 실제 판정 순서·기준 그대로. 상태 카드나 필터의 ? 를 누르면 작은 창으로 띄운다. */
+  var STATUS_COND = {
+    "반등초입": {
+      sum: "바닥을 5거래일 이상 버틴 종목이, 오늘 거래량 실린 양봉으로 5일선 위에 올라선 상태입니다.",
+      req: "바닥 버틴 날 5거래일 이상 (최저점을 찍은 뒤 신저가를 다시 깨지 않고 버틴 거래일)",
+      items: [
+        "고점 대비 25% 이상 하락 — (고점 − 저점) ÷ 고점 × 100",
+        "오늘 양봉 — 종가 > 시가",
+        "종가가 5일선 이상 — 종가 ≥ 최근 5거래일 종가 평균",
+        "오늘 거래량이 직전 5거래일 평균의 1.5배 이상"
+      ],
+      note: "위 네 가지를 모두 만족해야 하고, 바닥 버틴 날이 5거래일 이상이어야 합니다. 판정 순서상 하락중·바닥다지기보다 먼저입니다."
+    },
+    "바닥다지기": {
+      sum: "신저가를 깨지 않고 바닥을 다지는 중이지만, 아직 반등 신호는 터지지 않은 구간입니다.",
+      req: "바닥 버틴 날 5거래일 이상 (최저점을 찍은 뒤 신저가를 다시 깨지 않고 버틴 거래일)",
+      items: [
+        "고점 대비 30% 이상 하락 — (고점 − 저점) ÷ 고점 × 100",
+        "5일선 아래 2거래일 연속 이탈이 아님 — 오늘 종가 < 5일선 × 0.997 이고 전날 종가도 전날 5일선 아래면 하락중으로 빠집니다",
+        "아직 반등초입 조건(양봉 · 5일선 위 · 거래량 1.5배 · 고점 대비 25% 이상 하락)은 안 터진 상태"
+      ],
+      note: "고점 대비 하락률이 30% 미만이면서 반등 신호도 없으면 상승/기타로 갑니다."
+    },
+    "하락중": {
+      sum: "아직 바닥이 확인되지 않았거나, 5일선 아래로 다시 밀린 상태입니다.",
+      req: "다음 둘 중 하나면 하락중",
+      items: [
+        "바닥 버틴 날이 5거래일 미만 — 최저점을 찍은 지 5거래일이 안 돼 아직 바닥이 확인되지 않음",
+        "5일선 아래 2거래일 연속 이탈 — 오늘 종가 < 5일선 × 0.997 (0.3% 넘게 아래)이고 전날 종가도 전날 5일선 아래"
+      ],
+      note: "단, 반등초입 조건(고점 대비 25% 이상 하락 · 양봉 · 5일선 위 · 거래량 1.5배)을 먼저 만족하면 반등초입으로 분류됩니다."
+    },
+    "상승/기타": {
+      sum: "위 세 상태 어디에도 해당하지 않는 나머지 종목입니다.",
+      req: "다음 중 하나면 상승/기타",
+      items: [
+        "상장 5거래일 미만이라 5일선을 계산할 수 없음",
+        "바닥 버틴 날 5거래일 이상이지만 반등초입 · 하락중 · 바닥다지기 어디에도 해당하지 않음 (예: 고점 대비 하락률 30% 미만)"
+      ],
+      note: "판정 순서: ① 상장 5거래일 미만 → 상승/기타 → ② 바닥 버틴 날 5거래일 미만 → 하락중 → ③ 반등초입 조건 → 반등초입 → ④ 5일선 아래 2거래일 연속 이탈 → 하락중 → ⑤ 고점 대비 30% 이상 하락 → 바닥다지기 → ⑥ 그 외 상승/기타"
+    }
+  };
+
+  var STATUS_TERMS = "고점 = 상장 이후 기간 최고가(장중) · 저점 = 기간 최저가(장중, 같은 값이면 가장 최근 날) · " +
+    "고점 대비 하락률 = (고점 − 저점) ÷ 고점 × 100 · 바닥 버틴 날 = 최저점을 찍은 날 이후 신저가를 깨지 않고 버틴 거래일 수 · " +
+    "거래량 배수 = 오늘 거래량 ÷ 직전 5거래일 평균 · 5일선 = 최근 5거래일 종가 평균 · 종가 ≥ 5일선을 '5일선 위'로 봅니다";
+
+  function openStatusInfo(status) {
+    var info = STATUS_COND[status];
+    if (!info) return;
+    openInfo(status + " · 판정 조건", function (body) {
+      var sum = document.createElement("p"); sum.className = "cond-sum"; sum.textContent = info.sum;
+      body.appendChild(sum);
+
+      var box = document.createElement("div"); box.className = "cond-box";
+      var bt = document.createElement("div"); bt.className = "t"; bt.textContent = "공통 전제";
+      var bv = document.createElement("div"); bv.className = "v"; bv.textContent = info.req;
+      box.appendChild(bt); box.appendChild(bv);
+      body.appendChild(box);
+
+      var ul = document.createElement("ul"); ul.className = "cond-list";
+      info.items.forEach(function (t) {
+        var li = document.createElement("li"); li.textContent = t;
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+
+      if (info.note) {
+        var note = document.createElement("p"); note.className = "cond-note"; note.textContent = info.note;
+        body.appendChild(note);
+      }
+      var terms = document.createElement("p"); terms.className = "cond-note"; terms.textContent = STATUS_TERMS;
+      body.appendChild(terms);
+    }, [{
+      label: status + "만 보기",
+      primary: true,
+      onClick: function () {
+        state.filter = status;
+        closeInfo();
+        renderFilters(state.data);
+        renderGrid(state.data);
+      }
+    }]);
+  }
+
   function renderStats(d) {
     var counts = d.counts || {};
     el.stats.textContent = "";
     var defs = [
       { k: "감시 종목", v: d.total || 0, cls: "total" },
-      { k: "반등초입", v: counts["반등초입"] || 0, cls: "sig" },
-      { k: "바닥다지기", v: counts["바닥다지기"] || 0, cls: "base" },
-      { k: "하락중", v: counts["하락중"] || 0, cls: "fall" }
+      { k: "반등초입", v: counts["반등초입"] || 0, cls: "sig", st: "반등초입" },
+      { k: "바닥다지기", v: counts["바닥다지기"] || 0, cls: "base", st: "바닥다지기" },
+      { k: "하락중", v: counts["하락중"] || 0, cls: "fall", st: "하락중" }
     ];
     defs.forEach(function (x) {
-      var box = document.createElement("div"); box.className = "stat " + x.cls;
+      var box = document.createElement(x.st ? "button" : "div");
+      box.className = "stat " + x.cls + (x.st ? " cond" : "");
+      if (x.st) {
+        box.type = "button";
+        box.title = x.k + " 판정 조건 보기";
+        box.setAttribute("aria-label", x.k + " " + x.v + "종목 · 판정 조건 보기");
+      }
       var k = document.createElement("div"); k.className = "k"; k.textContent = x.k;
       var v = document.createElement("div"); v.className = "v"; v.textContent = x.v;
       var bar = document.createElement("div"); bar.className = "bar";
       box.appendChild(k); box.appendChild(v); box.appendChild(bar);
+      if (x.st) {
+        var q = document.createElement("span"); q.className = "q"; q.textContent = "?";
+        q.setAttribute("aria-hidden", "true");
+        box.appendChild(q);
+        box.addEventListener("click", function () { openStatusInfo(x.st); });
+      }
       el.stats.appendChild(box);
     });
   }
@@ -1059,7 +1233,19 @@
       var n = document.createElement("span"); n.className = "n"; n.textContent = it.n;
       b.appendChild(n);
       b.addEventListener("click", function () { state.filter = it.key; renderFilters(state.data); renderGrid(state.data); });
-      el.filters.appendChild(b);
+      if (STATUS.indexOf(it.key) >= 0) {
+        var wrap = document.createElement("span"); wrap.className = "chip-wrap";
+        wrap.appendChild(b);
+        var q = document.createElement("button");
+        q.type = "button"; q.className = "chip-q"; q.textContent = "?";
+        q.title = it.key + " 판정 조건 보기";
+        q.setAttribute("aria-label", it.key + " 판정 조건 보기");
+        q.addEventListener("click", function () { openStatusInfo(it.key); });
+        wrap.appendChild(q);
+        el.filters.appendChild(wrap);
+      } else {
+        el.filters.appendChild(b);
+      }
     });
     var hidden = localExcluded().length;
     if (hidden) {
@@ -1126,7 +1312,8 @@
       (fails ? " · 시세 누락 " + fails + "건" + (stale ? "(이전 값 " + stale + "건)" : "") : ""),
       "목표밸류 = DART 증권신고서(발행조건확정)의 할인 전 주당 평가가액 · 기술특례는 미래 추정실적 현재가치 기준이라 시나리오 값 · 증권신고서가 없는 종목은 –",
       "유통물량 = DART 증권신고서(발행조건확정)의 상장일 유통가능물량에서 기관 의무보유확약 배정분을 뺀 뒤, 해제일이 지난 물량을 더한 값 · 유통금액 = 현재가 × 유통물량 · 해제 일정은 같은 신고서의 누적 유통가능표와 증권발행실적보고서의 확약기간별 배정현황에서 계산",
-      "재무 점수 = 금감원 OpenDART 재무제표(최신 분기·반기·사업보고서)로 매긴 1~99점 — 수익성 50(영업·순이익 흑자, 이익률, 전년 대비 개선) · 안정성 30(부채비율, 현금여력, 유동비율) · 성장성 20(매출 성장률). 배지를 누르면 상세, ★는 즐겨찾기(이 브라우저 저장), 스파크라인이나 ‘6개월 차트’를 누르면 6개월 일봉이 열립니다",
+      "재무 점수 = 금감원 OpenDART 재무제표(최신 분기·반기·사업보고서)로 매긴 1~99점 — 수익성 50(영업·순이익 흑자, 이익률, 전년 대비 개선) · 안정성 30(부채비율, 현금여력, 유동비율) · 성장성 20(매출 성장률). 배지를 누르면 상세, ★는 즐겨찾기(이 브라우저 저장), 스파크라인을 누르면 6개월 일봉이 열립니다",
+      "공모 밴드 = DART 증권신고서(발행조건확정)의 공모 희망밴드 대비 확정 공모가 위치 — 밴드상(상단) · 밴드중(밴드 내) · 밴드하(하단·하단 미만) · 밴드초과(밴드 상회). 상태 카드나 필터의 ? 를 누르면 판정 조건을 볼 수 있습니다",
       "반등초입 = 5거래일 이상 신저가 미갱신 + 양봉 & 5일선 위 + 거래량 5일 평균 1.5배 이상. 참고용 정보입니다."
     ];
     lines.forEach(function (t, i) {

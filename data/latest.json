@@ -107,7 +107,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 163608655050,
    "market_cap_100mn": 1636.1,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 17000,
+   "dart_band_high": 18500,
+   "dart_ipo_final": 18500,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0147B0",
@@ -193,7 +197,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 218926063170,
    "market_cap_100mn": 2189.3,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 19000,
+   "dart_band_high": 22000,
+   "dart_ipo_final": 19000,
+   "dart_band_pos": "하단"
   },
   {
    "code": "0155E0",
@@ -279,7 +287,11 @@
    "fin_note": "",
    "market_cap": 31504755000,
    "market_cap_100mn": 315.0,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 23000,
+   "dart_band_high": 28000,
+   "dart_ipo_final": 23000,
+   "dart_band_pos": "하단"
   },
   {
    "code": "0162D0",
@@ -365,7 +377,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 217868852500,
    "market_cap_100mn": 2178.7,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 23000,
+   "dart_band_high": 26500,
+   "dart_ipo_final": 26500,
+   "dart_band_pos": "상단"
   },
   {
    "code": "179880",
@@ -451,7 +467,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 139356000000,
    "market_cap_100mn": 1393.6,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 10700,
+   "dart_band_high": 12300,
+   "dart_ipo_final": 12300,
+   "dart_band_pos": "상단"
   },
   {
    "code": "345290",
@@ -537,7 +557,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 137728869810,
    "market_cap_100mn": 1377.3,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 9400,
+   "dart_band_high": 11000,
+   "dart_ipo_final": 11000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "359410",
@@ -623,7 +647,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 64300887300,
    "market_cap_100mn": 643.0,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 14000,
+   "dart_band_high": 17000,
+   "dart_ipo_final": 17000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "468670",
@@ -709,7 +737,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 203409317100,
    "market_cap_100mn": 2034.1,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 16500,
+   "dart_band_high": 19500,
+   "dart_ipo_final": 19500,
+   "dart_band_pos": "상단"
   },
   {
    "code": "483350",
@@ -795,7 +827,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 50540397600,
    "market_cap_100mn": 505.4,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 5000,
+   "dart_band_high": 7000,
+   "dart_ipo_final": 7000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "487400",
@@ -881,7 +917,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 45250489620,
    "market_cap_100mn": 452.5,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 9000,
+   "dart_band_high": 11000,
+   "dart_ipo_final": 11000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "493260",
@@ -967,7 +1007,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 82267600000,
    "market_cap_100mn": 822.7,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 10000,
+   "dart_band_high": 12000,
+   "dart_ipo_final": 12000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "495910",
@@ -1053,7 +1097,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 57277782000,
    "market_cap_100mn": 572.8,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 10600,
+   "dart_band_high": 12400,
+   "dart_ipo_final": 12400,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0010S0",
@@ -1139,7 +1187,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 55611166500,
    "market_cap_100mn": 556.1,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 10000,
+   "dart_band_high": 12000,
+   "dart_ipo_final": 12000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0013Y0",
@@ -1225,7 +1277,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 140365674000,
    "market_cap_100mn": 1403.7,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 6800,
+   "dart_band_high": 7800,
+   "dart_ipo_final": 7800,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0035S0",
@@ -1311,7 +1367,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 328653152000,
    "market_cap_100mn": 3286.5,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 15000,
+   "dart_band_high": 18000,
+   "dart_ipo_final": 18000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0053F0",
@@ -1397,7 +1457,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 250859221600,
    "market_cap_100mn": 2508.6,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 12600,
+   "dart_band_high": 15300,
+   "dart_ipo_final": 15300,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0156T0",
@@ -1483,7 +1547,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 54475127000,
    "market_cap_100mn": 544.8,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 18500,
+   "dart_band_high": 21500,
+   "dart_ipo_final": 21500,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0158S0",
@@ -1569,7 +1637,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 610974633600,
    "market_cap_100mn": 6109.7,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 70400,
+   "dart_band_high": 90500,
+   "dart_ipo_final": 90500,
+   "dart_band_pos": "상단"
   },
   {
    "code": "0161M0",
@@ -1655,7 +1727,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 76593348150,
    "market_cap_100mn": 765.9,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 13800,
+   "dart_band_high": 15800,
+   "dart_ipo_final": 10000,
+   "dart_band_pos": "하단 미만"
   },
   {
    "code": "0218L0",
@@ -1731,7 +1807,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 51900000000,
    "market_cap_100mn": 519.0,
-   "market_cap_src": "naver"
+   "market_cap_src": "naver",
+   "dart_band_low": null,
+   "dart_band_high": null,
+   "dart_ipo_final": null,
+   "dart_band_pos": null
   },
   {
    "code": "250030",
@@ -1817,7 +1897,11 @@
    "fin_note": "",
    "market_cap": 43090745540,
    "market_cap_100mn": 430.9,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 19500,
+   "dart_band_high": 23500,
+   "dart_ipo_final": 23500,
+   "dart_band_pos": "상단"
   },
   {
    "code": "266690",
@@ -1903,7 +1987,11 @@
    "fin_note": "",
    "market_cap": 124699667400,
    "market_cap_100mn": 1247.0,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 12400,
+   "dart_band_high": 14600,
+   "dart_ipo_final": 14600,
+   "dart_band_pos": "상단"
   },
   {
    "code": "282620",
@@ -1989,7 +2077,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 69390770880,
    "market_cap_100mn": 693.9,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 24800,
+   "dart_band_high": 28400,
+   "dart_ipo_final": 28400,
+   "dart_band_pos": "상단"
   },
   {
    "code": "386380",
@@ -2075,7 +2167,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 133022416930,
    "market_cap_100mn": 1330.2,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 13000,
+   "dart_band_high": 16000,
+   "dart_ipo_final": 10000,
+   "dart_band_pos": "하단 미만"
   },
   {
    "code": "417030",
@@ -2161,7 +2257,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 55060108680,
    "market_cap_100mn": 550.6,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 30000,
+   "dart_band_high": 41200,
+   "dart_ipo_final": 41200,
+   "dart_band_pos": "상단"
   },
   {
    "code": "420610",
@@ -2247,7 +2347,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 148947261120,
    "market_cap_100mn": 1489.5,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 7600,
+   "dart_band_high": 9000,
+   "dart_ipo_final": 9000,
+   "dart_band_pos": "상단"
   },
   {
    "code": "439270",
@@ -2333,7 +2437,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 66964938000,
    "market_cap_100mn": 669.6,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 15000,
+   "dart_band_high": 18000,
+   "dart_ipo_final": 15000,
+   "dart_band_pos": "하단"
   },
   {
    "code": "471800",
@@ -2419,7 +2527,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 252172879200,
    "market_cap_100mn": 2521.7,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 15700,
+   "dart_band_high": 17600,
+   "dart_ipo_final": 17600,
+   "dart_band_pos": "상단"
   },
   {
    "code": "486510",
@@ -2505,7 +2617,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 105499793280,
    "market_cap_100mn": 1055.0,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 13000,
+   "dart_band_high": 15000,
+   "dart_ipo_final": 10000,
+   "dart_band_pos": "하단 미만"
   },
   {
    "code": "493410",
@@ -2591,7 +2707,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 202177503990,
    "market_cap_100mn": 2021.8,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 10500,
+   "dart_band_high": 13000,
+   "dart_ipo_final": 8000,
+   "dart_band_pos": "하단 미만"
   },
   {
    "code": "950260",
@@ -2677,7 +2797,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 1400541841300,
    "market_cap_100mn": 14005.4,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 12000,
+   "dart_band_high": 14500,
+   "dart_ipo_final": 12000,
+   "dart_band_pos": "하단"
   },
   {
    "code": "0153R0",
@@ -2763,7 +2887,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 78733759860,
    "market_cap_100mn": 787.3,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 16400,
+   "dart_band_high": 20200,
+   "dart_ipo_final": 16400,
+   "dart_band_pos": "하단"
   },
   {
    "code": "0175C0",
@@ -2842,7 +2970,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 56079614100,
    "market_cap_100mn": 560.8,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 19000,
+   "dart_band_high": 23000,
+   "dart_ipo_final": 19000,
+   "dart_band_pos": "하단"
   },
   {
    "code": "0220W0",
@@ -2918,7 +3050,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 541500000000,
    "market_cap_100mn": 5415.0,
-   "market_cap_src": "naver"
+   "market_cap_src": "naver",
+   "dart_band_low": null,
+   "dart_band_high": null,
+   "dart_ipo_final": null,
+   "dart_band_pos": null
   },
   {
    "code": "271160",
@@ -3003,7 +3139,11 @@
    "fin_note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "market_cap": 119145358080,
    "market_cap_100mn": 1191.5,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 4700,
+   "dart_band_high": 5700,
+   "dart_ipo_final": 5700,
+   "dart_band_pos": "상단"
   },
   {
    "code": "498150",
@@ -3086,7 +3226,11 @@
    "fin_note": "공시 재무제표 없음(상장 전 재무 공시 미비)",
    "market_cap": 51990612750,
    "market_cap_100mn": 519.9,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 9600,
+   "dart_band_high": 11700,
+   "dart_ipo_final": 7000,
+   "dart_band_pos": "하단 미만"
   },
   {
    "code": "0091L0",
@@ -3156,7 +3300,11 @@
    "fin_note": "공시 재무제표 없음(상장 전 재무 공시 미비)",
    "market_cap": 701615006800,
    "market_cap_100mn": 7016.2,
-   "market_cap_src": "price×total_shares"
+   "market_cap_src": "price×total_shares",
+   "dart_band_low": 13000,
+   "dart_band_high": 16500,
+   "dart_ipo_final": 16500,
+   "dart_band_pos": "상단"
   }
  ],
  "failures": []

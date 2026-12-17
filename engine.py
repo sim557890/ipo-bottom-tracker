@@ -1679,6 +1679,20 @@ def apply_dart_valuations(rows, cache):
         row["dart_report_date"] = item.get("report_date") or ""
         row["dart_url"] = item.get("url") or ""
         row["dart_note"] = item.get("note") or item.get("reason") or ""
+        # 공모 희망밴드와 확정 공모가의 위치(상단·밴드 내·하단·하단 미만·밴드 상회 등).
+        # 카드의 '공모가 대비' 옆에 밴드상/밴드중/밴드하/밴드초과 배지로 쓴다.
+        for src, dst in (
+            ("band_low", "dart_band_low"),
+            ("band_high", "dart_band_high"),
+            ("ipo_final", "dart_ipo_final"),
+        ):
+            band_val = item.get(src)
+            try:
+                band_val = int(float(band_val)) if band_val not in (None, "", "-") else None
+            except (TypeError, ValueError):
+                band_val = None
+            row[dst] = band_val
+        row["dart_band_pos"] = item.get("final_vs_band") or None
     return rows
 
 
