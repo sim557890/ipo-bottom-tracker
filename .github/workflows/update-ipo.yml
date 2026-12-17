@@ -38,7 +38,7 @@ jobs:
           test -s data/dart_valuations.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/names.json data/sectors.json data/ipo_meta.json data/dart_valuations.json
+          git add data/latest.json data/names.json data/sectors.json data/ipo_meta.json data/dart_valuations.json data/charts.json data/dart_finance.json data/dart_float.json
           if [ -f data/dart_corp_codes.json ]; then git add data/dart_corp_codes.json; fi
           if git diff --cached --quiet; then
             echo "바뀐 내용이 없어 커밋을 건너뜁니다."
