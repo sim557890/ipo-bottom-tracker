@@ -1,4 +1,6 @@
 {
- "added": [{ "code": "0039P0", "name": "매드업", "market": "" },],
- "excluded": []
+  "added": [
+    { "code": "0039P0", "name": "매드업", "market": "" }
+  ],
+  "excluded": []
 }
