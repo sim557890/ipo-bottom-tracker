@@ -327,6 +327,19 @@
   }
   .suggest .sg code { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
   .suggest .err { font-size: 12px; color: var(--down); }
+  /* 검색 결과 줄과 그 안의 동작 버튼 — 한 입력칸에서 검색·추가를 겸한다. */
+  .suggest .sg.status {
+    cursor: default; background: var(--panel-2); font-size: 12px; color: var(--muted);
+    gap: 6px; flex-wrap: wrap; padding: 7px 11px;
+  }
+  .suggest .sg .go {
+    margin-left: auto; flex: none; border-radius: 999px; padding: 4px 10px;
+    font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+    border: 1px solid rgba(22,199,132,.45); background: rgba(22,199,132,.12); color: var(--up);
+  }
+  .suggest .sg .go.ghost { border-color: var(--line); background: var(--panel); color: var(--text); }
+  .suggest .sg .plus { color: var(--up); font-weight: 700; }
+  .suggest .tip { font-size: 11.5px; color: var(--dim); line-height: 1.5; margin: 0 2px; }
   .x {
     flex: none; width: 30px; height: 30px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--panel-2); color: var(--dim);
@@ -494,12 +507,13 @@
 <main class="wrap">
   <div class="stats" id="stats"></div>
 
-  <form class="adder" id="adder">
-    <input id="adderInput" type="text" inputmode="search" autocomplete="off"
-           placeholder="관심 종목코드나 종목명으로 추가">
-    <button type="submit" id="adderBtn">추가</button>
+  <form class="adder" id="adder" role="search" aria-label="종목 검색·추가">
+    <input id="adderInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+           aria-label="종목명이나 종목코드로 검색, 없으면 관심 목록에 담기"
+           placeholder="관심 종목명·종목코드 (없으면 Enter로 담기)">
+    <button type="submit" id="adderBtn">찾기</button>
   </form>
-  <p class="hint" id="adderHint">여기서 추가하면 이 브라우저에만 저장돼요. 매일 자동 갱신되는 목록에 넣으려면 카드의 ‘영구 추가’를 눌러 주세요.</p>
+  <p class="hint" id="adderHint">한 칸에서 검색과 추가를 같이 합니다. 입력하면 이 페이지의 목록이 바로 걸러지고, 목록에 없는 종목은 누르면 이 브라우저의 ‘관심 목록’에 담깁니다. 매일 자동 갱신되는 목록에 넣으려면 카드의 ‘영구 추가’나 피클 앱의 같은 칸을 써 주세요.</p>
   <div class="suggest" id="suggest"></div>
 
   <div class="filters" id="filters" role="tablist"></div>
@@ -545,6 +559,7 @@
   var KEY_WATCH = "ipoBottom.watch.v1";
   var KEY_FAV = "ipoBottom.fav.v1.";   // 종목마다 따로 저장한다(코드 하나 = 키 하나)
   var state = { data: null, filter: "전체", busy: false, names: null, nameList: [], loading: false, fx: null,
+                q: "", cands: null,
                 charts: null, chartsPromise: null, finance: null, financePromise: null };
 
   var el = {
@@ -801,7 +816,7 @@
       return {
         date: e.date, label: e.label, shares: e.shares, pct: pct,
         source: e.source, holders: e.holders || [],
-        released: e.date ? String(e.date) <= today : false
+        released: e.date ? String(e.date) < today : false   // 해제일 당일은 미해제로 둔다(D-day 강조)
       };
     });
   }
@@ -908,6 +923,7 @@
   function card(s) {
     var c = document.createElement("article");
     c.className = "card " + (CLS[s.status] || "other");
+    c.setAttribute("data-code", s.code);
 
     var r1 = document.createElement("div"); r1.className = "row1";
     var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = s.name;
@@ -1275,15 +1291,20 @@
       var favs = favCodes();
       rows = rows.filter(function (s) { return favs[s.code]; });
     } else if (state.filter !== "전체") rows = rows.filter(function (s) { return s.status === state.filter; });
+    /* 검색어가 있으면 이름·코드·섹터에서 걸러 낸다(한 입력칸에서 검색·추가). */
+    var q = qTrim(state.q);
+    if (q) rows = matchStocks(rows, q);
     el.grid.textContent = "";
     if (!rows.length) {
       var e = document.createElement("div");
       e.className = "empty";
-      e.textContent = state.filter === "즐겨찾기"
-        ? "즐겨찾기한 종목이 없습니다. 카드 오른쪽 위 ☆를 누르면 여기에 모입니다."
-        : (state.filter === "전체"
-          ? "이 조건에 해당하는 종목이 없습니다."
-          : "이 상태에 해당하는 종목이 없습니다.");
+      e.textContent = q
+        ? "‘" + q + "’에 맞는 종목이 목록에 없습니다. 위 칸에 6자리 종목코드를 넣으면 관심 목록에 담을 수 있습니다."
+        : (state.filter === "즐겨찾기"
+          ? "즐겨찾기한 종목이 없습니다. 카드 오른쪽 위 ☆를 누르면 여기에 모입니다."
+          : (state.filter === "전체"
+            ? "이 조건에 해당하는 종목이 없습니다."
+            : "이 상태에 해당하는 종목이 없습니다."));
       el.grid.appendChild(e);
       return;
     }
@@ -1341,6 +1362,7 @@
     state.data = d;
     el.stamp.textContent = stampText(d);
     renderStats(d); renderFilters(d); renderGrid(d); renderNote(d); renderWatch();
+    renderSearchUI();
   }
 
   /* ------------------------------------------------------------ watch list */
@@ -1731,48 +1753,140 @@
     return items.filter(function (i) { return i.name.toLowerCase().indexOf(needle) >= 0; }).slice(0, 6);
   }
 
-  function suggest(items, error) {
-    el.suggest.textContent = "";
-    if (error) {
-      var e = document.createElement("div"); e.className = "err"; e.textContent = error;
-      el.suggest.appendChild(e); el.suggest.classList.add("on");
-      return;
+  /* ------------------------------------------------------------ 검색 · 추가 통합 입력칸 */
+  /* 정적 페이지라서 서버 추가는 안 된다. 한 칸에서 (1) 이미 있는 종목은 실시간으로 걸러 보여 주고
+     (2) 목록에 없는 종목은 누르면 이 브라우저의 관심 목록에 담는다. 영구 반영은 카드의 ‘영구 추가’나
+     피클 앱의 같은 칸으로 한다. */
+  function qTrim(v) { return String(v == null ? "" : v).replace(/^\s+|\s+$/g, ""); }
+  function qFlat(v) { return qTrim(v).toLowerCase().replace(/\s+/g, ""); }
+  function matchStocks(rows, q) {
+    var needle = qTrim(q).toLowerCase();
+    if (!needle) return (rows || []).slice();
+    var flat = qFlat(needle);
+    return (rows || []).filter(function (s) {
+      var hay = [s.name, s.code, s.sector, s.market].filter(Boolean).join(" ").toLowerCase();
+      return hay.indexOf(needle) >= 0 || (flat && hay.replace(/\s+/g, "").indexOf(flat) >= 0);
+    });
+  }
+  function searchRows() { return visibleRows(state.data || {}); }
+  function codeLike(q) {
+    var c = qTrim(q).toUpperCase().replace(/\s/g, "");
+    return /^[0-9A-Z]{5,8}$/.test(c) && !/[가-힣]/.test(q);
+  }
+  /* 담을 대상 하나를 고른다: 6자리 코드거나 이름이 정확히 맞는 종목. */
+  function pickWatch(q) {
+    var items = state.nameList || [];
+    if (codeLike(q)) {
+      var code = qTrim(q).toUpperCase().replace(/\s/g, "");
+      return { code: code, name: (state.names && state.names[code]) || "" };
     }
-    (items || []).forEach(function (c) {
+    var exact = items.filter(function (i) { return i.name === qTrim(q); });
+    return exact[0] || null;
+  }
+
+  function renderSearchUI() {
+    var q = qTrim(el.adderInput.value);
+    el.suggest.textContent = "";
+    var hits = q ? matchStocks(searchRows(), q) : [];
+    var pick = (q && !hits.length) ? pickWatch(q) : null;
+    var cands = (q && !hits.length && !pick) ? (state.cands || []) : [];
+    el.adderBtn.textContent = pick ? "담기" : "찾기";
+    el.adderBtn.title = pick ? "이 종목을 이 브라우저의 관심 목록에 담기" : "목록에서 찾기";
+    if (!q) { el.suggest.classList.remove("on"); return; }
+
+    var row = document.createElement("div"); row.className = "sg status";
+    var txt = document.createElement("span");
+    txt.textContent = hits.length
+      ? "‘" + q + "’ 목록에서 " + hits.length + "건"
+      : "‘" + q + "’ 목록에 없음";
+    row.appendChild(txt);
+    if (hits.length) {
+      var clr = document.createElement("button");
+      clr.type = "button"; clr.className = "go ghost"; clr.textContent = "검색 지우기";
+      clr.addEventListener("click", function () { clearSearch(); });
+      row.appendChild(clr);
+    } else if (pick) {
+      var add = document.createElement("button");
+      add.type = "button"; add.className = "go"; add.textContent = "＋ 관심 목록에 담기";
+      add.addEventListener("click", function () { watchAndClear(pick.code, pick.name); });
+      row.appendChild(add);
+    }
+    el.suggest.appendChild(row);
+
+    cands.forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "sg";
+      var plus = document.createElement("span"); plus.className = "plus"; plus.textContent = "＋";
       var nm = document.createElement("span"); nm.textContent = c.name;
       var cd = document.createElement("code"); cd.textContent = c.code + (c.market ? " · " + c.market : "");
-      b.appendChild(nm); b.appendChild(cd);
-      b.addEventListener("click", function () {
-        el.suggest.classList.remove("on");
-        el.adderInput.value = "";
-        addWatch(c.code, c.name);
-        toast((c.name || c.code) + "을 관심 목록에 담았습니다");
-      });
+      b.appendChild(plus); b.appendChild(nm); b.appendChild(cd);
+      b.addEventListener("click", function () { watchAndClear(c.code, c.name); });
       el.suggest.appendChild(b);
     });
-    el.suggest.classList.toggle("on", !!(items || []).length);
+
+    if (!hits.length && !pick && !cands.length) {
+      var tip = document.createElement("div"); tip.className = "tip";
+      tip.textContent = "이 브라우저에서는 6자리 종목코드로만 담을 수 있습니다. 목록에 영구로 넣으려면 카드의 ‘영구 추가’나 피클 앱에서 추가하세요.";
+      el.suggest.appendChild(tip);
+    }
+    el.suggest.classList.add("on");
+  }
+
+  function watchAndClear(code, name) {
+    addWatch(code, name);
+    toast((name || code) + "을 관심 목록에 담았습니다");
+    clearSearch();
+  }
+
+  function clearSearch() {
+    el.adderInput.value = "";
+    state.q = ""; state.cands = null;
+    renderSearchUI();
+    if (state.data) renderGrid(state.data);
   }
 
   el.adder.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var q = el.adderInput.value.trim();
-    if (!q) return;
-    var code = q.toUpperCase().replace(/\s/g, "");
-    if (/^[0-9A-Z]{5,8}$/.test(code) && !/[가-힣]/.test(q)) {
-      addWatch(code, (state.names && state.names[code]) || "");
-      el.adderInput.value = "";
-      suggest(null);
-      toast(code + "을 관심 목록에 담았습니다 (이름은 다음 갱신에 채워집니다)");
+    var q = qTrim(el.adderInput.value);
+    if (!q) { clearSearch(); return; }
+    var hits = matchStocks(searchRows(), q);
+    if (hits.length) {
+      /* 이미 목록에 있는 종목 — 담지 않고 검색 결과만 보여 준다. */
+      state.q = q;
+      if (state.filter !== "전체") { state.filter = "전체"; renderFilters(state.data); }
+      renderSearchUI();
+      if (state.data) renderGrid(state.data);
+      if (hits.length === 1) {
+        toast(hits[0].name + "(" + hits[0].code + ") 찾았습니다");
+        var node = el.grid.querySelector('.card[data-code="' + hits[0].code + '"]');
+        if (node && node.scrollIntoView) node.scrollIntoView({ block: "center", behavior: "smooth" });
+      } else {
+        toast("‘" + q + "’ 목록에서 " + hits.length + "건");
+      }
       return;
     }
-    var found = lookupByName(q);
-    if (found.length) { suggest(found); return; }
-    suggest(null, "‘" + q + "’에 맞는 종목을 찾지 못했습니다. 6자리 종목코드로 넣어 주세요.");
+    var pick = pickWatch(q);
+    if (pick) { watchAndClear(pick.code, pick.name); return; }
+    state.cands = lookupByName(q);
+    renderSearchUI();
+    if (!state.cands.length) {
+      toast("‘" + q + "’에 맞는 종목이 없습니다. 6자리 종목코드로 넣어 주세요");
+    }
   });
   el.adderInput.addEventListener("input", function () {
-    if (!el.adderInput.value) suggest(null);
+    var hadQ = !!qTrim(state.q);
+    state.q = el.adderInput.value;
+    state.cands = null;
+    /* 검색은 목록 전체에서 한다 — 상태 필터에 가려 안 보이는 일을 막는다. */
+    if (!hadQ && qTrim(state.q) && state.filter !== "전체") {
+      state.filter = "전체";
+      if (state.data) renderFilters(state.data);
+    }
+    renderSearchUI();
+    if (state.data) renderGrid(state.data);
+  });
+  el.adderInput.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { clearSearch(); el.adderInput.blur(); }
   });
 
   /* ------------------------------------------------------------ data load */

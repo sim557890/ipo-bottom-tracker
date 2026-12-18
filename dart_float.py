@@ -789,7 +789,8 @@ def float_view(item, price, as_of, lean=False):
         d = ev.get("date")
         shares = int(ev.get("shares") or 0)
         pct = round(shares / total * 100, 2) if total else None
-        done = bool(d and d <= today)
+        # 해제일 당일은 아직 '미해제'로 둔다(D-day 강조 유지). 다음 날부터 해제 완료.
+        done = bool(d and d < today)
         if done:
             released += shares
         else:
