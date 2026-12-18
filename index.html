@@ -1834,7 +1834,7 @@
 
   function watchAndClear(code, name) {
     addWatch(code, name);
-    toast((name || code) + "을 관심 목록에 담았습니다");
+    toast((name || code) + " · 관심 목록에 담았습니다");
     clearSearch();
   }
 
@@ -1857,7 +1857,7 @@
       renderSearchUI();
       if (state.data) renderGrid(state.data);
       if (hits.length === 1) {
-        toast(hits[0].name + "(" + hits[0].code + ") 찾았습니다");
+        toast(hits[0].name + "(" + hits[0].code + ") · 목록에서 찾았습니다");
         var node = el.grid.querySelector('.card[data-code="' + hits[0].code + '"]');
         if (node && node.scrollIntoView) node.scrollIntoView({ block: "center", behavior: "smooth" });
       } else {
