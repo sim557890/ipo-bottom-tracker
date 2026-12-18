@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T10:59:47+09:00",
+ "updated_at": "2026-12-18T16:46:00+09:00",
  "items": {
   "0220W0": {
    "ipo_price": null,
@@ -259,6 +259,13 @@
    "business": "타사가 단기간에 확보 불가능한 독점적 비공개 마케팅 데이터를 자산화하여",
    "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
    "checked_at": "2026-12-17T10:59:47+09:00"
+  },
+  "0012G0": {
+   "ipo_price": 10000,
+   "source": "stock-tracker.co.kr",
+   "business": "",
+   "business_source": "",
+   "checked_at": "2026-12-18T16:46:00+09:00"
   }
  }
 }

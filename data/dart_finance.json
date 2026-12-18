@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T10:59:57+09:00",
+ "updated_at": "2026-12-18T16:54:54+09:00",
  "source": "OpenDART 재무제표(fnlttSinglAcntAll) — 종목별 최신 보고서",
  "description": "종목별 매출액·영업이익·당기순이익·부채·자본·현금성자산과 재무점수(1~99) 캐시. 화면에는 '재무 N점' 배지로만 보이고 누르면 상세를 연다.",
  "items": {
@@ -1580,14 +1580,28 @@
    "note": "전년 같은 기간 실적 없음 — 성장성 항목 제외하고 계산",
    "checked_at": "2026-12-17T10:59:50+09:00",
    "corp_code": "01379129"
+  },
+  "0012G0": {
+   "score": null,
+   "grade": "",
+   "period": "",
+   "period_label": "",
+   "fs_div": "",
+   "fs_label": "",
+   "metrics": {},
+   "ratios": {},
+   "basis": [],
+   "note": "DART 고유번호 없음 — 금융감독원 공시 대상이 아닙니다",
+   "checked_at": "2026-12-18T16:54:54+09:00",
+   "corp_code": ""
   }
  },
  "counts": {
-  "total": 38,
+  "total": 39,
   "scored": 36,
   "good": 14,
   "mid": 16,
   "weak": 6,
-  "unscored": 2
+  "unscored": 3
  }
 }
