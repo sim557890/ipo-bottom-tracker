@@ -155,7 +155,7 @@
 
   .card {
     background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 13px 14px 11px; position: relative; min-width: 0;
+    padding: 13px 14px 11px; position: relative; min-width: 0; cursor: pointer;
   }
   .card.reb { border-color: rgba(22,199,132,.5); box-shadow: var(--glow); }
   .row1 { display: flex; align-items: baseline; gap: 7px; }
@@ -240,6 +240,31 @@
     border: 1px solid rgba(242,169,59,.42); border-radius: 999px; padding: 4px 9px;
   }
   .foot .stale { font-size: 10.5px; color: var(--amber); }
+
+  /* ---------- 수급 태그 · 상세 ---------- */
+  .sup {
+    display: inline-flex; align-items: center; margin-top: 6px;
+    font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: -.2px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+    background: var(--panel-2); color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .sup.buy { color: var(--up); border-color: rgba(22,199,132,.45); background: rgba(22,199,132,.10); }
+  .sup.sell { color: var(--down); border-color: rgba(239,77,90,.45); background: rgba(239,77,90,.10); }
+  .sup.ind { color: var(--amber); border-color: rgba(242,169,59,.42); background: rgba(242,169,59,.10); }
+  .sup.flat { color: var(--slate); }
+  .sup-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 9px; }
+  .sup-hd .day { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .sup-hd .sup { margin-top: 0; cursor: default; }
+  .sup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 9px; }
+  .sup-col { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .sup-col .t { font-size: 10.5px; color: var(--dim); margin-bottom: 3px; }
+  .sup-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .sup-line .who { font-size: 11.5px; color: var(--muted); }
+  .sup-line .val { font-family: var(--mono); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sup-fr { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin: 0 0 2px; }
+  .sup-fr .k { font-size: 10.5px; color: var(--dim); }
+  .sup-fr .v { font-family: var(--mono); font-size: 15px; font-weight: 700; }
+  .sup-fr .d { font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
 
   /* ---------- 유통물량 · 의무보유확약 ---------- */
   .fl { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 9px; }
@@ -756,6 +781,85 @@
     return sp;
   }
 
+  /* ------------------------------------------------------------ 수급(외인·기관·개인) */
+  /* latest.json 의 s.tr: d=기준일, i1/f1/o1=개인/외인/기관 1일 순매수, i5/f5/o5=5거래일 누적,
+     fr=외인 지분율(%), fd=전일 대비(%p), n=5일 미만 신규 상장 합산 일수, tg=수급 태그 */
+  function supplyTone(tag) {
+    if (!tag) return "flat";
+    if (tag.indexOf("매수") >= 0) return "buy";
+    if (tag.indexOf("이탈") >= 0 || tag.indexOf("매도") >= 0) return "sell";
+    if (tag.indexOf("개인") >= 0) return "ind";
+    return "flat";
+  }
+  function signedNum(v) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    var n = Math.abs(Math.round(Number(v)));
+    return (v > 0 ? "+" : (v < 0 ? "−" : "")) + num(n);
+  }
+  function isoDay(d) {
+    var s = String(d || "");
+    return s.length === 8 ? s.slice(0, 4) + "." + s.slice(4, 6) + "." + s.slice(6, 8) : s;
+  }
+  function supplyCol(title, i, f, o) {
+    var col = document.createElement("div"); col.className = "sup-col";
+    var t = document.createElement("div"); t.className = "t"; t.textContent = title;
+    col.appendChild(t);
+    [["개인", i], ["외인", f], ["기관", o]].forEach(function (p) {
+      var line = document.createElement("div"); line.className = "sup-line";
+      var who = document.createElement("span"); who.className = "who"; who.textContent = p[0];
+      var val = document.createElement("span"); val.className = "val " + tone(p[1]);
+      val.textContent = signedNum(p[1]);
+      line.appendChild(who); line.appendChild(val);
+      col.appendChild(line);
+    });
+    return col;
+  }
+  function openSupply(s) {
+    var tr = s.tr;
+    openInfo(s.name + " · 수급 상세", function (body) {
+      if (!tr) {
+        var na = document.createElement("div"); na.className = "news-empty";
+        na.textContent = "이 종목의 수급 정보를 아직 불러오지 못했습니다. 다음 갱신 뒤에 보입니다.";
+        body.appendChild(na);
+        return;
+      }
+      var hd = document.createElement("div"); hd.className = "sup-hd";
+      var day = document.createElement("span"); day.className = "day";
+      day.textContent = "기준일 " + isoDay(tr.d) + " · 네이버 증권 투자자별 매매동향";
+      hd.appendChild(day);
+      if (tr.tg) {
+        var tg = document.createElement("span"); tg.className = "sup " + supplyTone(tr.tg);
+        tg.textContent = tr.tg; hd.appendChild(tg);
+      }
+      body.appendChild(hd);
+
+      var n5 = tr.n || 5;
+      var grid = document.createElement("div"); grid.className = "sup-grid";
+      grid.appendChild(supplyCol("최근 1일", tr.i1, tr.f1, tr.o1));
+      grid.appendChild(supplyCol(n5 < 5 ? "최근 " + n5 + "거래일 (상장 후)" : "최근 5거래일 누적", tr.i5, tr.f5, tr.o5));
+      body.appendChild(grid);
+
+      var fr = document.createElement("div"); fr.className = "sup-fr";
+      var fk = document.createElement("span"); fk.className = "k"; fk.textContent = "외인 지분율";
+      var fv = document.createElement("span"); fv.className = "v";
+      fv.textContent = (tr.fr === null || tr.fr === undefined) ? "–" : Number(tr.fr).toFixed(2) + "%";
+      fr.appendChild(fk); fr.appendChild(fv);
+      if (tr.fd !== null && tr.fd !== undefined) {
+        var fd = document.createElement("span"); fd.className = "d " + tone(tr.fd);
+        fd.textContent = (tr.fd > 0 ? "▲ +" : (tr.fd < 0 ? "▼ −" : "")) +
+          Math.abs(Number(tr.fd)).toFixed(2) + "%p 전일 대비";
+        fr.appendChild(fd);
+      }
+      body.appendChild(fr);
+
+      var note = document.createElement("p"); note.className = "src";
+      note.textContent = "순매수 수량 = 매수 − 매도 주식수(양수 매수 우위 · 음수 매도 우위). " +
+        "최근 5거래일 누적은 최신 확정 거래일부터 최대 5거래일 합계" +
+        (tr.n ? "인데, 상장 직후라 " + tr.n + "거래일치만 있습니다." : "입니다.");
+      body.appendChild(note);
+    }, [{ label: "네이버 금융 ↗", href: s.naver_url || naverUrl(s.code), primary: true }]);
+  }
+
   /* ------------------------------------------------------------ cards */
   /* ---------- 유통물량 · 유통금액 · 의무보유확약 ---------- */
   function eokAmt(v) {
@@ -967,6 +1071,16 @@
       biz.title = "주매출·주력 사업: " + s.main_business;
     }
 
+    var supBtn = null;
+    if (s.tr && s.tr.tg) {
+      supBtn = document.createElement("button");
+      supBtn.type = "button";
+      supBtn.className = "sup " + supplyTone(s.tr.tg);
+      supBtn.textContent = s.tr.tg;
+      supBtn.title = "최근 1일 수급 태그 · 누르면 1일·5일 순매수 상세";
+      supBtn.addEventListener("click", function (ev) { ev.stopPropagation(); openSupply(s); });
+    }
+
     var r2 = document.createElement("div"); r2.className = "row2";
     var price = document.createElement("div"); price.className = "price";
     price.textContent = num(s.price);
@@ -1100,8 +1214,14 @@
 
     c.appendChild(r1); c.appendChild(sub);
     if (biz) c.appendChild(biz);
+    if (supBtn) c.appendChild(supBtn);
     c.appendChild(r2);
     c.appendChild(met); c.appendChild(floatBlock(s)); c.appendChild(gauge); c.appendChild(foot);
+    c.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest("button, a, input")) return;
+      openSupply(s);
+    });
     return c;
   }
 

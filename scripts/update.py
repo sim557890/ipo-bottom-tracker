@@ -147,7 +147,7 @@ def main():
 
     counts = payload.get("counts", {})
     log(
-        "완료: %s · 감시 %d종목 · 반등초입 %d / 바닥다지기 %d / 하락중 %d / 상승·기타 %d · 누락 %d · 섹터 %d · 공모가 %d · 목표밸류 %d(기술특례 %d) · 유통물량 %d · 재무점수 %d"
+        "완료: %s · 감시 %d종목 · 반등초입 %d / 바닥다지기 %d / 하락중 %d / 상승·기타 %d · 누락 %d · 섹터 %d · 공모가 %d · 목표밸류 %d(기술특례 %d) · 유통물량 %d · 재무점수 %d · 수급 %d"
         % (
             payload["generated_at"],
             payload["total"],
@@ -162,6 +162,7 @@ def main():
             payload.get("dart_tech_count", 0),
             payload.get("float_count", 0),
             payload.get("fin_count", 0),
+            payload.get("trend_count", 0),
         )
     )
     for line in [engine.signal_line(r) for r in payload.get("stocks", []) if r.get("status") == engine.STATUS_REBOUND]:

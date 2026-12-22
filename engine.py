@@ -2004,6 +2004,20 @@ def collect(
 
     rows, failures, failed = [], [], []
     bars_map = {}
+    # 외인·기관·개인 수급은 일봉을 받는 동안 같이 받아 둔다(응답 시간을 늘리지 않으려고).
+    trend_pool = None
+    trend_future = None
+    if cache_dir:
+        try:
+            trend_pool = ThreadPoolExecutor(max_workers=1)
+            trend_future = trend_pool.submit(
+                fetch_trend_map,
+                [str(s["code"]) for s in stocks],
+                max(1, min(workers, 8)),
+                5.0,
+            )
+        except Exception:  # noqa: BLE001 - 수급은 덤이다
+            trend_pool, trend_future = None, None
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for row, error, stock in pool.map(lambda s: _fetch_one(s, deadline), stocks):
             if row:
@@ -2078,6 +2092,29 @@ def collect(
             save_charts(cache_dir, bars_map)
         except Exception as exc:  # noqa: BLE001
             log("차트 일봉을 저장하지 못했습니다: %s" % exc)
+        # 외인·기관·개인 수급(최근 1일·5거래일 순매수, 외인 지분율): 위에서 같이 받아 둔 결과를 붙인다.
+        # 못 받은 종목은 캐시(trend.json)의 이전 값으로, 그것도 없으면 tr 없이 둔다.
+        try:
+            summaries = trend_future.result(timeout=8) if trend_future else {}
+        except Exception as exc:  # noqa: BLE001 - 수급은 덤이다
+            summaries = {}
+            log("수급 조회를 건너뜁니다: %s" % exc)
+        if trend_pool:
+            trend_pool.shutdown(wait=False)
+        try:
+            apply_trend_rows(rows, merge_trend_cache(cache_dir, summaries))
+            # 이번에 못 받은 종목은 직전 스냅샷의 수급을 그대로 둔다(태그가 깜빡이지 않게).
+            if previous and isinstance(previous.get("stocks"), list):
+                prev_tr = {
+                    str(r.get("code")): r.get("tr")
+                    for r in previous["stocks"]
+                    if isinstance(r, dict) and r.get("tr")
+                }
+                for row in rows:
+                    if not row.get("tr") and prev_tr.get(str(row.get("code"))):
+                        row["tr"] = prev_tr[str(row.get("code"))]
+        except Exception as exc:  # noqa: BLE001
+            log("수급을 붙이지 못했습니다: %s" % exc)
 
     # 시가총액 = 현재가 × 총상장주식수(유통물량 계산 때 받아 둔 값).
     apply_market_cap(rows)
@@ -2113,6 +2150,7 @@ def collect(
         "dart_tech_count": len([r for r in rows if r.get("dart_tech_special")]),
         "float_count": len([r for r in rows if r.get("current_float_shares")]),
         "fin_count": len([r for r in rows if isinstance(r.get("fin_score"), int)]),
+        "trend_count": len([r for r in rows if r.get("tr")]),
         "market_cap_count": len([r for r in rows if r.get("market_cap")]),
         "business_count": len([r for r in rows if r.get("main_business")]),
         "stocks": rows,
@@ -2200,6 +2238,244 @@ def update_finance(rows, cache_dir, log=print, force=False):
     data, added = _fin.update_finance_cache(rows, cache_dir, log=log, force=force)
     _fin.apply_finance(rows, data or {})
     return data or {}, added
+
+
+# ---------------------------------------------------------------- 투자자별 수급(외인·기관·개인)
+# 네이버 증권 공개 API 의 투자자별 매매동향(최근 10거래일). 로그인 없이 전 종목 조회된다.
+# 카드에는 짧은 태그 하나만, 자세한 수량은 종목을 눌렀을 때 연다(요약만 latest.json 에 싣는다).
+TREND_URL = "https://m.stock.naver.com/api/stock/%s/trend?page=1&pageSize=10"
+TREND_CACHE_NAME = "trend.json"
+TREND_PAGE_DAYS = 5          # 누적 순매수 기간(거래일)
+
+
+def _trend_headers():
+    return {
+        "User-Agent": UA_MOBILE,
+        "Accept": "application/json",
+        "Accept-Encoding": "identity",
+        "Referer": "https://m.stock.naver.com/",
+    }
+
+
+def _int_or_none(text):
+    """'+273,962' -> 273962, '-171' -> -171, 빈 값·'-' -> None."""
+    s = str(text if text is not None else "").replace(",", "").strip()
+    if not s or s in ("-", "--"):
+        return None
+    try:
+        return int(float(s))
+    except ValueError:
+        return None
+
+
+def _ratio_or_none(text):
+    """'1.97%' -> 1.97."""
+    s = str(text if text is not None else "").replace("%", "").replace(",", "").strip()
+    if not s or s in ("-", "--"):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def fetch_trend(code):
+    """네이버 증권 투자자별 매매동향(최신순 10거래일).
+
+    각 행: {"d": 영업일(YYYYMMDD), "i": 개인, "f": 외국인, "o": 기관, "v": 거래량, "fr": 외인 지분율(%)}
+    수량은 순매수 주식수(양수=순매수, 음수=순매도)다.
+    """
+    raw = _http(TREND_URL % code, _trend_headers(), timeout=5, retries=1)
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        raise FetchError("수급 JSON 해석 실패: %s" % exc)
+    if isinstance(data, dict):
+        data = data.get("items") or []
+    if not isinstance(data, list):
+        raise FetchError("수급 응답 형식이 다릅니다")
+    rows = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        day = str(item.get("bizdate") or "")
+        if len(day) != 8 or not day.isdigit():
+            continue
+        rows.append(
+            {
+                "d": day,
+                "i": _int_or_none(item.get("individualPureBuyQuant")),
+                "f": _int_or_none(item.get("foreignerPureBuyQuant")),
+                "o": _int_or_none(item.get("organPureBuyQuant")),
+                "v": _int_or_none(item.get("accumulatedTradingVolume")),
+                "fr": _ratio_or_none(item.get("foreignerHoldRatio")),
+            }
+        )
+    if not rows:
+        raise FetchError("수급 데이터가 비어 있습니다")
+    rows.sort(key=lambda r: r["d"], reverse=True)
+    return rows
+
+
+def trend_tag(i1, f1, o1, i5, f5, o5, volume=None):
+    """당일 순매수에서 카드에 붙일 짧은 수급 태그 하나를 고른다.
+
+    - 거래량의 0.5% 미만인 흐름은 잡음으로 보고 0으로 똠다.
+    - 외인·기관이 둘 다 순매수면 '외인·기관 매수'.
+    - 그 외에는 가장 크게 움직인 주체가 기준(외인 매수/이탈, 기관 매수, 개인 위주).
+    - 5거래일 누적도 외인(기관)이 순매도면 '이탈', 아니면 '매도'.
+    """
+    i1, f1, o1 = i1 or 0, f1 or 0, o1 or 0
+    f5, o5 = f5 or 0, o5 or 0
+    if volume:
+        floor = volume * 0.005
+        if abs(i1) < floor:
+            i1 = 0
+        if abs(f1) < floor:
+            f1 = 0
+        if abs(o1) < floor:
+            o1 = 0
+    if f1 > 0 and o1 > 0:
+        return "외인·기관 매수"
+    flows = (("i", i1), ("f", f1), ("o", o1))
+    who, value = max(flows, key=lambda kv: abs(kv[1]))
+    if value == 0:
+        return "수급 중립"
+    if who == "i":
+        if value > 0:
+            return "개인 위주"
+        if f1 > 0:
+            return "외인 매수"
+        if o1 > 0:
+            return "기관 매수"
+        return "개인 매도"
+    if who == "f":
+        if value > 0:
+            return "외인 매수"
+        return "외인 이탈" if f5 < 0 else "외인 매도"
+    if value > 0:
+        return "기관 매수"
+    return "기관 이탈" if o5 < 0 else "기관 매도"
+
+
+def trend_from_rows(rows):
+    """fetch_trend() 결과(최신순) -> 최근 1일·5거래일 순매수·외인 지분율 요약.
+
+    api/load 64KB 제한을 아끼려고 키를 짧게 쓴다.
+      d=기준일(YYYYMMDD), i1/f1/o1=개인/외인/기관 1일 순매수 주식수,
+      i5/f5/o5=최근 5거래일 누적, fr=외인 지분율(%), fd=전일 대비(%p),
+      n=5거래일이 안 되는 신규 상장의 실제 합산 일수, tg=수급 태그
+    """
+    if not rows:
+        return None
+    latest = rows[0]
+    days = rows[:TREND_PAGE_DAYS]
+
+    def total(key):
+        vals = [r.get(key) for r in days if r.get(key) is not None]
+        return sum(vals) if vals else None
+
+    i1, f1, o1 = latest.get("i"), latest.get("f"), latest.get("o")
+    i5, f5, o5 = total("i"), total("f"), total("o")
+    out = {"d": latest["d"], "i1": i1, "f1": f1, "o1": o1, "i5": i5, "f5": f5, "o5": o5}
+    fr = latest.get("fr")
+    if fr is not None:
+        out["fr"] = round(fr, 2)
+        prev = rows[1].get("fr") if len(rows) > 1 else None
+        if prev is not None:
+            out["fd"] = round(fr - prev, 2)
+    if len(days) < TREND_PAGE_DAYS:
+        out["n"] = len(days)
+    out["tg"] = trend_tag(i1, f1, o1, i5, f5, o5, latest.get("v"))
+    return out
+
+
+def fetch_trend_map(codes, workers=8, deadline_s=5.0):
+    """코드마다 수급 요약을 병렬로 받는다. 실패한 코드는 빠지고 예외를 올리지 않는다."""
+    started = time.time()
+    out = {}
+
+    def one(code):
+        if deadline_s and time.time() - started > deadline_s:
+            return code, None
+        try:
+            return code, trend_from_rows(fetch_trend(code))
+        except Exception:  # noqa: BLE001 - 한 종목 실패로 수급 전체를 멈추지 않는다
+            return code, None
+
+    if not codes:
+        return out
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for code, summary in pool.map(one, codes):
+            if summary:
+                out[str(code)] = summary
+    return out
+
+
+def read_trend_cache(cache_dir):
+    if not cache_dir:
+        return {}
+    data = read_json(os.path.join(cache_dir, TREND_CACHE_NAME), None)
+    if isinstance(data, dict) and isinstance(data.get("items"), dict):
+        return data
+    return {}
+
+
+def merge_trend_cache(cache_dir, summaries):
+    """새 수급 요약을 trend.json 캐시에 합치고 전체 items 를 돌려준다."""
+    if not cache_dir:
+        return dict(summaries or {})
+    cache = read_trend_cache(cache_dir)
+    items = dict(cache.get("items") or {})
+    if summaries:
+        items.update(summaries)
+    payload = {
+        "updated_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "count": len(items),
+        "description": (
+            "종목별 투자자별 매매동향 요약(d=기준일, i/f/o=개인/외인/기관 순매수 주식수, "
+            "1=1일·5=5거래일 누적, fr=외인 지분율 %, fd=전일 대비 %p, n=5일 미만 신규 상장 합산 일수, "
+            "tg=수급 태그) — 카드 태그와 상세 팝업이 이 값을 쓴다."
+        ),
+        "items": items,
+    }
+    path = os.path.join(cache_dir, TREND_CACHE_NAME)
+    try:
+        folder = os.path.dirname(os.path.abspath(path))
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, path)
+    except OSError:
+        pass
+    return items
+
+
+def apply_trend_rows(rows, items):
+    """캐시 items -> 각 행의 tr 필드."""
+    n = 0
+    for row in rows:
+        item = (items or {}).get(str(row.get("code")))
+        if item:
+            row["tr"] = item
+            n += 1
+    return n
+
+
+def update_trend(rows, cache_dir, log=print, workers=8, deadline_s=5.0):
+    """종목마다 수급을 받아 행에 tr 로 붙이고 캐시에 남긴다. 실패한 종목은 캐시 값 유지."""
+    codes = [str(r.get("code")) for r in rows if r.get("code")]
+    try:
+        summaries = fetch_trend_map(codes, workers=workers, deadline_s=deadline_s)
+    except Exception as exc:  # noqa: BLE001 - 수급은 덤이다
+        if log:
+            log("수급 조회를 건너뜁니다: %s" % exc)
+        summaries = {}
+    items = merge_trend_cache(cache_dir, summaries) if cache_dir else summaries
+    apply_trend_rows(rows, items)
+    return items, len(summaries)
 
 
 # ---------------------------------------------------------------- daily bars
