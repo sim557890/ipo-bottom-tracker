@@ -2111,8 +2111,10 @@ def collect(
                     if isinstance(r, dict) and r.get("tr")
                 }
                 for row in rows:
-                    if not row.get("tr") and prev_tr.get(str(row.get("code"))):
-                        row["tr"] = prev_tr[str(row.get("code"))]
+                    old = prev_tr.get(str(row.get("code")))
+                    cur = row.get("tr")
+                    if old and (not cur or str(old.get("d", "")) > str(cur.get("d", ""))):
+                        row["tr"] = old
         except Exception as exc:  # noqa: BLE001
             log("수급을 붙이지 못했습니다: %s" % exc)
 
