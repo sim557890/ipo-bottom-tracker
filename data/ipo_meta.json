@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T10:14:22+09:00",
+ "updated_at": "2026-12-22T16:49:52+09:00",
  "items": {
   "0220W0": {
    "ipo_price": null,
@@ -273,6 +273,13 @@
    "business": "설립 이후, 글로벌 제조업이 직면한 인구 고령화 및 노동력 부족 문제를 해결…",
    "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
    "checked_at": "2026-12-21T10:14:22+09:00"
+  },
+  "273940": {
+   "ipo_price": null,
+   "source": "",
+   "business": "",
+   "business_source": "",
+   "checked_at": "2026-12-22T16:49:52+09:00"
   }
  }
 }
