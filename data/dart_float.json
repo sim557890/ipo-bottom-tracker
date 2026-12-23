@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T10:19:22+09:00",
+ "updated_at": "2026-12-23T16:57:43+09:00",
  "source": "OpenDART [발행조건확정]증권신고서(지분증권·증권예탁증권) 유통물량 표 + 증권발행실적보고서 기관 의무보유확약 배정현황",
  "description": "종목별 상장 당시 유통가능물량·주주별 매각제한(보호예수)·기관 의무보유확약 해제 일정 캐시. 현재 유통물량·유통금액·다음 해제일은 engine.py가 날짜 기준으로 계산한다.",
  "items": {
@@ -4546,12 +4546,71 @@
    "decl_rcept_no": "20261208000137",
    "perf_rcept_no": "20261214000462",
    "checked_at": "2026-12-21T10:19:22+09:00"
+  },
+  "273940": {
+   "name": "데스틴파워",
+   "listed_at": "2026-12-22",
+   "total_shares": 14373425,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 11814933,
+   "initial_float_pct": 82.2,
+   "inst_lockup_shares": 643969,
+   "initial_float_free_shares": 11170964,
+   "lockup_events": [
+    {
+     "date": "2027-01-06",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 414610,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-02-22",
+     "label": "2개월",
+     "months": 2,
+     "days": 0,
+     "shares": 1495090,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-03-22",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-22",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1063402,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-06-22",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 228359,
+     "source": "기관확약"
+    }
+   ],
+   "float_schedule": [],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261210000521",
+   "perf_rcept_no": "20261216000247",
+   "checked_at": "2026-12-23T16:57:43+09:00"
   }
  },
  "counts": {
-  "total": 39,
-  "float": 37,
+  "total": 40,
+  "float": 38,
   "missing": 2,
-  "with_inst": 35
+  "with_inst": 36
  }
 }
