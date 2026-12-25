@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T16:57:43+09:00",
+ "updated_at": "2026-12-25T09:53:07+09:00",
  "source": "OpenDART [발행조건확정]증권신고서(지분증권·증권예탁증권) 유통물량 표 + 증권발행실적보고서 기관 의무보유확약 배정현황",
  "description": "종목별 상장 당시 유통가능물량·주주별 매각제한(보호예수)·기관 의무보유확약 해제 일정 캐시. 현재 유통물량·유통금액·다음 해제일은 engine.py가 날짜 기준으로 계산한다.",
  "items": {
@@ -4605,12 +4605,155 @@
    "decl_rcept_no": "20261210000521",
    "perf_rcept_no": "20261216000247",
    "checked_at": "2026-12-23T16:57:43+09:00"
+  },
+  "0158J0": {
+   "name": "제논",
+   "listed_at": "2026-12-24",
+   "total_shares": 13896900,
+   "total_shares_source": "신고서 본문·합계 행 총주식수",
+   "initial_float_shares": 6955318,
+   "initial_float_pct": 50.05,
+   "inst_lockup_shares": 2000,
+   "initial_float_free_shares": 6953318,
+   "lockup_events": [
+    {
+     "date": "2027-01-08",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 1000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-24",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1000,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-24",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 648846,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-06-24",
+     "label": "2년 6개월",
+     "months": 30,
+     "days": 0,
+     "shares": 6292736,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261211000401",
+   "perf_rcept_no": "20261217000319",
+   "checked_at": "2026-12-25T09:53:04+09:00"
+  },
+  "0159M0": {
+   "name": "엠디에스코리아",
+   "listed_at": "2026-12-23",
+   "total_shares": 7090000,
+   "total_shares_source": "신고서 시점별 유통가능표 마지막 행",
+   "initial_float_shares": 2250000,
+   "initial_float_pct": 31.73,
+   "inst_lockup_shares": 178545,
+   "initial_float_free_shares": 2071455,
+   "lockup_events": [
+    {
+     "date": "2027-01-07",
+     "label": "15일",
+     "months": 0,
+     "days": 15,
+     "shares": 25745,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-03-23",
+     "label": "3개월",
+     "months": 3,
+     "days": 0,
+     "shares": 1550,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-06-23",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 151250,
+     "source": "기관확약"
+    },
+    {
+     "date": "2027-06-23",
+     "label": "6개월",
+     "months": 6,
+     "days": 0,
+     "shares": 605834,
+     "source": "보호예수"
+    },
+    {
+     "date": "2027-12-23",
+     "label": "12개월",
+     "months": 12,
+     "days": 0,
+     "shares": 67500,
+     "source": "보호예수"
+    },
+    {
+     "date": "2029-06-23",
+     "label": "30개월",
+     "months": 30,
+     "days": 0,
+     "shares": 4166666,
+     "source": "보호예수"
+    }
+   ],
+   "float_schedule": [
+    {
+     "label": "상장일 유통가능 주식수",
+     "date": "2026-12-23",
+     "float_shares": 2250000,
+     "float_pct": 31.73
+    },
+    {
+     "label": "상장 후 6개월 뒤 유통가능 주식수",
+     "date": "2027-06-23",
+     "float_shares": 2855834,
+     "float_pct": 40.28
+    },
+    {
+     "label": "상장 후 12개월 뒤 유통가능 주식수",
+     "date": "2027-12-23",
+     "float_shares": 2923334,
+     "float_pct": 41.23
+    },
+    {
+     "label": "상장 후 30개월 뒤 유통가능 주식수",
+     "date": "2029-06-23",
+     "float_shares": 7090000,
+     "float_pct": 100.0
+    }
+   ],
+   "reconcile_gap": 0,
+   "quality": "ok",
+   "unit": "주",
+   "decl_rcept_no": "20261211000512",
+   "perf_rcept_no": "20261217000189",
+   "checked_at": "2026-12-25T09:53:07+09:00"
   }
  },
  "counts": {
-  "total": 40,
-  "float": 38,
+  "total": 42,
+  "float": 40,
   "missing": 2,
-  "with_inst": 36
+  "with_inst": 38
  }
 }

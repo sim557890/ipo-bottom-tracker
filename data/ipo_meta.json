@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T16:49:47+09:00",
+ "updated_at": "2026-12-25T09:52:45+09:00",
  "items": {
   "0220W0": {
    "ipo_price": null,
@@ -287,6 +287,13 @@
    "business": "창업 초기 국내 최초로 저온살균 방식의 장기보관 샐러드를 개발",
    "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
    "checked_at": "2026-12-23T16:49:47+09:00"
+  },
+  "0158J0": {
+   "ipo_price": 8000,
+   "source": "stock-tracker.co.kr",
+   "business": "기업 및 기관 고객을 대상",
+   "business_source": "stock-tracker.co.kr 공모 상세(사업의 개요)",
+   "checked_at": "2026-12-25T09:52:45+09:00"
   }
  }
 }
