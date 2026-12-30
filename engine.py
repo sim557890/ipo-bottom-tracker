@@ -1646,6 +1646,91 @@ def fetch_dart_valuation(row, corp_map, log=print):
     }
 
 
+_DART_LTM_RE = re.compile(r"LTM|직전\s*4\s*분기|직전\s*12\s*개월|과거\s*12\s*개월", re.I)
+
+
+def dart_base_short(metric_label="", base="", formula=""):
+    """목표밸류 산정에 쓴 실적·추정치의 기준 시점을 카드용 짧은 문구로 만든다.
+
+    예: '2026년 반기 LTM 기준 지배기업지분 당기순이익' -> '26년 반기 LTM'
+        '2029년 추정당기순이익의 현재가치' -> '29년 추정치 (현가)'
+        '2027년, 2028년 추정당기순이익의 현재가치 평균' -> '27~28년 추정치 (현가)'
+    기준 시점을 못 읽으면 빈 문자열.
+    """
+    label = str(metric_label or "").strip()
+    base = str(base or "").strip()
+    formula = str(formula or "").strip()
+    if not (label or base or formula):
+        return ""
+
+    def years_of(text):
+        return [int(y) for y in re.findall(r"(20[2-3]\d)", text or "")]
+
+    # ① 라벨(적용재무수치 이름)이 기준. 라벨에 연도가 없으면 적용재무수치·산식에서 찾는다.
+    yl = years_of(label)
+    other = years_of(formula) or years_of(base)
+    ys = yl or years_of(base) or years_of(formula)
+    # 라벨 연도가 산식·적용재무수치와 서로 다르면(신고서 표기 불일치) 산식·적용재무수치 쪽을 따른다.
+    if yl and other and not (set(yl) & set(other)):
+        ys = other
+    if not ys:
+        return ""
+    lo, hi = min(ys), max(ys)
+    year = "%02d" % (lo % 100) if lo == hi else "%02d~%02d" % (lo % 100, hi % 100)
+
+    blob = " ".join(t for t in (label, base, formula) if t)
+    flat = re.sub(r"\s+", "", blob)
+
+    if "추정" in flat or "현재가치" in flat:
+        return "%s년 추정치 (현가)" % year
+
+    if "연환산" in flat:
+        period = "반기 연환산" if ("반기" in flat or "상반기" in flat) else "연환산"
+        return "%s년 %s" % (year, period)
+
+    # 실적치: 분기 → 반기 순으로 기간을 고르고, 과거 12개월 합산이면 LTM을 붙인다.
+    # '직전 4분기'는 LTM을 뜻하므로 분기 표기에서 뺀다.
+    pf = flat.replace("직전4분기", "").replace("직전12개월", "").replace("과거12개월", "")
+    if "1분기" in pf:
+        period = "1Q"
+    elif "2분기" in pf:
+        period = "2Q"
+    elif "3분기" in pf:
+        period = "3Q"
+    elif "4분기" in pf:
+        period = "4Q"
+    elif "상반기" in pf or "반기" in pf:
+        period = "반기"
+    else:
+        period = ""
+    is_ltm = bool(_DART_LTM_RE.search(blob)) or "직전4분기" in flat or "과거12개월" in flat or "직전12개월" in flat
+    if period and is_ltm:
+        return "%s년 %s LTM" % (year, period)
+    if period:
+        return "%s년 %s" % (year, period)
+    if is_ltm:
+        return "%s년 LTM" % year
+    return "%s년" % year
+
+
+def apply_dart_base_short(rows, cache):
+    """행에 짧은 기준 시점(dart_base_short)만 캐시에서 채운다(기존 스냅샷 보완용)."""
+    items = cache.get("items", cache) if isinstance(cache, dict) else {}
+    if not isinstance(items, dict):
+        items = {}
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        item = items.get(str(row.get("code") or ""))
+        if isinstance(item, dict) and item:
+            row["dart_base_short"] = dart_base_short(
+                item.get("metric_label"), item.get("base"), item.get("formula")
+            )
+        else:
+            row.setdefault("dart_base_short", "")
+    return rows
+
+
 def apply_dart_valuations(rows, cache):
     """DART 목표밸류 캐시를 행마다 붙이고, 현재가 대비 업사이드(%)를 지금 가격으로 계산한다."""
     items = cache.get("items", cache) if isinstance(cache, dict) else {}
@@ -1675,6 +1760,9 @@ def apply_dart_valuations(rows, cache):
         row["dart_type"] = item.get("type") or ""
         row["dart_method"] = item.get("method") or ""
         row["dart_base"] = item.get("base") or ""
+        row["dart_base_short"] = dart_base_short(
+            item.get("metric_label"), item.get("base"), item.get("formula")
+        )
         row["dart_per_dr"] = bool(item.get("per_dr"))
         row["dart_report_date"] = item.get("report_date") or ""
         row["dart_url"] = item.get("url") or ""
@@ -2074,6 +2162,7 @@ def collect(
             row.setdefault("dart_type", "")
             row.setdefault("dart_method", "")
             row.setdefault("dart_base", "")
+            row.setdefault("dart_base_short", "")
             row.setdefault("dart_per_dr", False)
             row.setdefault("dart_report_date", "")
             row.setdefault("dart_url", "")

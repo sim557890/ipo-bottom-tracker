@@ -207,6 +207,7 @@
   .m .k { font-size: 10.5px; color: var(--dim); letter-spacing: -.1px; }
   .m .v { font-family: var(--mono); font-size: 13px; font-weight: 600; margin-top: 1px; font-variant-numeric: tabular-nums; }
   .m .v small { font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+  .m .base { font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; line-height: 1.3; }
 
   .gauge { margin-top: 10px; }
   .gauge .lbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); margin-bottom: 4px; }
@@ -1137,10 +1138,16 @@
       hasUpside ? tone(s.dart_upside_pct) : ""
     );
     targetCell.classList.add("ipo", "target");
+    if (hasTarget && s.dart_base_short) {
+      var baseNote = document.createElement("div");
+      baseNote.className = "base";
+      baseNote.textContent = s.dart_base_short;
+      targetCell.appendChild(baseNote);
+    }
     targetCell.title = hasTarget
       ? ("DART 증권신고서의 할인 전 주당 평가가액 기준" +
          (s.dart_method ? " · " + s.dart_method : "") +
-         (s.dart_base ? " · " + s.dart_base : "") +
+         (s.dart_base ? " · " + s.dart_base : (s.dart_base_short ? " · " + s.dart_base_short : "")) +
          (s.dart_note ? " · " + s.dart_note : ""))
       : (s.dart_note || "DART 증권신고서에서 목표밸류를 찾지 못했습니다");
     met.appendChild(targetCell);
@@ -1451,7 +1458,7 @@
       (d.cutoff ? " · " + d.cutoff + " 이후 상장" : "") +
       ((d.added_count || 0) ? " · 직접 추가 " + d.added_count + "건" : "") +
       (fails ? " · 시세 누락 " + fails + "건" + (stale ? "(이전 값 " + stale + "건)" : "") : ""),
-      "목표밸류 = DART 증권신고서(발행조건확정)의 할인 전 주당 평가가액 · 기술특례는 미래 추정실적 현재가치 기준이라 시나리오 값 · 증권신고서가 없는 종목은 –",
+      "목표밸류 = DART 증권신고서(발행조건확정)의 할인 전 주당 평가가액 · 평가가액 아래 작은 회색 글씨는 그 평가에 쓴 실적·추정치의 기준 시점(예: 26년 반기 LTM, 29년 추정치 (현가)) · 기술특례는 미래 추정실적 현재가치 기준이라 시나리오 값 · 증권신고서가 없는 종목은 –",
       "유통물량 = DART 증권신고서(발행조건확정)의 상장일 유통가능물량에서 기관 의무보유확약 배정분을 뺀 뒤, 해제일이 지난 물량을 더한 값 · 유통금액 = 현재가 × 유통물량 · 해제 일정은 같은 신고서의 누적 유통가능표와 증권발행실적보고서의 확약기간별 배정현황에서 계산",
       "재무 점수 = 금감원 OpenDART 재무제표(최신 분기·반기·사업보고서)로 매긴 1~99점 — 수익성 50(영업·순이익 흑자, 이익률, 전년 대비 개선) · 안정성 30(부채비율, 현금여력, 유동비율) · 성장성 20(매출 성장률). 배지를 누르면 상세, ★는 즐겨찾기(이 브라우저 저장), 스파크라인을 누르면 6개월 일봉이 열립니다",
       "공모 밴드 = DART 증권신고서(발행조건확정)의 공모 희망밴드 대비 확정 공모가 위치 — 밴드상(상단) · 밴드중(밴드 내) · 밴드하(하단·하단 미만) · 밴드초과(밴드 상회). 상태 카드나 필터의 ? 를 누르면 판정 조건을 볼 수 있습니다",
