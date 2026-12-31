@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-25T09:52:45+09:00",
+ "updated_at": "2026-12-31T16:54:08+09:00",
  "items": {
   "0220W0": {
    "ipo_price": null,
    "source": "",
    "business": "",
    "business_source": "",
-   "checked_at": "2026-12-16T23:56:55+09:00"
+   "checked_at": "2026-12-31T16:54:08+09:00"
   },
   "0091L0": {
    "ipo_price": 16500,
@@ -118,7 +118,7 @@
    "source": "stock-tracker.co.kr",
    "business": "",
    "business_source": "",
-   "checked_at": "2026-12-16T23:56:55+09:00"
+   "checked_at": "2026-12-31T16:54:08+09:00"
   },
   "0015M0": {
    "ipo_price": 18500,
